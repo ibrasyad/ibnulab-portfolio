@@ -8,6 +8,8 @@ Use a hybrid of an opinionated starter and modular building blocks.
 
 The template should feel cohesive when first installed. Its internals should remain separable enough that the owner can replace a header, change a page layout, remove a feature, or introduce a new content type without rewriting the whole site.
 
+The initial product is a content-focused personal website. Its content model is post-first: portfolio work and editorial writing share one primary post type, while pages can present posts in different ways.
+
 ## 2. High-level layers
 
 ### A. Site shell
@@ -21,24 +23,30 @@ Owns the global structure:
 ### B. Page compositions
 Owns page-level arrangements:
 - home page
-- listing/index pages
-- detail/article pages
+- post listing/index pages
+- post detail/article pages
 - static informational pages
 - optional landing-page compositions
 
-Pages should compose sections and components rather than contain every implementation detail inline.
+Pages should compose sections and components rather than contain every implementation detail inline. A homepage may give selected posts a prominent presentation, while a writing/archive page can show posts chronologically.
 
 ### C. Sections and components
-- **Sections** are larger page-level blocks with a clear purpose (hero, featured content, project grid, call to action).
-- **Components** are smaller reusable interface elements (buttons, cards, tags, navigation items).
+- **Sections** are larger page-level blocks with a clear purpose (hero, featured posts, recent posts, call to action).
+- **Components** are smaller reusable interface elements (buttons, post cards, tags, navigation items).
 - Avoid making every fragment a configurable component. Extract when reuse, clarity, or independent behavior justifies it.
+
+Do not assume portfolio work requires a separate project grid or project component. A distinct visual treatment can be applied to selected posts when the design calls for it.
 
 ### D. Content and data
 Keep content separate from presentation where practical:
-- structured content for repeatable collections
+- one primary post collection for articles, notes, case studies, project write-ups, and other published content
+- static pages for content such as About and Contact
 - Markdown/MDX for long-form writing when appropriate
 - schemas or validation for structured content
 - predictable asset locations and naming conventions
+- optional post metadata for featured or pinned presentation
+
+The post detail route and publishing workflow should be shared. Avoid introducing a separate project content type unless a concrete future requirement justifies it.
 
 ### E. Configuration
 Provide one obvious place for common site-wide settings:
@@ -102,7 +110,7 @@ Avoid choosing a framework solely because it is familiar, but do not switch with
 Default to server/static-rendered output for content and layout. Add client-side JavaScript only for interactions that need it.
 
 Examples:
-- Static by default: article pages, navigation structure, cards, metadata.
+- Static by default: post pages, navigation structure, cards, metadata.
 - Interactive when justified: mobile menu, theme switcher, search, filters, tabs.
 
 Do not hydrate entire pages just to support one small interaction.
@@ -121,7 +129,7 @@ A feature should be removable or replaceable without destabilizing unrelated par
 
 Examples:
 - Search should not be tightly coupled to the header's visual markup.
-- A content card should not own content-fetching policy.
+- A post card should not own content-fetching policy.
 - A theme switcher should consume design tokens rather than hard-code every component color.
 - CMS integration should use content files or a documented data interface, not spread CMS-specific calls across page components.
 
@@ -134,6 +142,8 @@ The template should work with its intended content workflow even without a custo
 - document asset paths and content conventions;
 - keep preview/build behavior aligned with the actual site renderer;
 - avoid making the template depend on private CMS APIs.
+
+The CMS boundary should accommodate the post-first model, including optional featured/pinned metadata, without making Studio a required dependency. Validate this against Studio's actual publishing output before finalizing the integration contract.
 
 ## 9. Testing strategy
 
