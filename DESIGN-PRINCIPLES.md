@@ -76,6 +76,31 @@ Keep the introductory hero compact rather than making it a full-screen or oversi
 
 The hero should establish personality, not compete with the content. Revisit the exact dimensions during responsive layout design and implementation.
 
+### Homepage content presentation
+
+The agreed homepage composition, in order, is:
+1. compact introduction/hero;
+2. featured content;
+3. recent writing;
+4. short personal introduction linking to the dedicated About page;
+5. footer.
+
+Featured content:
+- Default presentation is one large, editorial featured-post treatment.
+- A multiple-card featured layout is an alternative available through source-code configuration.
+- This is a site-owner configuration, not a visitor-facing toggle.
+- Keep the featured content sourced from the unified post collection.
+
+Recent writing:
+- Use image-based post cards.
+- Cards should prioritize a cover image, title, short excerpt, and publication date.
+- Provide a clear link to the full writing/archive listing.
+
+About:
+- Include a concise personal introduction on the homepage.
+- Link it to a separate, fuller About page.
+- Keep the homepage introduction secondary to the writing and featured content.
+
 ## 6. Visual references
 
 The selected direction is an initial design decision, not a pixel-perfect specification. Before implementation, refine it with:
