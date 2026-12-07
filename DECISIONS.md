@@ -12,6 +12,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-004 | v1 targets a content-focused personal website combining portfolio and publishing needs. | The initial use case is the owner's own website, while keeping the foundation adaptable for other creators later. |
 | D-005 | The content model is post-first: projects, case studies, notes, and articles are all posts. | The owner does not currently need a distinct project entity or workflow; portfolio presentation can emerge from featured/pinned posts. |
 | D-006 | Posts may be highlighted through metadata such as featured or pinned rather than a separate project content type. | This keeps publishing and detail-page behavior simple while allowing different homepage and listing presentations. |
+| D-007 | The leading visual direction is a warm, personal, journal-like design, with a compact homepage hero. | The handwritten introduction, warm paper-like surfaces, and calm imagery feel right for Ibnulab; reducing hero height keeps recent content visible sooner. |
 
 ## Working assumptions to validate
 
