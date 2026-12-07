@@ -1,0 +1,158 @@
+# Proposed Architecture
+
+**Status:** Initial proposal, not a locked implementation specification.
+
+## 1. Architectural idea
+
+Use a hybrid of an opinionated starter and modular building blocks.
+
+The template should feel cohesive when first installed. Its internals should remain separable enough that the owner can replace a header, change a page layout, remove a feature, or introduce a new content type without rewriting the whole site.
+
+## 2. High-level layers
+
+### A. Site shell
+Owns the global structure:
+- document shell and metadata defaults
+- global navigation and footer
+- typography and design tokens
+- responsive behavior
+- theme behavior, if dark/light themes are included
+
+### B. Page compositions
+Owns page-level arrangements:
+- home page
+- listing/index pages
+- detail/article pages
+- static informational pages
+- optional landing-page compositions
+
+Pages should compose sections and components rather than contain every implementation detail inline.
+
+### C. Sections and components
+- **Sections** are larger page-level blocks with a clear purpose (hero, featured content, project grid, call to action).
+- **Components** are smaller reusable interface elements (buttons, cards, tags, navigation items).
+- Avoid making every fragment a configurable component. Extract when reuse, clarity, or independent behavior justifies it.
+
+### D. Content and data
+Keep content separate from presentation where practical:
+- structured content for repeatable collections
+- Markdown/MDX for long-form writing when appropriate
+- schemas or validation for structured content
+- predictable asset locations and naming conventions
+
+### E. Configuration
+Provide one obvious place for common site-wide settings:
+- site name and URL
+- navigation
+- social links
+- theme/accent choices
+- feature switches
+- content collection options
+
+Do not turn the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
+
+### F. Delivery and infrastructure
+Start with the simplest deployment path that meets the site's needs. Keep build and deployment configuration separate from content and visual components.
+
+## 3. Suggested source layout
+
+Illustrative only; adjust to the chosen framework:
+
+```text
+project/
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DESIGN-PRINCIPLES.md
+│   └── ...
+├── public/
+│   └── assets/
+├── src/
+│   ├── components/
+│   ├── sections/
+│   ├── layouts/
+│   ├── pages/
+│   ├── content/
+│   ├── styles/
+│   ├── config/
+│   └── utils/
+├── tests/
+├── scripts/
+├── .github/
+│   └── workflows/
+├── package.json
+└── README.md
+```
+
+This is a starting map, not a requirement to create empty folders for every category.
+
+## 4. Framework direction
+
+Astro is a reasonable initial candidate because the existing website work already uses Astro and the project is likely to benefit from content-oriented, static-first rendering.
+
+However, the framework is **not yet locked**. At restart:
+- confirm the template's intended site type;
+- verify current Astro capabilities and adapter/deployment requirements;
+- compare the cost of staying with Astro against any compelling alternative;
+- choose only after a small proof of concept.
+
+Avoid choosing a framework solely because it is familiar, but do not switch without a concrete benefit.
+
+## 5. Rendering and interactivity
+
+Default to server/static-rendered output for content and layout. Add client-side JavaScript only for interactions that need it.
+
+Examples:
+- Static by default: article pages, navigation structure, cards, metadata.
+- Interactive when justified: mobile menu, theme switcher, search, filters, tabs.
+
+Do not hydrate entire pages just to support one small interaction.
+
+## 6. Styling strategy
+
+- Define design tokens for color, spacing, typography, radius, borders, and elevation.
+- Use semantic tokens (for example, `--surface`, `--text`, `--border`, `--accent`) rather than scattering raw color values.
+- Keep component styles close to their components when that improves ownership.
+- Keep global reset, tokens, and typography rules in a small global layer.
+- Avoid a styling system that makes simple changes require understanding a large abstraction stack.
+
+## 7. Extension boundaries
+
+A feature should be removable or replaceable without destabilizing unrelated parts.
+
+Examples:
+- Search should not be tightly coupled to the header's visual markup.
+- A content card should not own content-fetching policy.
+- A theme switcher should consume design tokens rather than hard-code every component color.
+- CMS integration should use content files or a documented data interface, not spread CMS-specific calls across page components.
+
+## 8. CMS integration
+
+A CMS is optional, not the core product.
+
+The template should work with its intended content workflow even without a custom CMS. If integrating Ibnulab Studio or another CMS later:
+- define supported content formats and frontmatter/schema;
+- document asset paths and content conventions;
+- keep preview/build behavior aligned with the actual site renderer;
+- avoid making the template depend on private CMS APIs.
+
+## 9. Testing strategy
+
+At minimum:
+- build succeeds from a clean install;
+- configuration schema/validation tests;
+- content schema tests;
+- tests for critical utilities;
+- smoke checks for key routes;
+- responsive and keyboard-accessibility review;
+- visual review of the default pages.
+
+Prefer a small reliable test suite over a large suite that nobody maintains.
+
+## 10. Upgrade strategy
+
+- Pin or constrain dependencies deliberately.
+- Update dependencies in grouped, reviewable batches.
+- Read major-version migration notes before upgrading.
+- Run tests and a production build after updates.
+- Keep a changelog for template-level breaking changes.
+- Avoid modifying vendor code directly; wrap or replace it where possible.
