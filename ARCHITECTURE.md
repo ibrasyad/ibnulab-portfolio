@@ -30,6 +30,17 @@ Owns page-level arrangements:
 
 Pages should compose sections and components rather than contain every implementation detail inline. A homepage may give selected posts a prominent presentation, while a writing/archive page can show posts chronologically.
 
+The agreed homepage section order is:
+1. compact introduction/hero;
+2. featured post(s);
+3. recent writing;
+4. short About introduction linking to the dedicated About page;
+5. footer.
+
+The default featured presentation is one large editorial post feature. An alternate multi-card featured presentation should be selectable through central source configuration, not a visitor-facing control. Recent writing uses image-based cards with cover image, title, excerpt, and publication date. The homepage About introduction stays brief; the full personal story belongs on its own static page.
+
+The hero should remain compact enough that the introduction and the beginning of recent writing are visible within a typical desktop viewport, subject to final responsive validation.
+
 ### C. Sections and components
 - **Sections** are larger page-level blocks with a clear purpose (hero, featured posts, recent posts, call to action).
 - **Components** are smaller reusable interface elements (buttons, post cards, tags, navigation items).
@@ -56,8 +67,9 @@ Provide one obvious place for common site-wide settings:
 - theme/accent choices
 - feature switches
 - content collection options
+- featured-content presentation mode (single large feature by default, with a multi-card alternative)
 
-Do not turn the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
+The featured-content mode is configured by the site owner in source code. Do not expose it as a visitor-facing toggle. Keep configuration typed/validated and avoid turning the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
 
 ### F. Delivery and infrastructure
 Start with the simplest deployment path that meets the site's needs. Keep build and deployment configuration separate from content and visual components.
