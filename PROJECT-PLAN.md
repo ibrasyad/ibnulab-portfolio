@@ -23,7 +23,7 @@ Owning the source does not eliminate maintenance. It makes maintenance possible 
 
 ### Hybrid template approach
 
-Working interpretation to validate at project restart:
+The confirmed direction is:
 
 1. **Opinionated foundation:** a complete, attractive default website that works without extensive setup.
 2. **Modular customization:** layouts, sections, components, styles, and feature modules are separated cleanly enough to replace or extend.
@@ -32,9 +32,21 @@ Working interpretation to validate at project restart:
 
 The aim is not to make every detail configurable. Configuration should cover common variations; code should remain clear for exceptional ones.
 
+### Initial website category and content model
+
+The first release targets a **content-focused personal website** that combines portfolio and publishing needs. It should work well for the owner's own website and remain adaptable for other creators later, without trying to support every website category in v1.
+
+Use a **post-first content model**:
+- Projects, case studies, technical write-ups, notes, and articles are all posts.
+- A post can be highlighted or pinned through metadata rather than being stored as a separate project entity.
+- The same post detail-page system and publishing workflow should support all post subjects.
+- Homepage and listing pages may present selected posts differently (for example, a featured area and a chronological feed) without changing the underlying content type.
+
+The exact fields and whether featured and pinned need to be separate properties remain to be defined during content-schema design.
+
 ## 4. Target user
 
-Initial target: the owner/developer who wants to launch and maintain their own content-focused website with control over its appearance and behavior.
+Initial target: the owner/developer who wants to launch and maintain their own content-focused personal website with control over its appearance and behavior.
 
 Potential future users may include other developers or creators, but distribution, licensing, and multi-user tooling are not part of the first release.
 
@@ -45,6 +57,7 @@ Potential future users may include other developers or creators, but distributio
 - Make common customization discoverable.
 - Keep components and layouts reusable without creating needless abstraction.
 - Keep content separate from presentation where practical.
+- Support a single post-first publishing workflow for writing and portfolio-related content.
 - Make upgrades understandable and safe.
 - Document setup, customization, and maintenance.
 - Avoid unnecessary paid services and infrastructure where practical.
@@ -60,6 +73,7 @@ Unless explicitly approved later, do not build:
 - A complex theme marketplace.
 - A universal framework intended to support every website category.
 - Automated migrations for arbitrary third-party templates.
+- A separate project-management or project content system unless a real use case demonstrates the need.
 
 ## 7. Guiding constraints
 
@@ -79,6 +93,7 @@ The first useful release is successful when:
 - Common changes can be made through a small, documented configuration surface.
 - Layouts and components can be changed without untangling unrelated features.
 - Content can be added and maintained using a documented workflow.
+- Portfolio-like highlights can be created from posts without a separate project content type.
 - A dependency update or small design change can be made and tested by the owner.
 - There is a clear upgrade and backup strategy.
 
