@@ -25,6 +25,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-017 | Markdown is the default post format, with MDX available as an optional extension. | Markdown keeps everyday writing simple and broadly compatible; MDX remains available for posts that genuinely need custom components or richer embedded content. |
 | D-018 | Use strict content validation with sensible defaults for optional fields. | Catch malformed or incomplete published content at build time while keeping optional metadata optional and allowing drafts to omit publication dates. |
 | D-019 | Validate known frontmatter fields strictly, while preserving unknown fields and warning about them. | Catch typos and keep the site's contract predictable without discarding metadata that may be used by future CMS integrations or extensions. |
+| D-020 | Reject posts whose updatedDate is earlier than pubDate. | Date-only publication and update metadata should remain chronologically consistent; an update cannot predate the original publication. |
 
 ## Working assumptions to validate
 
