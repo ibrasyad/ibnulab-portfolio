@@ -13,6 +13,10 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-005 | The content model is post-first: projects, case studies, notes, and articles are all posts. | The owner does not currently need a distinct project entity or workflow; portfolio presentation can emerge from featured/pinned posts. |
 | D-006 | Posts may be highlighted through metadata such as featured or pinned rather than a separate project content type. | This keeps publishing and detail-page behavior simple while allowing different homepage and listing presentations. |
 | D-007 | The leading visual direction is a warm, personal, journal-like design, with a compact homepage hero. | The handwritten introduction, warm paper-like surfaces, and calm imagery feel right for Ibnulab; reducing hero height keeps recent content visible sooner. |
+| D-008 | Post detail headers default to centered editorial alignment, with left alignment available through source configuration. | Both treatments are appealing; a site-owner setting preserves flexibility without exposing a visitor-facing toggle. |
+| D-009 | The website remains independent of Ibnulab Studio; any Studio integration uses an explicit adapter and is optional. | Studio currently targets Shirone's repository, schema, assets, and publishing workflow. The new site must remain usable without Studio. |
+| D-010 | The core content model remains post-first; Series may be an optional collection, while Moments are a separate optional short-form collection. | Ordered long-form groupings and short-form updates are useful extensions, but neither should complicate the core post workflow or become a v1 commitment without further scope review. |
+| D-011 | The new site's portable post contract should adopt useful Studio/Shirone metadata while deferring specialized fields without a demonstrated use case. | Preserve practical publishing capabilities and importability without inheriting every legacy or platform-specific behavior. |
 
 ## Working assumptions to validate
 
@@ -28,12 +32,13 @@ Record decisions here as they are made. Update status when a proposal is confirm
 - Project name and branding.
 - Framework and language versions.
 - CSS/styling approach.
-- Exact content schema and whether featured and pinned are separate fields.
+- Exact final content schema, including whether featured and pinned remain separate fields.
+- Whether Series and Moments ship in v1.
 - Whether to ship one template or multiple visual presets.
 - License and distribution model.
 - Deployment provider and hosting architecture.
 - Whether a visual configuration UI is ever needed.
-- Whether CMS integration is needed at launch and the exact Studio compatibility contract.
+- Whether Studio integration is needed at launch and its final publishing contract.
 
 ## Decision record template
 
