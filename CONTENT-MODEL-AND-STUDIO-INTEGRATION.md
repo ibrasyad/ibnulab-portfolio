@@ -1,6 +1,6 @@
 # Content Model and Ibnulab Studio Integration Contract
 
-**Status:** Agreed direction and proposed portable contract. Exact implementation schema remains open until the framework and content tooling are selected.
+**Status:** Agreed v1 direction with an implementation-ready proposed post schema. Optional collections and the final Studio adapter remain open.
 
 ## 1. Goals and boundaries
 
@@ -12,29 +12,97 @@
 
 ## 2. Core content entities
 
-### Post — core
+### Post — v1 core
 
 Projects, case studies, technical write-ups, notes, and articles share one post type and one detail route.
 
-Proposed portable fields:
+#### Proposed frontmatter
 
-| Group | Fields | Notes |
+~~~yaml
+title: "Building My Personal Website"
+description: "A look at how I built my own website."
+
+pubDate: 2026-12-08
+updatedDate: 2026-12-09
+
+category: "Development"
+tags:
+  - Astro
+  - Web Development
+
+cover:
+  image: "/images/building-my-website/cover.jpg"
+  alt: "A laptop displaying the website"
+
+featured: true
+pinned: false
+
+draft: false
+lang: "en"
+~~~
+
+The Markdown body follows the frontmatter.
+
+#### Field contract
+
+| Field | Requirement | Type and behavior |
 |---|---|---|
-| Identity | `title`, `slug` or content path | Stable identity and route |
-| Body | Markdown/MDX body | Keep body separate from presentation |
-| Summary | `excerpt` or `description` | Optional short summary |
-| Publication | `draft`, `published`, optional `publishedAt` | Date-only field plus optional precise timestamp |
-| Updates | optional `updated`, `updatedAt` | Timestamp should be consistent with its date |
-| Organization | optional `category`, `tags`, `lang` | Use only where useful |
-| Media | optional `image`/cover and alt text | Cover images are optional |
-| Presentation | optional `featured`, `pinned` | Do not create a separate project type |
-| Discussion | optional `comment` preference | Only meaningful if comments are implemented |
+| title | Required | Non-empty string |
+| description | Optional | Short summary for cards and metadata; an excerpt may be generated when absent |
+| pubDate | Required for published posts | Date-only publication date |
+| updatedDate | Optional | Date-only last-updated date |
+| category | Optional | Single category string |
+| tags | Optional | Array of strings; defaults to an empty array |
+| cover | Optional | Object containing image and alt; omit the whole object when there is no cover |
+| featured | Optional | Boolean; defaults to false; controls homepage featured eligibility |
+| pinned | Optional | Boolean; defaults to false; controls priority in relevant listings |
+| draft | Optional | Boolean; defaults to false; drafts may omit pubDate |
+| lang | Optional | Language tag/string; defaults to the site's configured default language |
 
-The distinction between `featured` and `pinned` is not finalized. Keep the schema extensible until actual homepage/archive behavior establishes whether one field or two are needed.
+A published post must have pubDate; a draft may omit it. This conditional rule should be checked by content validation/build logic if it is not expressed directly in the Astro collection schema.
+
+The featured and pinned flags are independent. A post may use either, both, or neither. Featured status does not automatically imply pinned status.
+
+#### Identity and URL convention
+
+- Each post is one Markdown file in src/content/posts/.
+- Use a lowercase kebab-case filename, for example building-my-website.md.
+- Derive the post's URL slug from the filename/content entry ID; do not repeat it in frontmatter.
+- The initial route pattern is /writing/<filename-slug>/.
+- Do not add a custom permalink override in v1. Revisit only if migration or publishing requirements demonstrate a real need.
+
+#### Cover image convention
+
+Cover images are optional. When present, keep image path and alt text together in a cover object. The site must render a consistent designed fallback when a post has no cover image. The same image may be reused in homepage, archive, and post-detail contexts with appropriate crop behavior.
+
+#### Content files and media
+
+Initial organization:
+
+~~~text
+src/
+└── content/
+    ├── posts/
+    │   ├── building-my-website.md
+    │   └── my-learning-journey.md
+    └── pages/
+        ├── about.md
+        └── contact.md
+
+public/
+└── images/
+    ├── building-my-website/
+    │   ├── cover.jpg
+    │   └── screenshot-01.jpg
+    └── my-learning-journey/
+        └── cover.jpg
+~~~
+
+Use one Markdown file per post for the initial direct-file workflow. Store public post media under a folder named after the post filename slug. Astro content collection configuration and the exact page-content implementation will be finalized during implementation setup.
 
 ### Series — optional collection
 
-A Series groups existing posts in a deliberate order. Proposed fields include title, slug, status (for example ongoing/completed), optional description/default category, and post membership/order (post-side `series` and `seriesOrder`, or an equivalent normalized relationship).
+A Series groups existing posts in a deliberate order. Proposed fields include title, slug, status (for example ongoing/completed), optional description/default category, and post membership/order (post-side series and seriesOrder, or an equivalent normalized relationship).
 
 A Series is organizational metadata, not a new post subtype and not a project entity. It can be deferred until ordered multi-post publishing is needed.
 
@@ -52,13 +120,13 @@ About, Contact, and similar evergreen pages remain separate from the post collec
 
 The inspected Shirone post schema includes:
 
-- Core: `title`, `description`, `image`, `category`, `tags`, `lang`.
-- Dates/state: `published`, `publishedAt`, `updated`, `updatedAt`, `draft`, `pinned`.
-- Discussion/visibility: `comment`, `hideHomeContent`.
-- Series: `series`, `seriesOrder`.
-- Licensing: `license` (string or structured configuration).
-- Encryption: `encrypted`, `password`, `passwordHint`.
-- Routing/navigation: `alias`, `permalink`, `prevUrl`, `nextUrl`, `prevTitle`, `prevSlug`, `nextTitle`, `nextSlug`.
+- Core: title, description, image, category, tags, lang.
+- Dates/state: published, publishedAt, updated, updatedAt, draft, pinned.
+- Discussion/visibility: comment, hideHomeContent.
+- Series: series, seriesOrder.
+- Licensing: license (string or structured configuration).
+- Encryption: encrypted, password, passwordHint.
+- Routing/navigation: alias, permalink, prevUrl, nextUrl, prevTitle, prevSlug, nextTitle, nextSlug.
 
 The schema also supports directory-based page bundles and associated assets. Studio's editor preserves unknown frontmatter fields and supports Markdown/source editing, visual editing, live preview, media management, and pull-request-based batch publishing.
 
@@ -66,7 +134,7 @@ These are verified capabilities of the current Studio + Shirone combination. The
 
 ## 4. Portable subset and deferred fields
 
-Adopt the practical common denominator first: title, slug/path, excerpt/description, body, draft/publication/update metadata, category, tags, optional language, optional cover image/alt text, and featured/pinned presentation.
+Adopt the practical common denominator first: title, filename-derived slug/path, description, Markdown body, draft/publication/update metadata, category, tags, optional language, optional cover image/alt text, and independent featured/pinned presentation.
 
 Defer unless a concrete requirement appears:
 
@@ -74,7 +142,8 @@ Defer unless a concrete requirement appears:
 - per-post license overrides;
 - custom permalink aliases and manual previous/next URL overrides;
 - home-content hiding;
-- comment controls before a comments system exists.
+- comment controls before a comments system exists;
+- a separate explicit slug field when the filename already determines the route.
 
 Preserve unknown metadata during imports and edits wherever feasible. Do not silently drop fields that may be meaningful to a future adapter.
 
@@ -83,8 +152,8 @@ Preserve unknown metadata during imports and edits wherever feasible. Do not sil
 If integration is approved later, the adapter must own:
 
 1. **Schema mapping:** map Studio/Shirone frontmatter to the portable website contract, with documented defaults and validation.
-2. **Repository layout:** support the selected standalone Markdown or page-bundle convention.
-3. **Asset resolution:** map post-local and public assets to stable website URLs; preserve image alt text and relative references.
+2. **Repository layout:** support the selected standalone Markdown convention and the agreed media folder/path convention.
+3. **Asset resolution:** map post media and public assets to stable website URLs; preserve image alt text and relative references.
 4. **Preview parity:** render the subset of Markdown/MDX extensions supported by the website; unsupported interactive blocks must degrade safely and visibly in preview.
 5. **Publishing state:** map draft/published state and preserve publication/update date semantics.
 6. **Unknown-field safety:** round-trip frontmatter without erasing unrecognized metadata.
@@ -108,9 +177,9 @@ A future Studio integration is acceptable only when:
 
 ## 7. Open decisions
 
-- Exact schema syntax and whether `featured` and `pinned` are separate.
 - Whether Series is included in v1.
 - Whether Moments is included in v1.
 - Whether Studio integration is required at launch or follows the website's first working release.
 - Exact Markdown/MDX extension subset.
-- Whether page bundles are the canonical asset convention.
+- Whether any future migration requirement justifies custom permalink support.
+- Final Astro collection schema implementation and validation mechanics.
