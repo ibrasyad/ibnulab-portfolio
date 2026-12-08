@@ -86,6 +86,7 @@ The post detail route and publishing workflow should be shared. Avoid introducin
 Provide one obvious place for common site-wide settings:
 - site name and URL
 - navigation items (flat list; configurable labels, destinations, visibility, and order, with Home, Writing, About, and Contact as defaults)
+- mobile navigation presentation (`fullscreen` by default; `drawer` and `dropdown` alternatives)
 - social links
 - theme/accent choices, with light mode as the only shipped v1 theme and dark mode deferred
 - feature switches
@@ -94,7 +95,7 @@ Provide one obvious place for common site-wide settings:
 - post header alignment (center by default, with left as an alternative)
 - post reading-time display (enabled by default, with a site-wide option to disable it)
 
-Navigation items, featured-content mode, and post-header alignment are configured by the site owner in source code. The default primary navigation is Home, Writing, About, and Contact; items can be added, removed, renamed, or reordered without editing the navigation component. Keep the v1 primary navigation flat; dropdowns are not part of the default scope. Place the global search icon at the far right of the header, after the navigation links, as a distinct action that opens the accessible search overlay. Do not expose them as visitor-facing toggles. Light mode is the only shipped theme in v1; do not add a theme switcher or dark-theme UI yet. Keep theme-dependent values behind semantic design tokens so a future dark theme can provide alternate token values without requiring component-by-component restyling. Keep configuration typed/validated and avoid turning the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
+Navigation items, featured-content mode, and post-header alignment are configured by the site owner in source code. The default primary navigation is Home, Writing, About, and Contact; items can be added, removed, renamed, or reordered without editing the navigation component. Keep the v1 primary navigation flat; dropdowns are not part of the default scope. Place the global search icon at the far right of the header, after the navigation links, as a distinct action that opens the accessible search overlay. On mobile, use a full-screen navigation overlay by default, with a typed site-owner setting to select `fullscreen`, `drawer`, or `dropdown`; this changes presentation only, not navigation data, and is not exposed to visitors. Do not expose them as visitor-facing toggles. Light mode is the only shipped theme in v1; do not add a theme switcher or dark-theme UI yet. Keep theme-dependent values behind semantic design tokens so a future dark theme can provide alternate token values without requiring component-by-component restyling. Keep configuration typed/validated and avoid turning the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
 
 ### F. Delivery and infrastructure
 
@@ -156,6 +157,8 @@ Default to server/static-rendered output for content and layout. Add client-side
 Examples:
 - Static by default: post pages, navigation structure, cards, metadata.
 - Interactive when justified: mobile menu, theme switcher, search, filters, tabs.
+
+The mobile menu should share one navigation data source across its supported presentations. The default is a full-screen overlay; a site-owner configuration setting may select a slide-out drawer or compact dropdown instead. Each presentation must retain keyboard accessibility, focus management, Escape-to-close behavior, and a clear expanded/collapsed state.
 
 Do not hydrate entire pages just to support one small interaction.
 
