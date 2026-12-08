@@ -19,7 +19,7 @@ Owns the global structure:
 - global navigation and footer
 - typography and design tokens
 - responsive behavior
-- theme behavior, if dark/light themes are included
+- the light theme in v1, with semantic design tokens structured to support a future dark theme
 
 ### B. Page compositions
 
@@ -87,14 +87,14 @@ Provide one obvious place for common site-wide settings:
 - site name and URL
 - navigation
 - social links
-- theme/accent choices
+- theme/accent choices, with light mode as the only shipped v1 theme and dark mode deferred
 - feature switches
 - content collection options
 - featured-content presentation mode (single large feature by default, with a multi-card alternative)
 - post header alignment (center by default, with left as an alternative)
 - post reading-time display (enabled by default, with a site-wide option to disable it)
 
-The featured-content mode and post-header alignment are configured by the site owner in source code. Do not expose them as visitor-facing toggles. Keep configuration typed/validated and avoid turning the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
+The featured-content mode and post-header alignment are configured by the site owner in source code. Do not expose them as visitor-facing toggles. Light mode is the only shipped theme in v1; do not add a theme switcher or dark-theme UI yet. Keep theme-dependent values behind semantic design tokens so a future dark theme can provide alternate token values without requiring component-by-component restyling. Keep configuration typed/validated and avoid turning the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
 
 ### F. Delivery and infrastructure
 
@@ -172,7 +172,8 @@ Use **plain CSS with Astro's scoped component styles** as the initial styling ap
   - `src/styles/global.css` — reset, base element styles, and global defaults;
   - `src/styles/typography.css` — shared reading and editorial typography rules;
   - `src/styles/utilities.css` — only genuinely reusable utility classes.
-- Keep tokens ready for future theme variants (for example, alternate values scoped under a theme attribute or class), but do not build a theme switcher or multiple themes into v1 without a separate product decision.
+- Ship only the warm light theme in v1; do not build a theme switcher or dark-theme UI yet.
+- Structure semantic tokens so future theme variants can override values under a theme attribute or class without requiring component-level color rewrites.
 - Avoid adding Tailwind, CSS Modules, or a CSS-in-JS dependency by default. Revisit only if implementation experience reveals a concrete need.
 
 This approach favors custom visual control, low dependency overhead, and a styling structure that remains understandable to the template owner.
