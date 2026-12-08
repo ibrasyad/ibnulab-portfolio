@@ -18,6 +18,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-010 | The core content model remains post-first; Series may be an optional collection, while Moments are a separate optional short-form collection. | Ordered long-form groupings and short-form updates are useful extensions, but neither should complicate the core post workflow or become a v1 commitment without further scope review. |
 | D-011 | The new site's portable post contract should adopt useful Studio/Shirone metadata while deferring specialized fields without a demonstrated use case. | Preserve practical publishing capabilities and importability without inheriting every legacy or platform-specific behavior. |
 | D-012 | Astro is the chosen framework for the website template. | Astro's content-first, static-first architecture fits a publishing-focused site while allowing small interactive components without making the whole site a client-side application. |
+| D-013 | Use plain CSS with Astro's scoped component styles, supported by centralized design tokens for future theme flexibility. | This keeps the custom editorial design flexible and dependency-light, while Astro already provides component-level style scoping. Centralized semantic tokens make future themes possible without requiring a theme switcher in v1. |
 
 ## Working assumptions to validate
 
@@ -31,7 +32,6 @@ Record decisions here as they are made. Update status when a proposal is confirm
 
 - Project name and branding.
 - Framework and language versions.
-- CSS/styling approach.
 - Exact final content schema, including whether featured and pinned remain separate fields.
 - Whether Series and Moments ship in v1.
 - Whether to ship one template or multiple visual presets.
