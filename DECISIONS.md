@@ -34,6 +34,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-026 | Use hybrid related-post selection: automatically recommend posts by shared category/tags by default, with an optional per-post manual override. | Automatic recommendations work without extra author effort, while explicit curation gives the author control for posts where editorial context matters. |
 | D-027 | Provide previous/next post navigation chronologically by publication date, without per-post overrides. | Chronological navigation is predictable, consistent with the site's default ordering, and requires no additional content metadata or author maintenance. |
 | D-028 | Use a hybrid table of contents: automatically show it on longer posts, with an optional per-post override to force it on or off. | Readers get navigation when an article benefits from it without adding unnecessary UI to short posts; authors retain control when the automatic choice is not appropriate. |
+| D-029 | Show estimated reading time on post pages by default, with a site-wide configuration option to disable it. | Reading time helps visitors judge the commitment of an article, while a central setting lets the site owner keep the article header minimal if preferred; the estimate is derived from content rather than maintained as post metadata. |
 
 ## Working assumptions to validate
 
