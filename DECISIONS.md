@@ -21,7 +21,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-013 | Use plain CSS with Astro's scoped component styles, supported by centralized design tokens for future theme flexibility. | This keeps the custom editorial design flexible and dependency-light, while Astro already provides component-level style scoping. Centralized semantic tokens make future themes possible without requiring a theme switcher in v1. |
 | D-014 | featured and pinned are separate optional Boolean post fields. | Featured controls homepage prominence; pinned controls priority in relevant listings. Keeping them independent allows a post to use either or both behaviors. |
 | D-015 | Post URLs are derived from post filenames; no separate slug frontmatter field is required in v1. | Filename-derived URLs reduce duplicate metadata and keep the writing workflow predictable. Custom permalink overrides are deferred until a concrete need appears. |
-| D-016 | Each post may have one optional category and multiple optional tags. | Category provides broad classification; tags provide more granular, multi-valued discovery and filtering. |
+| D-016 | Each post may have one optional category and multiple optional tags. | Category provides broad classification; tags provide more granular, multi-valued discovery and filtering. |\n| D-017 | Markdown is the default post format, with MDX available as an optional extension. | Markdown keeps everyday writing simple and broadly compatible; MDX remains available for posts that genuinely need custom components or richer embedded content. |
 
 ## Working assumptions to validate
 
