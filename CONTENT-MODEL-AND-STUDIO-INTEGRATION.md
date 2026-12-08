@@ -63,6 +63,20 @@ A post has at most one category, while tags are multi-valued. Category is intend
 
 A published post must have pubDate; a draft may omit it. This conditional rule should be checked by content validation/build logic if it is not expressed directly in the Astro collection schema.
 
+#### Validation policy
+
+Use strict validation for the post collection. Required values must be present and valid, and supplied optional values must match their declared types and constraints. Optional fields remain optional and receive documented defaults where appropriate; validation must not make optional metadata mandatory.
+
+- A post must have a non-empty `title`.
+- A published post must have a valid `pubDate`; a draft may omit it.
+- Date fields must be valid date values and use date-only semantics in the content contract.
+- `featured`, `pinned`, and `draft` must be Booleans when supplied.
+- `tags` must be an array of strings when supplied; omitted tags default to an empty array.
+- `cover`, when supplied, must follow the declared object shape, including its image path and alt text.
+- Invalid content must fail the build with an actionable error rather than silently being coerced or ignored.
+
+The exact Astro/Zod schema syntax and any cross-field refinement for the published-post date requirement will be settled during implementation setup.
+
 The featured and pinned flags are independent. A post may use either, both, or neither. Featured status does not automatically imply pinned status.
 
 #### Identity and URL convention
