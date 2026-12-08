@@ -17,15 +17,15 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-009 | The website remains independent of Ibnulab Studio; any Studio integration uses an explicit adapter and is optional. | Studio currently targets Shirone's repository, schema, assets, and publishing workflow. The new site must remain usable without Studio. |
 | D-010 | The core content model remains post-first; Series may be an optional collection, while Moments are a separate optional short-form collection. | Ordered long-form groupings and short-form updates are useful extensions, but neither should complicate the core post workflow or become a v1 commitment without further scope review. |
 | D-011 | The new site's portable post contract should adopt useful Studio/Shirone metadata while deferring specialized fields without a demonstrated use case. | Preserve practical publishing capabilities and importability without inheriting every legacy or platform-specific behavior. |
+| D-012 | Astro is the chosen framework for the website template. | Astro's content-first, static-first architecture fits a publishing-focused site while allowing small interactive components without making the whole site a client-side application. |
 
 ## Working assumptions to validate
 
 | ID | Proposal | Status |
 |---|---|---|
 | A-001 | “Hybrid” means an opinionated, ready-to-use base combined with modular components/layouts and configuration for common customization. | Accepted |
-| A-002 | Astro is the initial framework candidate, not a final commitment. | Open |
-| A-003 | Static-first delivery is preferred, with client-side code added only for necessary interactions. | Open |
-| A-004 | The first release targets one content-focused website use case rather than every possible site category. | Confirmed by D-004 |
+| A-002 | Static-first delivery is preferred, with client-side code added only for necessary interactions. | Open |
+| A-003 | The first release targets one content-focused website use case rather than every possible site category. | Confirmed by D-004 |
 
 ## Explicitly not decided
 
