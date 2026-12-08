@@ -28,7 +28,10 @@ Do not add a sidebar to the default article layout. Keep the main reading flow c
 - Use Playfair Display for the title.
 - Use Lora for the excerpt and metadata.
 - Keep the excerpt optional and concise (roughly 1–2 sentences).
-- Show publication date and, where useful, an estimated reading time.
+- Show publication date and estimated reading time by default (for example, “December 8, 2026 · 6 min read”).
+- Calculate reading time automatically from the article body; do not require or store a per-post reading-time field.
+- Make the reading-time display configurable through central site configuration, enabled by default. When disabled, show the publication date without the estimate.
+- The words-per-minute assumption and rounding convention are implementation details to define and test during implementation.
 - Author attribution can be omitted or kept subtle on a personal site.
 - Allow long titles to wrap naturally; do not force a fixed title height.
 
@@ -124,7 +127,6 @@ Use a hybrid automatic-and-author-controlled table of contents:
 - Whether article headers should be centered or left-aligned.
 - Whether cover images should be full reading-column width or slightly wider.
 - The exact automatic heading-count threshold for displaying a table of contents.
-- Whether reading time should be displayed.
 - Whether dark mode belongs in the first release.
 - Exact typography scale and spacing values.
 
