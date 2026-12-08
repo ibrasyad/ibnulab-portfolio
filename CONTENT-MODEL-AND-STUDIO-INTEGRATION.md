@@ -70,6 +70,19 @@ The Markdown body follows the frontmatter.
 - Generate stable, crawlable page URLs for each archive page; do not rely on a client-side Load More interaction as the only way to discover older posts.
 - Drafts remain excluded from production archive results before pagination is calculated.
 
+#### Category and tag discovery
+
+Support both dedicated taxonomy archive pages and filtering within the main writing archive:
+
+- Generate a dedicated category page for each category used by at least one published post, using the route pattern `/categories/<category-slug>/`.
+- Generate a dedicated tag page for each tag used by at least one published post, using the route pattern `/tags/<tag-slug>/`.
+- Each taxonomy page lists the published posts assigned to that category or tag. Use the same default publication-date-descending order as other post listings; if pinned priority is enabled for these listings, apply it consistently before pagination.
+- Taxonomy pages should use pagination when their result set exceeds the configured archive page size. Exclude drafts before calculating results or pagination.
+- The main `/writing/` archive also provides category and tag filters. Visitors can combine a category with one or more tags where practical, and can clear filters to return to the full archive.
+- Filtering must preserve the archive's ordering and draft-exclusion rules. Filtered results should remain accessible through stable, shareable URLs rather than relying only on transient client-side state.
+- Taxonomy slugs are derived consistently from category/tag labels. If two distinct labels normalize to the same slug, surface a clear build-time error rather than silently merging them.
+- Do not require a centrally registered taxonomy vocabulary in v1; pages are generated from taxonomy values actually used by published posts.
+
 #### Default post ordering
 
 - The default order for post listings is publication date descending: newest `pubDate` first.
