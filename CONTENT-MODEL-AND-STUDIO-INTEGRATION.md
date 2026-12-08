@@ -69,7 +69,9 @@ Use strict validation for the post collection. Required values must be present a
 
 - A post must have a non-empty `title`.
 - A published post must have a valid `pubDate`; a draft may omit it.
-- Date fields must be valid date values and use date-only semantics in the content contract.
+- `pubDate` and `updatedDate` must be valid date-only values in `YYYY-MM-DD` format; do not treat them as timestamps or infer a time zone.
+- When both dates are present, `updatedDate` must be equal to or later than `pubDate`; reject an earlier update date.
+- A draft may omit `pubDate`; if it supplies both dates, the same chronological consistency rule applies.
 - `featured`, `pinned`, and `draft` must be Booleans when supplied.
 - `tags` must be an array of strings when supplied; omitted tags default to an empty array.
 - `cover`, when supplied, must follow the declared object shape, including its image path and alt text.
