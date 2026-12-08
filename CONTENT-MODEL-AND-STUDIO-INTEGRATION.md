@@ -61,6 +61,15 @@ The Markdown body follows the frontmatter.
 
 
 
+#### Writing archive pagination
+
+- The writing archive uses paginated pages rather than rendering the entire post collection on one page.
+- The initial default is 10 posts per page; expose the page size through central site configuration so the site owner can adjust it.
+- Order posts using the default publication-date-descending rule before dividing them into pages. Apply any explicitly supported pinned priority consistently before pagination, while preserving publication-date order within priority groups.
+- Provide clear Previous and Next navigation and indicate the current page. Omit or disable navigation where no previous or next page exists.
+- Generate stable, crawlable page URLs for each archive page; do not rely on a client-side Load More interaction as the only way to discover older posts.
+- Drafts remain excluded from production archive results before pagination is calculated.
+
 #### Default post ordering
 
 - The default order for post listings is publication date descending: newest `pubDate` first.
