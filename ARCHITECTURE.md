@@ -93,48 +93,54 @@ The featured-content mode and post-header alignment are configured by the site o
 ### F. Delivery and infrastructure
 Start with the simplest deployment path that meets the site's needs. Keep build and deployment configuration separate from content and visual components.
 
-## 3. Suggested source layout
+## 3. Suggested Astro source layout
 
-Illustrative only; adjust to the chosen framework:
+The chosen framework is Astro. The following is a practical starting layout, not a mandate to create empty folders for every category:
 
 ```text
 project/
 ├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── DESIGN-PRINCIPLES.md
-│   └── ...
 ├── public/
 │   └── assets/
 ├── src/
 │   ├── components/
-│   ├── sections/
+│   ├── content/
+│   │   ├── posts/
+│   │   └── pages/
 │   ├── layouts/
 │   ├── pages/
-│   ├── content/
-│   ├── styles/
+│   ├── sections/
 │   ├── config/
+│   ├── styles/
 │   └── utils/
-├── tests/
 ├── scripts/
-├── .github/
-│   └── workflows/
+├── tests/
+├── astro.config.mjs
 ├── package.json
-└── README.md
+└── tsconfig.json
 ```
 
-This is a starting map, not a requirement to create empty folders for every category.
+Use Astro's content collections for structured local content, with collection schemas for frontmatter validation. Keep static assets in `public/` when they need stable public paths; use Astro-managed assets when build-time image processing or module-level imports are useful. Final conventions should be confirmed during the content-model and implementation setup.
 
-## 4. Framework direction
+## 4. Framework decision: Astro
 
-Astro is a reasonable initial candidate because the existing website work already uses Astro and the project is likely to benefit from content-oriented, static-first rendering.
+Astro is the chosen framework for this website template.
 
-However, the framework is **not yet locked**. At restart:
-- confirm the template's intended site type;
-- verify current Astro capabilities and adapter/deployment requirements;
-- compare the cost of staying with Astro against any compelling alternative;
-- choose only after a small proof of concept.
+Reasons:
+- The primary product is a content-focused publishing website rather than a highly interactive application.
+- Astro provides static-first rendering and keeps client-side JavaScript opt-in at the component level.
+- Its content collections provide a structured foundation for Markdown/MDX posts and schema validation.
+- It supports a modular component/page architecture without requiring the entire site to use a client-side UI framework.
 
-Avoid choosing a framework solely because it is familiar, but do not switch without a concrete benefit.
+Initial implementation direction:
+- Astro as the site framework.
+- TypeScript for application code and configuration/content validation.
+- Static site generation as the default rendering mode unless a concrete requirement calls for server rendering.
+- Markdown as the primary post format; add MDX where component-rich authoring has a demonstrated benefit.
+- Astro components and standard CSS for the initial implementation; choose any additional styling system separately.
+- Use client-side JavaScript only for interactions that need it. Do not add React or another UI framework by default.
+
+The Astro choice does not decide the CSS methodology, hosting provider, adapter, exact versions, or final content schema. Those remain separate decisions.
 
 ## 5. Rendering and interactivity
 
