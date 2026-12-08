@@ -59,6 +59,16 @@ The Markdown body follows the frontmatter.
 | draft | Optional | Boolean; defaults to false; drafts may omit pubDate |
 | lang | Optional | Language tag/string; defaults to the site's configured default language |
 
+
+
+#### Draft handling across environments
+
+- Draft posts remain available during local development so authors can write and review unfinished content.
+- Production builds must exclude drafts completely. Drafts must not appear in the homepage, featured or recent-post sections, writing archives, feeds, sitemap, search/discovery output, or related-post recommendations.
+- Published posts appear normally, subject to the site's other listing and presentation rules.
+- A production preview deployment that exposes drafts is not part of v1. A dedicated, access-controlled preview workflow may be designed later without changing the core post model.
+- Build-time filtering must be applied consistently wherever posts are queried; hiding drafts only in the visible page template is insufficient.
+
 A post has at most one category, while tags are multi-valued. Category is intended for broad classification; tags describe more specific topics and can be used for finer-grained discovery. The initial schema does not require a centrally registered category or tag vocabulary.
 
 A published post must have pubDate; a draft may omit it. This conditional rule should be checked by content validation/build logic if it is not expressed directly in the Astro collection schema.
