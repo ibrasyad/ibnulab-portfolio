@@ -1,6 +1,6 @@
 # Homepage Component Specification
 
-**Status:** Agreed initial component direction; visual measurements remain to be refined during design and implementation.
+**Status:** Agreed initial component direction; layout measurements below are starting design targets to validate in implementation.
 
 This document records the homepage component decisions for the warm, personal, journal-like visual direction. It supplements `ARCHITECTURE.md` and `DESIGN-PRINCIPLES.md`.
 
@@ -16,7 +16,24 @@ Render the homepage sections in this order:
 
 The hero should retain the handwritten introductory headline and warm supporting imagery, while staying roughly 30–40% shorter than the first oversized exploration. The introduction and the beginning of the recent-writing section should be visible within a typical desktop viewport where practical.
 
-## 2. Navigation
+## 2. Global layout and spacing
+
+Use a centered content container with a comfortable reading width and consistent side gutters.
+
+Initial layout targets:
+- **Maximum content width:** 1,160px.
+- **Wide desktop gutters:** 32px.
+- **Tablet gutters:** 24px.
+- **Mobile gutters:** 18–20px.
+- **Header height:** approximately 68–76px on desktop; slightly shorter on mobile.
+- **Section spacing:** approximately 64–80px on desktop, 48–56px on tablet, and 40–48px on mobile.
+- **Card internal padding:** approximately 20–24px on desktop and 16–18px on mobile.
+- **Corner radius:** restrained and consistent, approximately 10–14px for cards; smaller controls can use 8–10px.
+- **Borders and shadows:** prefer a subtle warm border and little or no shadow. Avoid a floating-card look on every section.
+
+These are design targets, not rigid pixel requirements. Tighten spacing where needed to preserve the compact first-screen composition.
+
+## 3. Navigation
 
 - Place the site wordmark on the left and primary navigation on the right.
 - Initial navigation items: Home, Writing, and About.
@@ -25,36 +42,40 @@ The hero should retain the handwritten introductory headline and warm supporting
 - On mobile, retain the wordmark and collapse navigation links into a simple accessible menu.
 - Indicate the current page with a restrained visual treatment, such as an underline or color change.
 
-## 3. Hero
+## 4. Hero
 
 - Use the introductory headline: “A little corner of the web for thoughts and creativity.”
 - Set the headline in the selected handwritten accent typeface, with a short supporting sentence beneath it.
 - On desktop, use a balanced two-part composition: text on the left and one calm, warm photograph or still-life image on the right.
-- Keep the headline to approximately two or three lines at common desktop widths.
+- Starting desktop proportions: text approximately 55–60%, image approximately 40–45%.
+- Aim for a compact hero height of approximately 250–320px on common desktop viewports, excluding the global header.
+- Keep the headline to approximately two or three lines at common desktop widths; scale the script text carefully to avoid awkward wrapping.
 - Use at most one small decorative detail, such as a hand-drawn underline.
-- On mobile, stack the text before the image.
+- On mobile, stack the text before the image, reduce the headline size, and keep the image crop shallow enough that the hero does not consume the whole first screen.
 - Keep the hero compact: its purpose is to establish personality and lead naturally into the featured post, not dominate the first screen.
 
-## 4. Featured post
+## 5. Featured post
 
 **Default layout:** horizontal, with the cover image on the left and editorial text on the right.
 
 - Use one prominent featured post by default.
 - Let the image occupy approximately 45–50% of the feature's width.
 - Prefer a landscape image around a 4:3 ratio.
+- Target a total feature height of approximately 220–280px on desktop, depending on content and image crop.
 - Place a small featured label, category/date metadata, a clear serif title, and a concise one- or two-line excerpt in the text area.
 - Give the feature a subtle surface distinction from the page background; keep borders, shadows, and rounding restrained.
-- On narrow screens, stack the image above the text.
+- On narrow screens (around 720px and below), stack the image above the text and preserve a consistent media ratio.
 - Source the feature from the unified post collection; do not introduce a separate project entity or workflow.
 
 A multi-card featured presentation remains a supported alternative, selected by the site owner through central source configuration. It is not a visitor-facing toggle. Both presentation modes should consume the same post data.
 
-## 5. Recent writing
+## 6. Recent writing
 
 **Default count:** three posts.
 
-- Use a three-column grid on wide desktop layouts, two columns at medium widths, and one column on narrow mobile layouts.
-- Place the section heading on the left and a “View all writing” link on the right.
+- Use a three-column grid on wide desktop layouts (starting around 1,024px and above), two columns at medium widths (around 640–1,023px), and one column on narrow mobile layouts.
+- Use a consistent gap of approximately 20–24px on desktop and 16px on mobile.
+- Place the section heading on the left and a “View all writing” link on the right; allow these to wrap cleanly on small screens.
 - Each card may show a cover image, title, short excerpt, and publication date; category metadata may be included where it improves scanning.
 - Keep image proportions consistent across cards, using a landscape crop around 5:3 as the starting point.
 - Limit titles to roughly two lines and excerpts to two or three lines to keep the grid balanced.
@@ -71,7 +92,7 @@ Cover images are optional for posts. The homepage should not require every post 
 - Preserve consistent card dimensions and alignment whether an image is present or not.
 - The same optional-image rule should be respected by the featured-post component.
 
-## 6. About preview and footer
+## 7. About preview and footer
 
 About preview:
 - Keep the homepage introduction short and secondary to the writing.
@@ -84,7 +105,7 @@ Footer:
 - Include a short sign-off and a small set of relevant social/contact links.
 - Avoid repeating the full primary navigation if it adds clutter.
 
-## 7. Initial typography and color direction
+## 8. Initial typography and color direction
 
 The selected first visual-system option is the working baseline:
 
@@ -103,24 +124,37 @@ Color tokens:
 
 Treat these as initial design tokens, not immutable values. Check text contrast and tune the palette during implementation. Use paper texture and decorative imagery sparingly so that they do not reduce readability or page performance.
 
-## 8. Responsive and accessibility expectations
+## 9. Responsive behavior
 
-- Design desktop, tablet, and mobile compositions intentionally rather than simply shrinking desktop layouts.
-- Maintain readable text measures and clear hierarchy at every breakpoint.
+Use these initial breakpoint ranges as a guide; adjust them to the content rather than forcing the design to fit arbitrary device labels.
+
+- **Wide desktop (1,024px and above):** full horizontal navigation; two-part hero; horizontal featured post; three recent-post columns; horizontal About preview.
+- **Tablet (640–1,023px):** compact navigation as space requires; hero remains side-by-side only when text and image have enough room; two recent-post columns; featured post may stack near the lower end of this range.
+- **Mobile (below 640px):** compact header with accessible menu; hero stacks text then image; featured post stacks image then text; recent posts use one column; About preview stacks or simplifies; footer links wrap without horizontal scrolling.
+
+At all widths:
+- Prevent horizontal overflow.
+- Preserve readable text measures and clear hierarchy.
+- Keep touch targets comfortably sized.
+- Let long titles and navigation labels wrap or adapt without clipping.
+- Reserve image dimensions to prevent layout shifts.
+
+## 10. Accessibility expectations
+
 - Ensure cards and links are keyboard accessible, have visible focus states, and expose meaningful accessible names.
 - Do not rely on hover alone to communicate interactivity.
 - Respect reduced-motion preferences for hover and entrance effects.
-- Avoid layout shifts when optional images are absent or load late; reserve media space consistently.
 - Ensure color choices meet accessible contrast requirements, especially for muted text and accent-colored links.
+- Provide useful alternative text for meaningful images; use empty alternative text for purely decorative imagery.
+- Make the mobile navigation operable by keyboard and assistive technology, with a clear expanded/collapsed state.
 
-## 9. Still to refine
+## 11. Still to refine
 
 The following remain open for the next design pass:
 
 - exact type scale and font loading strategy;
-- final desktop/tablet/mobile spacing and dimensions;
 - fallback artwork treatment for posts without cover images;
-- exact card radii, borders, and image treatment;
+- exact card image crop and border treatment;
 - final labels and copy for section headings, navigation, and links;
 - whether dark mode belongs in the first release.
 
