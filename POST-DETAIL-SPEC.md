@@ -83,7 +83,7 @@ Components should use consistent spacing and preserve semantic document structur
 ## 8. End matter and navigation
 
 - After the article, show tags when present.
-- Provide previous/next post navigation where appropriate, without making it visually dominant.
+- Provide previous/next post navigation chronologically by publication date, without manual per-post overrides. Previous points to the immediately older published post; next points to the immediately newer published post. Omit either direction when no such post exists. Exclude drafts and keep the controls visually secondary.
 - Include a subtle “Back to writing” link.
 - Optionally include a short author/about note, but avoid repeating a large homepage-style About section.
 
