@@ -41,6 +41,8 @@ The default featured presentation is one large editorial post feature. An altern
 
 The hero should remain compact enough that the introduction and the beginning of recent writing are visible within a typical desktop viewport, subject to final responsive validation.
 
+Post detail pages use a centered editorial header by default. Left-aligned editorial header treatment is also supported through a validated site-owner source configuration setting; it is not a visitor-facing toggle. Both modes share the same post data and detail-page component.
+
 ### C. Sections and components
 - **Sections** are larger page-level blocks with a clear purpose (hero, featured posts, recent posts, call to action).
 - **Components** are smaller reusable interface elements (buttons, post cards, tags, navigation items).
@@ -57,6 +59,22 @@ Keep content separate from presentation where practical:
 - predictable asset locations and naming conventions
 - optional post metadata for featured or pinned presentation
 
+The portable post contract should cover the practical common denominator:
+- identity and routing: title, slug/path
+- summary and body: excerpt/description, Markdown/MDX body
+- publication state: draft, published date, optional precise publication timestamp, optional update date/timestamp
+- organization: category, tags, optional language
+- presentation: optional cover image and alt text, featured/pinned metadata
+- optional discussion preference if a real comments implementation is adopted
+
+Keep the schema CMS-independent. Unknown metadata should be preserved during content import/editing where practical, rather than silently discarded.
+
+Series can be introduced as an optional collection of ordered post groupings, with title/status and optional default category; posts can reference a series and order. It does not create a project entity or replace posts.
+
+Moments are a distinct optional short-form collection, not a subtype of long-form posts. A Moment may contain short text, publication/draft/pinned state, tags, optional location/mood, and multiple images with alt text. Do not include Moments in the initial core unless v1 scope explicitly adopts them.
+
+Defer specialized fields such as encrypted/password-protected posts, per-post license overrides, custom permalink aliases, manual previous/next URL overrides, and home-content hiding until a concrete requirement justifies their security, UX, and maintenance cost.
+
 The post detail route and publishing workflow should be shared. Avoid introducing a separate project content type unless a concrete future requirement justifies it.
 
 ### E. Configuration
@@ -68,8 +86,9 @@ Provide one obvious place for common site-wide settings:
 - feature switches
 - content collection options
 - featured-content presentation mode (single large feature by default, with a multi-card alternative)
+- post header alignment (center by default, with left as an alternative)
 
-The featured-content mode is configured by the site owner in source code. Do not expose it as a visitor-facing toggle. Keep configuration typed/validated and avoid turning the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
+The featured-content mode and post-header alignment are configured by the site owner in source code. Do not expose them as visitor-facing toggles. Keep configuration typed/validated and avoid turning the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
 
 ### F. Delivery and infrastructure
 Start with the simplest deployment path that meets the site's needs. Keep build and deployment configuration separate from content and visual components.
@@ -147,15 +166,20 @@ Examples:
 
 ## 8. CMS integration
 
-A CMS is optional, not the core product.
+A CMS is optional, not the core product. The website must remain fully usable with a direct content-file workflow and must not depend on Studio at build or runtime.
 
-The template should work with its intended content workflow even without a custom CMS. If integrating Ibnulab Studio or another CMS later:
-- define supported content formats and frontmatter/schema;
-- document asset paths and content conventions;
-- keep preview/build behavior aligned with the actual site renderer;
-- avoid making the template depend on private CMS APIs.
+The current Ibnulab Studio + Shirone combination supports a richer editing/publishing workflow, but it is coupled to Shirone's repository conventions, content schema, asset paths, Markdown extensions, and pull-request publishing flow. Treat those capabilities as a compatibility reference, not as a drop-in integration contract.
 
-The CMS boundary should accommodate the post-first model, including optional featured/pinned metadata, without making Studio a required dependency. Validate this against Studio's actual publishing output before finalizing the integration contract.
+If Studio integration is pursued:
+- define a versioned, explicit adapter between Studio's managed content and the website's portable content contract;
+- document supported frontmatter fields, defaults, and unknown-field preservation;
+- define standalone Markdown versus directory-bundle conventions and media path resolution;
+- align preview rendering with the new site's supported Markdown/MDX components, while safely handling unsupported extensions;
+- define draft/published state mapping and the pull-request/batch-publishing workflow;
+- validate round-trip editing so Studio does not silently discard website-specific metadata;
+- test the adapter against representative posts, assets, series, and (if adopted) Moments.
+
+Do not expose Shirone-specific APIs or assumptions throughout the website. Keep all CMS-specific mapping inside the adapter boundary.
 
 ## 9. Testing strategy
 
@@ -166,7 +190,8 @@ At minimum:
 - tests for critical utilities;
 - smoke checks for key routes;
 - responsive and keyboard-accessibility review;
-- visual review of the default pages.
+- visual review of the default pages;
+- adapter contract and round-trip tests if Studio integration is implemented.
 
 Prefer a small reliable test suite over a large suite that nobody maintains.
 
