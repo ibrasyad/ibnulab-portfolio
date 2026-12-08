@@ -36,9 +36,11 @@ These are design targets, not rigid pixel requirements. Tighten spacing where ne
 ## 3. Navigation
 
 - Place the site wordmark on the left and primary navigation on the right.
-- Initial navigation items: Home, Writing, and About.
-- Keep the header quiet and compact; avoid a large call-to-action button or unnecessary menu items.
-- A theme control may sit at the end of the navigation if light/dark theme support is included.
+- Default primary navigation items: Home, Writing, About, and Contact.
+- Read navigation items from central site configuration. The site owner can add, remove, rename, and reorder items without changing the navigation component.
+- Keep the v1 primary navigation flat and minimal; dropdowns are not part of the default scope.
+- Keep the header quiet and compact; avoid a large call-to-action button or unnecessary menu items. The global search action remains available in the header as a distinct icon control.
+- Light mode is the only shipped theme in v1, so do not include a theme toggle.
 - On mobile, retain the wordmark and collapse navigation links into a simple accessible menu.
 - Indicate the current page with a restrained visual treatment, such as an underline or color change.
 
@@ -156,6 +158,5 @@ The following remain open for the next design pass:
 - fallback artwork treatment for posts without cover images;
 - exact card image crop and border treatment;
 - final labels and copy for section headings, navigation, and links;
-- whether dark mode belongs in the first release.
 
 These are visual refinements, not reasons to reopen the agreed content model or component choices.
