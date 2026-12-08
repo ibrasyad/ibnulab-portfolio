@@ -61,6 +61,13 @@ The Markdown body follows the frontmatter.
 
 
 
+#### Default post ordering
+
+- The default order for post listings is publication date descending: newest `pubDate` first.
+- `updatedDate` is metadata for displaying when a post was revised; it must not change a post's position in the default chronological order.
+- Listings that explicitly honor the `pinned` flag may apply pinned priority as a separate listing rule. Within the resulting priority groups, retain publication-date-descending order.
+- Do not treat `featured` as a sorting flag; it controls homepage featured eligibility independently.
+
 #### Draft handling across environments
 
 - Draft posts remain available during local development so authors can write and review unfinished content.
