@@ -100,7 +100,7 @@ public/
         └── cover.jpg
 ~~~
 
-Use one Markdown file per post for the initial direct-file workflow. Store public post media under a folder named after the post filename slug. Astro content collection configuration and the exact page-content implementation will be finalized during implementation setup.
+Use one Markdown file per post for the initial direct-file workflow, with lowercase kebab-case filenames and the `.md` extension by default. MDX (`.mdx`) is also supported as an opt-in format for posts that genuinely need custom Astro components or richer embedded content. Ordinary prose, notes, and articles should remain Markdown; authors do not need to learn or use MDX unless a concrete post calls for it. Store public post media under a folder named after the post filename slug. Astro content collection configuration and the exact page-content implementation will be finalized during implementation setup.
 
 ### Series — optional collection
 
@@ -182,6 +182,6 @@ A future Studio integration is acceptable only when:
 - Whether Series is included in v1.
 - Whether Moments is included in v1.
 - Whether Studio integration is required at launch or follows the website's first working release.
-- Exact Markdown/MDX extension subset.
+- Exact supported Markdown syntax and MDX component/extension subset.
 - Whether any future migration requirement justifies custom permalink support.
 - Final Astro collection schema implementation and validation mechanics.
