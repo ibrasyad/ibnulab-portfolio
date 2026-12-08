@@ -51,13 +51,15 @@ The Markdown body follows the frontmatter.
 | description | Optional | Short summary for cards and metadata; an excerpt may be generated when absent |
 | pubDate | Required for published posts | Date-only publication date |
 | updatedDate | Optional | Date-only last-updated date |
-| category | Optional | Single category string |
-| tags | Optional | Array of strings; defaults to an empty array |
+| category | Optional | One category string per post; omit when the post has no category |
+| tags | Optional | Zero or more tag strings; defaults to an empty array |
 | cover | Optional | Object containing image and alt; omit the whole object when there is no cover |
 | featured | Optional | Boolean; defaults to false; controls homepage featured eligibility |
 | pinned | Optional | Boolean; defaults to false; controls priority in relevant listings |
 | draft | Optional | Boolean; defaults to false; drafts may omit pubDate |
 | lang | Optional | Language tag/string; defaults to the site's configured default language |
+
+A post has at most one category, while tags are multi-valued. Category is intended for broad classification; tags describe more specific topics and can be used for finer-grained discovery. The initial schema does not require a centrally registered category or tag vocabulary.
 
 A published post must have pubDate; a draft may omit it. This conditional rule should be checked by content validation/build logic if it is not expressed directly in the Astro collection schema.
 
@@ -134,7 +136,7 @@ These are verified capabilities of the current Studio + Shirone combination. The
 
 ## 4. Portable subset and deferred fields
 
-Adopt the practical common denominator first: title, filename-derived slug/path, description, Markdown body, draft/publication/update metadata, category, tags, optional language, optional cover image/alt text, and independent featured/pinned presentation.
+Adopt the practical common denominator first: title, filename-derived slug/path, description, Markdown body, draft/publication/update metadata, optional single category, multiple tags, optional language, optional cover image/alt text, and independent featured/pinned presentation.
 
 Defer unless a concrete requirement appears:
 
