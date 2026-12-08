@@ -26,6 +26,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-018 | Use strict content validation with sensible defaults for optional fields. | Catch malformed or incomplete published content at build time while keeping optional metadata optional and allowing drafts to omit publication dates. |
 | D-019 | Validate known frontmatter fields strictly, while preserving unknown fields and warning about them. | Catch typos and keep the site's contract predictable without discarding metadata that may be used by future CMS integrations or extensions. |
 | D-020 | Reject posts whose updatedDate is earlier than pubDate. | Date-only publication and update metadata should remain chronologically consistent; an update cannot predate the original publication. |
+| D-021 | Draft posts are available in local development but excluded from all production output in v1. | Prevent accidental publication of unfinished content and keep production listings, feeds, and recommendations limited to published posts; a dedicated preview workflow can be added later. |
 
 ## Working assumptions to validate
 
