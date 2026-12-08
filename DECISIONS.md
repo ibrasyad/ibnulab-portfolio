@@ -32,6 +32,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-024 | Provide both dedicated category/tag archive pages and category/tag filters on the main writing archive. | Dedicated URLs support direct linking and focused browsing, while archive filters let visitors narrow the full collection without leaving the writing page. |
 | D-025 | Provide simple client-side keyword search using a build-generated static index, opened through a search icon in the global navigation. | A navigation-level overlay makes search available from anywhere without leaving the current page, while keeping discovery lightweight and independent of a server or third-party search service. |
 | D-026 | Use hybrid related-post selection: automatically recommend posts by shared category/tags by default, with an optional per-post manual override. | Automatic recommendations work without extra author effort, while explicit curation gives the author control for posts where editorial context matters. |
+| D-027 | Provide previous/next post navigation chronologically by publication date, without per-post overrides. | Chronological navigation is predictable, consistent with the site's default ordering, and requires no additional content metadata or author maintenance. |
 
 ## Working assumptions to validate
 
