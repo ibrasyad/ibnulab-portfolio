@@ -33,6 +33,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-025 | Provide simple client-side keyword search using a build-generated static index, opened through a search icon in the global navigation. | A navigation-level overlay makes search available from anywhere without leaving the current page, while keeping discovery lightweight and independent of a server or third-party search service. |
 | D-026 | Use hybrid related-post selection: automatically recommend posts by shared category/tags by default, with an optional per-post manual override. | Automatic recommendations work without extra author effort, while explicit curation gives the author control for posts where editorial context matters. |
 | D-027 | Provide previous/next post navigation chronologically by publication date, without per-post overrides. | Chronological navigation is predictable, consistent with the site's default ordering, and requires no additional content metadata or author maintenance. |
+| D-028 | Use a hybrid table of contents: automatically show it on longer posts, with an optional per-post override to force it on or off. | Readers get navigation when an article benefits from it without adding unnecessary UI to short posts; authors retain control when the automatic choice is not appropriate. |
 
 ## Working assumptions to validate
 
@@ -46,7 +47,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 
 - Project name and branding.
 - Framework and language versions.
-- Final validation details and any additional optional post fields.
+- Final validation details and any additional optional post fields beyond the confirmed `toc` override.
 - Whether Series and Moments ship in v1.
 - Whether to ship one template or multiple visual presets.
 - License and distribution model.
