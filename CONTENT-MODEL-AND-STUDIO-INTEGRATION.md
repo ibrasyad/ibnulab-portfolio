@@ -92,8 +92,12 @@ Provide simple client-side keyword search as part of the writing discovery exper
 - Search across each post's title, description (or generated excerpt when no description exists), rendered/plain-text body content, category, and tags.
 - Search results link directly to the canonical post URL and show useful context such as title, excerpt, and publication date.
 - Search runs in the browser against the generated index. It must not require a network request for each query.
-- Integrate the search control into the writing archive so it complements pagination and category/tag filters rather than replacing them. Search and taxonomy filters should be composable where practical.
-- Keep query state in a stable URL parameter where practical so a search can be shared or revisited. Clearing the query returns to the unsearched archive state.
+- Add a search icon/button to the global navigation on all primary site pages. Activating it opens a search overlay (modal/dialog) without navigating away from the current page.
+- The overlay contains a clearly labeled search input and a results area. It should support keyboard interaction: focus the input when opened, close with Escape, allow result navigation by keyboard, and return focus to the trigger when closed. Provide an accessible dialog name and sensible focus management.
+- Search results link directly to canonical post URLs and show useful context such as title, excerpt, and publication date. Include clear loading, empty-query, and no-results states.
+- Keep the overlay visually consistent with the warm editorial design and usable on mobile as well as desktop. The overlay complements writing archive pagination and category/tag filters rather than replacing them.
+- Support a keyboard shortcut such as Ctrl/Cmd+K where it can be implemented accessibly without interfering with normal browser or assistive-technology behavior.
+- Keep query state in a stable URL parameter where practical so a search can be shared or revisited. Clearing the query returns to the unsearched state.
 - Use a straightforward relevance ordering for matches; where relevance is equivalent, retain publication-date-descending order.
 - Keep the index limited to fields needed for discovery. Do not expose unpublished drafts or unrelated private metadata in the generated client-side asset.
 
