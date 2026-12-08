@@ -29,6 +29,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-021 | Draft posts are available in local development but excluded from all production output in v1. | Prevent accidental publication of unfinished content and keep production listings, feeds, and recommendations limited to published posts; a dedicated preview workflow can be added later. |
 | D-022 | Sort posts by publication date, newest first; updatedDate does not affect ordering. | Publication chronology is the most predictable default for a personal publishing site, while update metadata can still be displayed without causing older posts to jump in listings. |
 | D-023 | The writing archive uses pagination, with a configurable page size defaulting to 10 posts per page. | Pagination keeps the archive manageable as the post collection grows; a configurable page size allows the site owner to tune density without changing the content model. |
+| D-024 | Provide both dedicated category/tag archive pages and category/tag filters on the main writing archive. | Dedicated URLs support direct linking and focused browsing, while archive filters let visitors narrow the full collection without leaving the writing page. |
 
 ## Working assumptions to validate
 
