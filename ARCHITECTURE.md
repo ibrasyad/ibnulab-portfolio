@@ -92,6 +92,7 @@ Provide one obvious place for common site-wide settings:
 - content collection options
 - featured-content presentation mode (single large feature by default, with a multi-card alternative)
 - post header alignment (center by default, with left as an alternative)
+- post reading-time display (enabled by default, with a site-wide option to disable it)
 
 The featured-content mode and post-header alignment are configured by the site owner in source code. Do not expose them as visitor-facing toggles. Keep configuration typed/validated and avoid turning the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
 
