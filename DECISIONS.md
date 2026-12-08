@@ -19,6 +19,8 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-011 | The new site's portable post contract should adopt useful Studio/Shirone metadata while deferring specialized fields without a demonstrated use case. | Preserve practical publishing capabilities and importability without inheriting every legacy or platform-specific behavior. |
 | D-012 | Astro is the chosen framework for the website template. | Astro's content-first, static-first architecture fits a publishing-focused site while allowing small interactive components without making the whole site a client-side application. |
 | D-013 | Use plain CSS with Astro's scoped component styles, supported by centralized design tokens for future theme flexibility. | This keeps the custom editorial design flexible and dependency-light, while Astro already provides component-level style scoping. Centralized semantic tokens make future themes possible without requiring a theme switcher in v1. |
+| D-014 | featured and pinned are separate optional Boolean post fields. | Featured controls homepage prominence; pinned controls priority in relevant listings. Keeping them independent allows a post to use either or both behaviors. |
+| D-015 | Post URLs are derived from post filenames; no separate slug frontmatter field is required in v1. | Filename-derived URLs reduce duplicate metadata and keep the writing workflow predictable. Custom permalink overrides are deferred until a concrete need appears. |
 
 ## Working assumptions to validate
 
@@ -32,7 +34,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 
 - Project name and branding.
 - Framework and language versions.
-- Exact final content schema, including whether featured and pinned remain separate fields.
+- Final validation details and any additional optional post fields.
 - Whether Series and Moments ship in v1.
 - Whether to ship one template or multiple visual presets.
 - License and distribution model.
