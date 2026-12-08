@@ -112,3 +112,77 @@ Components should use consistent spacing and preserve semantic document structur
 - Whether reading time should be displayed.
 - Whether dark mode belongs in the first release.
 - Exact typography scale and spacing values.
+
+
+## 12. Article header alignment configuration
+
+**Default: centered editorial (Option A).** Retain left-aligned editorial (Option B) as a source-code configuration option. This is a site-owner setting, not a reader-facing toggle.
+
+Illustrative configuration:
+
+```js
+export const siteConfig = {
+  postLayout: {
+    headerAlignment: "center", // "center" | "left"
+  },
+};
+```
+
+Both modes use the same post data, header component, typography scale, and responsive behavior. Only alignment and associated spacing change. Validate the setting and fall back to `center` if invalid.
+
+## 13. Ibnulab Studio compatibility findings
+
+Studio is a separate private CMS for the Shirone Astro website. It is not automatically a drop-in CMS for the new independent website. Its capabilities are useful requirements and integration references; compatibility must be established against the new site's actual content schema and repository contract.
+
+### Existing Shirone post metadata
+
+The inspected `src/content.config.ts` defines:
+
+- Core presentation: `title`, `description`, `image`, `category`, `tags`, `lang`.
+- Dates and state: `published`, `publishedAt`, `updated`, `updatedAt`, `draft`, `pinned`.
+- Discussion and visibility: `comment`, `hideHomeContent`.
+- Series: `series`, `seriesOrder`.
+- Licensing: `license` (string or structured object with enable/name/url/author/source details).
+- Encryption: `encrypted`, `password`, `passwordHint`.
+- URL/navigation overrides: `alias`, `permalink`, `prevUrl`, `nextUrl`, `prevTitle`, `prevSlug`, `nextTitle`, `nextSlug`.
+
+This is a compatibility inventory, not a requirement to copy every field. Defer encryption, legacy URL/navigation overrides, comment toggles, and home-hiding behavior unless the new site has a concrete use case. Preserve unknown metadata when importing existing content.
+
+### Additional Studio-managed content
+
+- **Series:** separate Markdown records with title, ongoing/completed status, optional default category, and ordered post membership via `series` and `seriesOrder`. This can be an optional organizational feature; it does not require a separate project content type.
+- **Moments:** separate short-form records with publication date, draft/pinned state, optional location and mood, tags, and an array of images with alt text. Moments are distinct from long-form posts; if adopted, keep them as a separate optional collection.
+
+### Studio editing and publishing capabilities
+
+The current Studio + Shirone combination supports:
+- Hybrid Markdown/source and visual editing, side-by-side live preview, editor-only and preview-only modes.
+- Frontmatter metadata editing that preserves unknown fields and unsupported YAML constructs.
+- Standalone Markdown posts and directory-based page bundles with associated assets.
+- Post creation, duplication, deletion, draft/published state management.
+- Post-local media browsing, upload, preview, and insertion.
+- A safe static preview subset for Shirone Markdown/MDX extensions: admonitions, steps, collapse panels, file trees, annotations, marker highlights, image captions/widths, KaTeX, galleries, and spoilers. Interactive components may remain placeholders.
+- Series management and post membership/order controls.
+- Moments management.
+- Persistent pending-branch saves and batch publishing through a pull request, separate from production publishing.
+
+These are capabilities of the current Studio + Shirone combination, not guaranteed compatibility with the new website until Studio's repository adapter, schema mapping, asset paths, and publishing workflow are deliberately adapted and tested.
+
+### Recommended approach for the new website
+
+- Keep the core content model post-first and CMS-independent.
+- Initial portable fields: title, slug/path, excerpt/description, body, publication/update dates, draft state, category, tags, optional cover image, and featured/pinned presentation.
+- Consider Series as an optional collection if ordered groupings become useful.
+- Treat Moments as a separate optional feature, not part of the initial post model.
+- Defer encryption, licensing overrides, custom permalink aliases, manual previous/next links, comment toggles, and home-hiding controls until needed.
+- Keep a clean boundary between the website schema and any CMS adapter. The website must work without Studio.
+- If Studio integration is pursued, build an explicit adapter for the new site's schema and repository layout rather than assuming the existing Shirone API can be reused unchanged.
+
+## 14. Open decisions for review
+
+- Whether cover images should be full reading-column width or slightly wider.
+- Whether reading time should be displayed.
+- Whether Series should be included in the first release.
+- Whether Moments should be included in the first release.
+- Whether dark mode belongs in the first release.
+- Exact typography scale and spacing values.
