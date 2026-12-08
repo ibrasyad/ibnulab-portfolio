@@ -39,6 +39,8 @@ pinned: false
 
 draft: false
 lang: "en"
+
+toc: true # Optional: force the table of contents on; omit for automatic behavior
 ~~~
 
 The Markdown body follows the frontmatter.
@@ -59,6 +61,7 @@ The Markdown body follows the frontmatter.
 | draft | Optional | Boolean; defaults to false; drafts may omit pubDate |
 | lang | Optional | Language tag/string; defaults to the site's configured default language |
 | relatedPosts | Optional | Array of post filename slugs for a manual related-post override; when omitted, related posts are selected automatically |
+| toc | Optional | Boolean override for the table of contents; when omitted, the site decides automatically based on article length and heading structure. `true` forces it on when eligible headings exist; `false` suppresses it. |
 
 
 
