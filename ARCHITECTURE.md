@@ -13,6 +13,7 @@ The initial product is a content-focused personal website. Its content model is 
 ## 2. High-level layers
 
 ### A. Site shell
+
 Owns the global structure:
 - document shell and metadata defaults
 - global navigation and footer
@@ -21,6 +22,7 @@ Owns the global structure:
 - theme behavior, if dark/light themes are included
 
 ### B. Page compositions
+
 Owns page-level arrangements:
 - home page
 - post listing/index pages
@@ -44,6 +46,7 @@ The hero should remain compact enough that the introduction and the beginning of
 Post detail pages use a centered editorial header by default. Left-aligned editorial header treatment is also supported through a validated site-owner source configuration setting; it is not a visitor-facing toggle. Both modes share the same post data and detail-page component.
 
 ### C. Sections and components
+
 - **Sections** are larger page-level blocks with a clear purpose (hero, featured posts, recent posts, call to action).
 - **Components** are smaller reusable interface elements (buttons, post cards, tags, navigation items).
 - Avoid making every fragment a configurable component. Extract when reuse, clarity, or independent behavior justifies it.
@@ -51,6 +54,7 @@ Post detail pages use a centered editorial header by default. Left-aligned edito
 Do not assume portfolio work requires a separate project grid or project component. A distinct visual treatment can be applied to selected posts when the design calls for it.
 
 ### D. Content and data
+
 Keep content separate from presentation where practical:
 - one primary post collection for articles, notes, case studies, project write-ups, and other published content
 - static pages for content such as About and Contact
@@ -78,6 +82,7 @@ Defer specialized fields such as encrypted/password-protected posts, per-post li
 The post detail route and publishing workflow should be shared. Avoid introducing a separate project content type unless a concrete future requirement justifies it.
 
 ### E. Configuration
+
 Provide one obvious place for common site-wide settings:
 - site name and URL
 - navigation
@@ -91,6 +96,7 @@ Provide one obvious place for common site-wide settings:
 The featured-content mode and post-header alignment are configured by the site owner in source code. Do not expose them as visitor-facing toggles. Keep configuration typed/validated and avoid turning the configuration file into a programming language. If a setting becomes complex, it may belong in a component or dedicated module.
 
 ### F. Delivery and infrastructure
+
 Start with the simplest deployment path that meets the site's needs. Keep build and deployment configuration separate from content and visual components.
 
 ## 3. Suggested Astro source layout
@@ -140,7 +146,7 @@ Initial implementation direction:
 - Astro components and standard CSS for the initial implementation; choose any additional styling system separately.
 - Use client-side JavaScript only for interactions that need it. Do not add React or another UI framework by default.
 
-The Astro choice does not decide the CSS methodology, hosting provider, adapter, exact versions, or final content schema. Those remain separate decisions.
+The Astro choice does not decide hosting provider, adapter, exact versions, or final content schema. Those remain separate decisions.
 
 ## 5. Rendering and interactivity
 
@@ -154,11 +160,21 @@ Do not hydrate entire pages just to support one small interaction.
 
 ## 6. Styling strategy
 
-- Define design tokens for color, spacing, typography, radius, borders, and elevation.
-- Use semantic tokens (for example, `--surface`, `--text`, `--border`, `--accent`) rather than scattering raw color values.
-- Keep component styles close to their components when that improves ownership.
-- Keep global reset, tokens, and typography rules in a small global layer.
-- Avoid a styling system that makes simple changes require understanding a large abstraction stack.
+Use **plain CSS with Astro's scoped component styles** as the initial styling approach.
+
+- Keep component-specific styles close to their Astro components using scoped `<style>` blocks.
+- Maintain a small shared global layer for reset/base rules, typography defaults, and reusable global utilities.
+- Centralize design tokens in CSS custom properties rather than scattering raw values across components.
+- Prefer semantic tokens such as `--color-surface`, `--color-text`, `--color-border`, and `--color-accent`; components should consume these semantic roles rather than depend directly on a particular theme palette.
+- Organize shared styles into a small set of purposeful files, initially:
+  - `src/styles/tokens.css` — color, typography, spacing, radius, border, shadow, and layout tokens;
+  - `src/styles/global.css` — reset, base element styles, and global defaults;
+  - `src/styles/typography.css` — shared reading and editorial typography rules;
+  - `src/styles/utilities.css` — only genuinely reusable utility classes.
+- Keep tokens ready for future theme variants (for example, alternate values scoped under a theme attribute or class), but do not build a theme switcher or multiple themes into v1 without a separate product decision.
+- Avoid adding Tailwind, CSS Modules, or a CSS-in-JS dependency by default. Revisit only if implementation experience reveals a concrete need.
+
+This approach favors custom visual control, low dependency overhead, and a styling structure that remains understandable to the template owner.
 
 ## 7. Extension boundaries
 
