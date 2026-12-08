@@ -91,9 +91,16 @@ Components should use consistent spacing and preserve semantic document structur
 
 - Show a small related-writing section after the end matter.
 - Start with two or three posts, using the same card system as the homepage.
-- Related posts should be selected from shared tags or curated metadata; the selection mechanism can be finalized with the content model.
+- Use hybrid selection: automatically recommend two or three published posts based on shared tags/category by default; allow a per-post `relatedPosts` list of filename slugs to manually override membership and order. An explicit empty list suppresses the section for that post. Validate references at build time, exclude drafts, and omit the section when no suitable recommendations exist.
 - Respect optional cover images and use the same designed fallback treatment as the homepage.
 - Keep the section visually secondary to the article itself.
+
+### Related-post selection contract
+
+- If `relatedPosts` is omitted, choose recommendations automatically using shared tags and category, preferring stronger overlap and using newest publication date as a tie-breaker.
+- If `relatedPosts` is supplied, render the referenced posts in the specified order; an empty array intentionally disables related posts.
+- References use filename-derived post slugs. Missing, duplicate, self-referential, or draft references must produce actionable build errors.
+- Recommendations must never expose drafts. If fewer than two automatic matches exist, show the available match; if none exist, omit the section.
 
 ## 10. Responsive behavior and accessibility
 
