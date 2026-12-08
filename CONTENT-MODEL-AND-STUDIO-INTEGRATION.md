@@ -58,6 +58,7 @@ The Markdown body follows the frontmatter.
 | pinned | Optional | Boolean; defaults to false; controls priority in relevant listings |
 | draft | Optional | Boolean; defaults to false; drafts may omit pubDate |
 | lang | Optional | Language tag/string; defaults to the site's configured default language |
+| relatedPosts | Optional | Array of post filename slugs for a manual related-post override; when omitted, related posts are selected automatically |
 
 
 
@@ -102,6 +103,21 @@ Provide simple client-side keyword search as part of the writing discovery exper
 - Keep the index limited to fields needed for discovery. Do not expose unpublished drafts or unrelated private metadata in the generated client-side asset.
 
 The initial search experience should remain lightweight and accessible, with a labeled input, clear empty state, and a helpful no-results state. More advanced ranking, fuzzy matching, dedicated search infrastructure, or external search providers are deferred unless real content volume or usage demonstrates a need.
+
+#### Related-post selection
+
+Use a hybrid approach for the related-writing section at the end of each post:
+
+- When a post does not define `relatedPosts`, select two or three relevant published posts automatically using shared tags and category. Prefer stronger overlap (shared tags, then shared category) and use publication-date-descending order as a stable tie-breaker.
+- When `relatedPosts` is supplied, use that ordered list as the manual override instead of automatic selection. This lets the author control both membership and presentation order.
+- An explicitly supplied empty array disables the related-post section for that post; omission means automatic selection.
+- Store references as filename-derived post slugs, consistent with the site's URL convention; do not introduce a second post identity field.
+- Validate that every manually referenced slug exists and points to a published post in production. Report missing, duplicate, self-referential, or draft references as actionable build errors rather than silently substituting unrelated content.
+- Never expose drafts through automatic or manual recommendations. If a referenced post becomes a draft, the production build should fail with a clear message so the author can correct the curation.
+- Exclude the current post from automatic results. If fewer than two suitable posts exist, show the available one; omit the section when no suitable related posts exist.
+- Use the existing post-card presentation and optional-cover fallback; keep the section visually secondary to the article.
+
+The exact scoring weights for automatic matching can be tuned during implementation, but the behavior above is the v1 contract.
 
 #### Default post ordering
 
