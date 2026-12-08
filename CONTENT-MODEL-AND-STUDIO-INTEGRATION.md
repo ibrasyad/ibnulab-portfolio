@@ -77,6 +77,18 @@ Use strict validation for the post collection. Required values must be present a
 
 The exact Astro/Zod schema syntax and any cross-field refinement for the published-post date requirement will be settled during implementation setup.
 
+#### Unknown frontmatter fields
+
+Apply a hybrid policy:
+
+- Validate every recognized field strictly against the post contract.
+- Preserve unrecognized frontmatter fields in the source content and through CMS/import-edit-publish round trips wherever feasible.
+- Emit a clear build warning for unknown fields so likely misspellings and unsupported metadata are visible.
+- Unknown fields must not affect rendering, routing, sorting, or other site behavior unless they are intentionally added to the schema in a future change.
+- Do not silently discard unknown metadata during adapter operations. If a tool cannot preserve it, report that limitation clearly before publishing.
+
+This keeps the website's supported contract explicit while allowing future Studio extensions and migrations without unnecessary metadata loss.
+
 The featured and pinned flags are independent. A post may use either, both, or neither. Featured status does not automatically imply pinned status.
 
 #### Identity and URL convention
