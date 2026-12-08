@@ -42,7 +42,10 @@ These are design targets, not rigid pixel requirements. Tighten spacing where ne
 - Keep the v1 primary navigation flat and minimal; dropdowns are not part of the default scope.
 - Keep the header quiet and compact; avoid a large call-to-action button or unnecessary menu items. The global search action remains available at the far right as a distinct icon control.
 - Light mode is the only shipped theme in v1, so do not include a theme toggle.
-- On mobile, retain the wordmark and collapse navigation links into a simple accessible menu.
+- On mobile, retain the wordmark and provide an accessible menu trigger.
+- Default mobile menu presentation: a full-screen overlay with a clear close control and comfortably spaced navigation links.
+- Expose a typed site-owner setting in central configuration to switch the mobile menu presentation among `fullscreen` (default), `drawer` (slide-out side panel), and `dropdown` (compact panel beneath the header). This is a source-code configuration choice, not a visitor-facing toggle.
+- All three presentations use the same configured navigation items and preserve keyboard operation, visible focus, Escape-to-close behavior, appropriate focus management, and an announced expanded/collapsed state.
 - Indicate the current page with a restrained visual treatment, such as an underline or color change.
 
 ## 4. Hero
