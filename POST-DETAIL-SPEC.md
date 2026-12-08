@@ -74,10 +74,18 @@ Components should use consistent spacing and preserve semantic document structur
 
 ## 7. Table of contents
 
-- Do not force a table of contents onto every post.
-- For longer, structured articles, support an optional table of contents generated from H2/H3 headings.
-- On desktop, it may appear as a compact in-flow section near the start of the article or a discreet sticky side rail only if the layout can support it without narrowing the reading column.
-- On mobile, prefer a collapsible in-flow contents panel.
+Use a hybrid automatic-and-author-controlled table of contents:
+
+- By default, automatically show a TOC on longer, structured posts when the article has enough eligible H2/H3 headings to benefit from navigation.
+- Generate entries from the post's H2 and H3 headings, preserving their document order and hierarchy.
+- Support an optional per-post frontmatter field named `toc`:
+  - Omitted: use the automatic length/structure heuristic.
+  - `true`: force the TOC to appear, provided the post has eligible headings.
+  - `false`: suppress the TOC, even when the automatic heuristic would show it.
+- Do not render an empty TOC when a post has no eligible headings.
+- The exact automatic heading-count threshold is an implementation detail to tune against real articles; keep it configurable or easy to adjust.
+- Prefer a compact in-flow TOC near the beginning of the article. On mobile, use a collapsible in-flow contents panel.
+- A sticky desktop side rail is not part of the default behavior; consider it only if later layout testing demonstrates that it does not narrow the reading column or distract from reading.
 - Keep anchor links accessible and ensure heading targets are not obscured by any sticky header.
 
 ## 8. End matter and navigation
@@ -115,7 +123,7 @@ Components should use consistent spacing and preserve semantic document structur
 
 - Whether article headers should be centered or left-aligned.
 - Whether cover images should be full reading-column width or slightly wider.
-- Whether the table of contents should be in-flow only or support a desktop side rail.
+- The exact automatic heading-count threshold for displaying a table of contents.
 - Whether reading time should be displayed.
 - Whether dark mode belongs in the first release.
 - Exact typography scale and spacing values.
