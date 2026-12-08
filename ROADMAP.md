@@ -7,13 +7,13 @@ This roadmap is intentionally staged. Do not begin later phases until the previo
 **Outcome:** A clear product brief and confirmed technical direction.
 
 - [ ] Confirm the meaning of the hybrid approach.
-- [ ] Choose the initial target website category.
+- [x] Choose the initial target website category.
 - [ ] Review 3–5 template references and identify what to learn from them.
-- [ ] Define the minimum useful first release.
+- [x] Define the minimum useful first release direction.
 - [ ] Choose framework and deployment target after a small comparison.
-- [ ] Create a new repository and baseline documentation.
+- [x] Establish the planning repository and baseline documentation.
 
-**Exit criteria:** Scope, target user, stack, and first-release requirements are written down.
+**Exit criteria:** Scope, target user, stack, and first-release requirements are written down. Framework and deployment remain open.
 
 ## Phase 1 — Foundation
 
@@ -58,16 +58,19 @@ This roadmap is intentionally staged. Do not begin later phases until the previo
 
 ## Phase 4 — Content workflow
 
-**Outcome:** Content can be created and maintained reliably.
+**Outcome:** Content can be created and maintained reliably, independently of any CMS.
 
-- [ ] Define content types and schemas.
-- [ ] Add example content.
-- [ ] Define image and asset conventions.
-- [ ] Document Markdown/MDX support if used.
-- [ ] Decide whether an external or custom CMS is needed.
-- [ ] Validate CMS integration separately from the template core.
+- [ ] Implement the portable post schema described in `CONTENT-MODEL-AND-STUDIO-INTEGRATION.md`.
+- [ ] Decide whether featured and pinned are one field or separate fields.
+- [ ] Add example posts covering article, note, and project/case-study use cases.
+- [ ] Define image, page-bundle, and asset conventions.
+- [ ] Define and test the supported Markdown/MDX subset.
+- [ ] Decide whether Series and Moments belong in v1.
+- [ ] Document the direct content-file workflow.
+- [ ] Decide whether Studio integration follows the first working website release.
+- [ ] If integration is approved, implement and test the explicit Studio adapter; do not couple the website core to Studio.
 
-**Exit criteria:** Content workflow is predictable, validated, and documented.
+**Exit criteria:** Content workflow is predictable, validated, documented, and usable without Studio. Any Studio integration passes the adapter acceptance criteria.
 
 ## Phase 5 — Quality and maintainability
 
