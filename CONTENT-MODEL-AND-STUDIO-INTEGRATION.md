@@ -83,6 +83,22 @@ Support both dedicated taxonomy archive pages and filtering within the main writ
 - Taxonomy slugs are derived consistently from category/tag labels. If two distinct labels normalize to the same slug, surface a clear build-time error rather than silently merging them.
 - Do not require a centrally registered taxonomy vocabulary in v1; pages are generated from taxonomy values actually used by published posts.
 
+#### Search
+
+Provide simple client-side keyword search as part of the writing discovery experience:
+
+- Generate a lightweight static search index during the Astro build; the deployed site must not need a search server, database, or third-party search service.
+- Index published posts only. Production drafts must be excluded from the generated index just as they are excluded from archives, feeds, sitemap, and other discovery output.
+- Search across each post's title, description (or generated excerpt when no description exists), rendered/plain-text body content, category, and tags.
+- Search results link directly to the canonical post URL and show useful context such as title, excerpt, and publication date.
+- Search runs in the browser against the generated index. It must not require a network request for each query.
+- Integrate the search control into the writing archive so it complements pagination and category/tag filters rather than replacing them. Search and taxonomy filters should be composable where practical.
+- Keep query state in a stable URL parameter where practical so a search can be shared or revisited. Clearing the query returns to the unsearched archive state.
+- Use a straightforward relevance ordering for matches; where relevance is equivalent, retain publication-date-descending order.
+- Keep the index limited to fields needed for discovery. Do not expose unpublished drafts or unrelated private metadata in the generated client-side asset.
+
+The initial search experience should remain lightweight and accessible, with a labeled input, clear empty state, and a helpful no-results state. More advanced ranking, fuzzy matching, dedicated search infrastructure, or external search providers are deferred unless real content volume or usage demonstrates a need.
+
 #### Default post ordering
 
 - The default order for post listings is publication date descending: newest `pubDate` first.
