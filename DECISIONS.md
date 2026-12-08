@@ -38,6 +38,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-030 | Ship light mode only in v1, but make the design-token system ready for a future dark theme. | The warm journal-like light theme remains the focused visual identity for the first release; semantic theme tokens make a later dark theme possible without adding a second theme's design and testing workload now. |
 | D-031 | Use a minimal, flat primary navigation with configurable items; default to Home, Writing, About, and Contact. | A clean header suits the editorial design, while central configuration lets the site owner add, remove, rename, or reorder links without modifying the navigation component. Dropdown navigation is not part of the default v1 scope. |
 | D-032 | Place the global search icon at the far right of the header, after the primary navigation links. | This keeps search consistently accessible while preserving a clear separation between site navigation and the search action. Activating it opens the agreed accessible search overlay. |
+| D-033 | Use a full-screen overlay as the default mobile navigation presentation, with a site-owner configuration option for drawer or dropdown presentation. | The full-screen treatment gives the small navigation set room to breathe on mobile, while a central setting preserves flexibility without exposing a visitor-facing style toggle. All presentations share the same navigation data and accessible interaction requirements. |
 
 ## Working assumptions to validate
 
