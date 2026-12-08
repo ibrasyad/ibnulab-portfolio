@@ -36,6 +36,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-028 | Use a hybrid table of contents: automatically show it on longer posts, with an optional per-post override to force it on or off. | Readers get navigation when an article benefits from it without adding unnecessary UI to short posts; authors retain control when the automatic choice is not appropriate. |
 | D-029 | Show estimated reading time on post pages by default, with a site-wide configuration option to disable it. | Reading time helps visitors judge the commitment of an article, while a central setting lets the site owner keep the article header minimal if preferred; the estimate is derived from content rather than maintained as post metadata. |
 | D-030 | Ship light mode only in v1, but make the design-token system ready for a future dark theme. | The warm journal-like light theme remains the focused visual identity for the first release; semantic theme tokens make a later dark theme possible without adding a second theme's design and testing workload now. |
+| D-031 | Use a minimal, flat primary navigation with configurable items; default to Home, Writing, About, and Contact. | A clean header suits the editorial design, while central configuration lets the site owner add, remove, rename, or reorder links without modifying the navigation component. Dropdown navigation is not part of the default v1 scope. |
 
 ## Working assumptions to validate
 
