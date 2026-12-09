@@ -1,77 +1,72 @@
-# Getting Started Later
+# Getting Started
 
-This document is a restart guide for when the project is picked up again after a long pause.
+This guide is for setting up and resuming development of the Ibnulab Website Portfolio.
 
-## 1. Re-read in this order
+## 1. Requirements
 
-1. `README.md`
-2. `PROJECT-PLAN.md`
-3. `DECISIONS.md`
-4. `ARCHITECTURE.md`
-5. `ROADMAP.md`
-6. `DESIGN-PRINCIPLES.md`
+- Git
+- Node.js **22.23.4 or newer** (the repository's `.nvmrc` pins 22.23.4)
+- npm **10.9.2** (pinned through `packageManager` in `package.json`)
 
-Do not start coding until the open decisions that affect the first release are resolved.
+Astro's current installation requirements specify Node.js 22.23.4 or newer. See the [official Astro installation guide](https://docs.astro.build/en/install-and-setup/).
 
-## 2. Reconfirm the product
+If you use nvm:
 
-Answer these questions in a short project brief:
+```sh
+nvm install
+nvm use
+node --version
+npm --version
+```
 
-- What kind of website is this template primarily for?
-- Who is the first intended user: only the owner, or other people too?
-- What does “hybrid” mean in this project?
-- What must work immediately after installation?
-- Which customizations should be configuration, and which should remain code?
-- Is a CMS required for the first release, or is a file-based content workflow enough?
-- What hosting and recurring-cost limits apply?
+## 2. Install and run
 
-## 3. Inspect the current ecosystem
+From the repository root:
 
-Before selecting versions or dependencies:
-- check current framework documentation and support status;
-- inspect the existing website and CMS projects only for reusable lessons, not as dependencies;
-- check deployment-provider compatibility and current pricing;
-- verify accessibility and performance guidance;
-- avoid copying old package versions from a previous project.
+```sh
+npm install
+npm run dev
+```
 
-## 4. Create the repository
+Open the local URL printed by Astro in your terminal.
 
-Suggested initial repository setup:
-- `README.md`
-- `docs/` containing this documentation pack
-- `.gitignore`
-- license decision (do not assume one)
-- CI workflow for basic validation
-- issue/PR templates only if they will actually be used
+Create a production build with:
 
-Keep the project independent from:
-- `ibrasyad/ibnulab-shirone`
-- `ibrasyad/ibnulab-studio`
+```sh
+npm run build
+```
 
-Those projects may later integrate through documented interfaces, but should not be merged into this repository.
+Preview the production build locally with:
 
-## 5. Build a small proof of concept
+```sh
+npm run preview
+```
 
-Before committing to the full architecture, build only:
-- one representative page;
-- one content detail page;
-- one reusable section;
-- one configurable design token;
-- one content item;
-- one deployment preview.
+Once `package-lock.json` is committed, use `npm ci` for clean, reproducible installs (including in CI).
 
-Use this to test the framework, styling approach, content workflow, and deployment path.
+## 3. Understand the repository
 
-## 6. Keep the first release small
+- `src/` — Astro application source.
+- `src/pages/` — file-based routes.
+- `src/styles/` — global styles and design tokens.
+- `public/` — static assets served as-is.
+- `docs/` — project planning and architecture documents.
+- `docs/specs/` — accepted feature and page specifications.
+- `docs/guides/` — practical development and maintenance guides.
 
-Do not build a generic page builder or plugin system just because modularity is a goal. First prove that the default template is useful and that its important parts can be changed cleanly.
+Start with the [documentation index](../README.md), then read the project plan, architecture, decision log, and implementation plan.
 
-## 7. Definition of “ready to resume”
+## 4. Working agreements
 
-The project is ready to enter implementation when:
-- hybrid approach is confirmed;
-- target site category is chosen;
-- v1 scope is agreed;
-- stack and hosting are selected;
-- proof-of-concept acceptance criteria are written;
-- repository is created and this documentation is committed.
+- Keep the website implementation and its documentation in this repository.
+- Keep Shirone and Ibnulab Studio as separate projects.
+- Treat accepted specifications and the decision log as the implementation baseline.
+- Prefer small, coherent commits grouped by meaningful milestones.
+- Resolve routine implementation details within the accepted direction; raise substantial product, scope, or architecture trade-offs for review.
+- Do not introduce dependencies or client-side JavaScript without a clear need.
+
+## 5. Current implementation status
+
+The repository currently contains the initial Astro application scaffold. The homepage is a temporary placeholder, not the approved finished homepage.
+
+M0 is complete only when a clean install and production build have been verified and the baseline CI is passing. Continue with the [implementation plan](../IMPLEMENTATION-PLAN.md) for milestone scope and exit criteria.
