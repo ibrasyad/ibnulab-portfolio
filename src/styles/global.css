@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --color-paper: #f7f5ef;
+  --color-cream: #efede5;
+  --color-ink: #2f2f2f;
+  --color-muted: #77766f;
+  --color-sage: #758675;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-paper);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  width: min(100% - 3rem, 54rem);
+  margin-inline: auto;
+  padding-block: 6rem;
+}
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  color: var(--color-sage);
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 6.5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.period {
+  color: var(--color-sage);
+}
+
+.intro {
+  max-width: 38rem;
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  line-height: 1.75;
+}
+
+.note {
+  margin: 3rem 0 0;
+  color: var(--color-muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .page {
+    width: min(100% - 2.5rem, 54rem);
+    padding-block: 4rem;
+  }
+}

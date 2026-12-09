@@ -1,32 +1,59 @@
-# Independent Template Project
+# Ibnulab Website Portfolio
 
-**Status:** Parked / planning only  
-**Working title:** TBD  
-**Product scope:** A template-first software project  
-**Primary motivation:** Control and long-term ownership  
-**Architecture direction:** Hybrid — an opinionated ready-to-use foundation with modular, configurable parts
+**Status:** Astro foundation scaffolded; M0 in progress  
+**Framework:** Astro 7 + TypeScript  
+**Repository:** This repository contains both the project documentation and website implementation.
 
-This repository is intended to hold the project's product and technical decisions before implementation begins. It is deliberately independent from Ibnulab Studio and the existing `ibnulab-shirone` website/content repository.
+Ibnulab is a content-focused personal website: a warm, editorial home for writing, projects, experiments, and things learned along the way. The site is being built as an independently maintainable Astro application, with a portable content model and an optional integration boundary for Ibnulab Studio.
 
-## What this project is
+## Project structure
 
-A template that gives its owner a polished, useful starting point without locking them into one developer's release cycle or a rigid set of design decisions. It should be straightforward to use as-is, while still being understandable and changeable at the component, layout, and configuration levels.
+```text
+.
+├── docs/
+│   ├── README.md
+│   ├── specs/
+│   └── guides/
+├── src/
+│   ├── pages/
+│   └── styles/
+├── public/
+├── astro.config.mjs
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
-The hybrid direction is recorded as a **working interpretation**: a coherent default template plus modular customization. Confirm or revise this interpretation when the project is resumed.
+## Start here
 
-## Documentation
+- [Documentation index](docs/README.md)
+- [Project plan](docs/PROJECT-PLAN.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Design principles](docs/DESIGN-PRINCIPLES.md)
+- [Decision log](docs/DECISIONS.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Implementation plan](docs/IMPLEMENTATION-PLAN.md)
+- [Getting started guide](docs/guides/GETTING-STARTED.md)
 
-- [Project plan](PROJECT-PLAN.md) — purpose, users, scope, success criteria.
-- [Architecture](ARCHITECTURE.md) — proposed structure and technical boundaries.
-- [Design principles](DESIGN-PRINCIPLES.md) — visual and product principles.
-- [Decision log](DECISIONS.md) — confirmed decisions, assumptions, and open questions.
-- [Roadmap](ROADMAP.md) — staged implementation plan.
-- [Getting started later](GETTING-STARTED.md) — restart checklist.
+## Technical direction
 
-## Important boundary
+- Astro with TypeScript; static-first output.
+- Astro content collections for structured local content.
+- Markdown by default; MDX is opt-in.
+- One primary post collection for writing and portfolio-related work.
+- Filename-derived post URLs.
+- Centralized semantic design tokens and plain CSS.
+- Minimal client-side JavaScript, added only for necessary interactions.
+- Warm editorial/light visual direction in v1.
 
-This is not a continuation or replacement of Ibnulab Studio. Studio remains its own CMS project. This template project may eventually integrate with a CMS, including Studio, but should not depend on Studio being finished or available.
+## Project boundaries
 
-## Current state
+- **Shirone** remains a separate existing project and is a reference for migration/compatibility only.
+- **Ibnulab Studio** remains a separate authoring/publishing application. Website integration is optional and must use an explicit adapter.
+- The website must remain usable and buildable without Studio.
 
-No repository, codebase, framework, or deployment target is locked in by this document pack. The goal is to preserve a sound starting point, not to create premature technical commitments.
+## Development
+
+The repository pins Node.js through `.nvmrc` and pins Astro in `package.json`. Install dependencies with `npm install`, start the local server with `npm run dev`, and create a production build with `npm run build`.
+
+The lockfile and clean-install verification will be added once the scaffold is installed in a Node environment that meets Astro's current minimum requirement. See [the implementation plan](docs/IMPLEMENTATION-PLAN.md) for M0 exit criteria.
