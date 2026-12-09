@@ -247,3 +247,8 @@ Prefer a small reliable test suite over a large suite that nobody maintains.
 - Run tests and a production build after updates.
 - Keep a changelog for template-level breaking changes.
 - Avoid modifying vendor code directly; wrap or replace it where possible.
+
+
+## 11. Header layout defaults
+
+The shared site header uses vertically centered content, 32px desktop horizontal padding, and 20px mobile horizontal padding. The wordmark and navigation/search group are separated by flexible remaining space so the layout can adapt to different label lengths and viewport widths. The search control uses a 20px simple-outline icon. These are defaults, not hard-coded constraints: expose alignment, responsive padding, search icon size, and icon style through central site-owner configuration. Keep these layout settings independent from the previously established header height, background, sticky behavior, wordmark, and navigation settings.
