@@ -346,3 +346,17 @@ Individual writing posts use the accepted calm editorial reading baseline docume
 ## About, Contact, and shared footer
 
 The v1 About and Contact routes are static pages, separate from the unified post collection. The About page uses an editable, first-person personal narrative rather than a résumé-style layout. The Contact page provides a configured direct email link and optional public profile links; no backend contact form is required. One quiet, responsive footer is shared across all routes, with configured links and an automatically generated copyright year. See `STATIC-PAGES-SPEC.md` for the accepted experience baseline.
+
+
+## Site-wide essentials
+
+The v1 site-wide baseline is accepted in `SITE-WIDE-ESSENTIALS-SPEC.md` (D-066). Apply it consistently across the homepage, Writing archive and taxonomy routes, post detail pages, About, and Contact:
+
+- Keep global search accessible and build-generated, indexing published posts only with no per-query network requests.
+- Generate unique page metadata, canonical URLs, social previews, and conservative structured data from centralized site identity/configuration and content metadata.
+- Publish a static RSS feed, canonical XML sitemap, and `robots.txt` referencing the sitemap; exclude drafts, search states, and non-public routes.
+- Provide a designed 404 response and graceful handling of missing optional content while preserving strict build-time validation.
+- Treat semantic structure, keyboard access, visible focus, dialog focus management, contrast, useful image alternatives, and reduced-motion support as baseline requirements.
+- Preserve static-first rendering, minimize client JavaScript and third-party resources, and do not add analytics, tracking, advertising, or remote search by default.
+
+See `SITE-WIDE-ESSENTIALS-SPEC.md` for the complete requirements and implementation acceptance checklist. Routine library and technical choices are resolved during implementation against that specification.
