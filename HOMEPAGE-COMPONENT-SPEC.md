@@ -227,3 +227,13 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 - Make animation style, animation duration, and item spacing configurable through site-owner settings.
 - Respect reduced-motion preferences and ensure opening/closing remains understandable without animation.
 - Preserve keyboard operation, focus management, an accessible expanded state, and clear focus indication.
+
+
+## 16. Mobile navigation typography and controls
+
+- Use 22px Medium (500) typography for mobile navigation items by default.
+- Indicate the active page with Sage Green text; do not add an underline or decorative dot by default.
+- Replace the hamburger menu trigger with an X close icon in the same header position while the menu is open.
+- Keep the menu focused on navigation; do not add a separate footer or social-link block.
+- Expose navigation font size, weight, and active-state styling through site-owner configuration.
+- Give the close control an accessible name such as "Close menu" and preserve focus management when opening and closing the overlay.
