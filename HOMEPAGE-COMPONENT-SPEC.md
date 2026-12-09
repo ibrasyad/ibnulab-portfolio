@@ -269,3 +269,15 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 - Make the supporting sentence configurable as homepage content. Use a concise, single-line tagline as the default rather than hard-coding the copy into the component.
 - Keep the image optional. When absent, adapt spacing and text width so the hero remains intentional and balanced.
 - Preserve readable contrast, useful alternative text for meaningful imagery, and responsive stacking with text before the image on mobile.
+
+
+## 20. Hero image source and visual direction
+
+- Use a cozy-workspace visual direction by default: warm, natural workspace photography with details such as a desk, journal, books, coffee, and soft daylight.
+- By default, use the original cover image belonging to the featured post as the homepage hero image. Reuse the existing post cover asset rather than maintaining a duplicate hero image.
+- If the featured post has no cover image, use a separately configurable site-owner fallback hero image when supplied.
+- If neither source is available, omit the image region and let the hero adapt into an intentional text-led layout; do not render a broken image or empty media slot.
+- Keep the image-source strategy and fallback asset configurable through typed, validated site-owner settings where practical. These are source configuration values, not visitor-facing controls.
+- Use the existing image presentation defaults: vertically centered against the hero text, rounded-rectangle crop, and subtle warm-toned treatment.
+- Preserve meaningful alternative text, responsive image sizing, and mobile stacking with text before the image.
+- The selected image source must not alter the featured post's own cover metadata or duplicate its content record.
