@@ -247,3 +247,14 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 - Make the full padded navigation-item area clickable, not just the text; preserve comfortable pointer and keyboard interaction.
 - Set desktop navigation item spacing to 28px.
 - Expose visual styling and spacing through site-owner configuration where useful, while retaining inline desktop navigation as the default behavior.
+
+
+## 18. Configurable hero composition
+
+- Default desktop composition: introductory text on the left and one calm, warm image on the right.
+- Expose the desktop hero composition through a typed, validated site-owner source-configuration setting, not a visitor-facing toggle.
+- Supported composition values should include `split` (default; text left, image right), `centered` (centered text-only treatment), `full-visual` (full-width visual with carefully legible text treatment), and `asymmetric` (editorial asymmetric arrangement).
+- All modes use the same headline, supporting copy, and optional image data; selecting a mode changes presentation, not content structure.
+- The hero image is optional. If no image is configured, use an intentional text-only presentation and avoid reserving a broken or empty image area.
+- Preserve the compact hero intent and responsive behavior. On mobile, stack text before any image and adapt or simplify compositions that do not translate naturally to a narrow viewport.
+- Validate every supported mode for readability, contrast, keyboard/accessibility, and layout stability. This is a site-owner setting, not a visitor-facing control.
