@@ -277,3 +277,8 @@ Mobile navigation items default to 22px Medium (500), with the active page indic
 ## 16. Desktop navigation behavior and configuration
 
 Desktop navigation remains visible inline and does not collapse into a hamburger at wider breakpoints. The active item uses Sage Green text; hover feedback is a color-only transition. Each item has a comfortable padded interaction area, with 28px spacing between items by default. Keep presentation and spacing configurable where useful, and ensure keyboard focus is visible independently of hover styling.
+
+
+## 17. Homepage hero configuration
+
+Keep homepage hero content separate from its visual composition. The default desktop presentation is a split layout with introductory text on the left and a calm, warm image on the right. Expose a typed, validated site-owner setting with `split` as the default and `centered`, `full-visual`, and `asymmetric` alternatives. This is source configuration, not a visitor-facing toggle. All modes consume the same hero content and optional image data; an omitted image must produce an intentional text-only/fallback presentation. Adapt each supported mode for mobile, prioritizing text before imagery, compact height, readable contrast, and accessibility. Avoid turning this into an unrestricted page-builder system.
