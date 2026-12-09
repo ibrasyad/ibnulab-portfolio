@@ -1,8 +1,7 @@
 # Implementation Plan
 
-**Status:** Proposed implementation plan — awaiting overall review.
-**Planning source of truth:** This repository.
-**Implementation repository:** Proposed new repository, `ibrasyad/ibnulab-website` (name and creation pending approval).
+**Status:** Approved implementation direction — M0 in progress.
+**Source of truth:** This repository (`ibrasyad/ibnulab-portfolio`), with project documentation in `docs/` and the Astro implementation at the repository root.
 
 ## 1. Objective
 
@@ -12,16 +11,18 @@ This plan is deliberately milestone-oriented. Routine technical details are reso
 
 ## 2. Repository strategy
 
-Keep responsibilities separate:
+Use one repository for the website's planning documentation and implementation:
 
-| Repository | Responsibility |
+| Location / project | Responsibility |
 |---|---|
-| `ibnulab-portfolio` | Product decisions, specifications, architecture notes, implementation plan, and roadmap. |
-| Proposed `ibnulab-website` | Independent Astro website source, tests, content examples, setup documentation, and releases. |
+| Repository root | Astro application, package/configuration files, public assets, and root README. |
+| `docs/` | Product decisions, architecture, design principles, implementation plan, and roadmap. |
+| `docs/specs/` | Accepted page and feature specifications. |
+| `docs/guides/` | Setup, authoring, maintenance, and contributor guidance. |
 | `ibnulab-shirone` | Existing live/template implementation during transition; reference for migration and compatibility only. |
 | `ibnulab-studio` | Independent authoring/publishing application; optional integration target through an explicit adapter. |
 
-Do not replace or repurpose Shirone during development. Build the new site alongside it, validate it, and switch publishing/deployment only after the new site is ready.
+Keep Shirone and Studio as separate projects with their existing boundaries. Do not replace, repurpose, or couple the new site to either project.
 
 ## 3. Repository audit findings
 
@@ -97,12 +98,12 @@ Compatibility acceptance requires representative posts to survive edit, preview,
 ## 6. Delivery milestones
 
 ### M0 — Repository and development foundation
-- Create the independent implementation repository.
-- Scaffold Astro + TypeScript with a pinned package manager and lockfile.
+- Restructure the existing documentation into `docs/`, `docs/specs/`, and `docs/guides/`; update internal links.
+- Replace the stale root README and add a documentation index at `docs/README.md`.
+- Scaffold the Astro + TypeScript application at this repository's root, with a pinned package manager and lockfile.
 - Establish scripts for development, checks, tests, and production build.
 - Add CI for clean install, type/content checks, tests, and build.
-- Add a concise README and contributor/agent guidance.
-- Confirm clean local setup and first production build.
+- Confirm clean local setup and the first production build.
 
 **Exit criteria:** A clean checkout installs, runs locally, passes baseline checks, and builds a deployable static site.
 
@@ -191,7 +192,7 @@ Do not add these unless a later milestone explicitly approves them:
 
 ## 9. Decisions still requiring milestone review
 
-1. **Implementation repository identity:** approve creation of a new repository named `ibnulab-website`, or specify a different name. The implementation must remain separate from both the planning repository and Shirone.
+1. **Repository strategy — decided:** planning documentation and Astro implementation live in this same repository. Shirone and Studio remain separate.
 2. **Hosting/deployment:** defer provider selection until the first production build and portability needs are verified. Recommend a static deployment path with preview builds and custom-domain support; no provider lock-in in application code.
 3. **Studio cutover:** keep the current publishing target unchanged until the new site passes M5 and M6 acceptance.
 
