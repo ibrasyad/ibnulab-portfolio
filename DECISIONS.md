@@ -43,6 +43,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-035 | Use a transparent-at-top header that becomes solid after scrolling by default, with site-owner configuration options for always-solid or always-translucent backgrounds. | The transparent initial state blends the header into the homepage introduction, while the solid scrolled state preserves legibility. A separate `scroll`, `solid`, or `translucent` setting keeps background treatment independent from sticky-header behavior. Respect reduced-motion preferences. |
 | D-036 | Use a comfortable header height by default, with independently configurable desktop and mobile dimensions. | A 76px desktop header and 64px mobile header provide comfortable room for the wordmark and controls without overpowering the compact editorial layout. Central configuration lets the owner tune either dimension later without modifying the header component. |
 | D-037 | Use a symbol-plus-text wordmark by default, with a site-owner configuration toggle for text-only presentation and a replaceable symbol asset. | A restrained symbol adds a recognizable brand mark while keeping the header editorial and personal. Central configuration allows the owner to switch presentation or replace the symbol without changing header component code; the text remains a reliable fallback if the asset is unavailable. |
+| D-038 | Defer the final wordmark symbol design to a later branding pass; an organic, hand-drawn mark is the current preference, not a final commitment. | This preserves the chosen warm, journal-like direction without prematurely locking the identity before visual exploration. Revisit and settle the symbol before creating the final logo asset. |
 
 ## Working assumptions to validate
 
@@ -54,7 +55,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 
 ## Explicitly not decided
 
-- Project name and branding.
+- Project name and branding. The final wordmark symbol design is deferred; revisit the current organic/hand-drawn preference during the branding pass before finalizing logo assets.
 - Framework and language versions.
 - Final validation details and any additional optional post fields beyond the confirmed `toc` override.
 - Whether Series and Moments ship in v1.
