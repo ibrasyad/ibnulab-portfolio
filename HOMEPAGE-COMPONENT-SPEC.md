@@ -258,3 +258,14 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 - The hero image is optional. If no image is configured, use an intentional text-only presentation and avoid reserving a broken or empty image area.
 - Preserve the compact hero intent and responsive behavior. On mobile, stack text before any image and adapt or simplify compositions that do not translate naturally to a narrow viewport.
 - Validate every supported mode for readability, contrast, keyboard/accessibility, and layout stability. This is a site-owner setting, not a visitor-facing control.
+
+
+## 19. Hero image and supporting copy details
+
+- Vertically center the hero image against the complete text block by default.
+- Use a rounded-rectangle image crop by default, with a restrained corner radius consistent with the site's card language.
+- Apply a subtle warm-toned image treatment by default. Keep photography natural; avoid heavy filters or overlays that obscure image detail.
+- Keep image vertical alignment, corner radius/shape treatment, and warmth treatment configurable through typed site-owner settings where practical.
+- Make the supporting sentence configurable as homepage content. Use a concise, single-line tagline as the default rather than hard-coding the copy into the component.
+- Keep the image optional. When absent, adapt spacing and text width so the hero remains intentional and balanced.
+- Preserve readable contrast, useful alternative text for meaningful imagery, and responsive stacking with text before the image on mobile.
