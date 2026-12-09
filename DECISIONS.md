@@ -57,6 +57,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-056 | Use “Exploring ideas, making things, and figuring it out along the way.” as the default homepage hero headline, with the wording configurable as site content. | The phrase reflects the owner's lifelong self-directed, learn-by-doing approach (“otodidak”) and gives the site a personal, authentic voice without turning the introduction into a promotional slogan. |
 | D-057 | Use Playfair Display for the homepage hero headline, with “along the way” highlighted in Dancing Script. | The editorial serif keeps the headline readable and cohesive with the site's typography, while a selective handwritten accent gives the personally meaningful phrase warmth and character without making the whole heading difficult to read. |
 | D-058 | Use a compact, balanced hero headline size, with responsive line wrapping. | This keeps the introduction prominent but controlled, preserving the compact hero and allowing visitors to reach featured and recent writing sooner. |
+| D-059 | Left-align homepage hero text by default, with center alignment available through site-owner configuration. | Left alignment supports the split hero's natural editorial reading flow, while a configuration option preserves the softer centered treatment without changing shared hero content. |
 | D-053 | Use a text-left/image-right homepage hero by default, with the composition configurable by the site owner. | The balanced editorial layout supports the warm journal-like identity, while a source setting preserves the ability to try centered text-only, full-width visual, or asymmetric compositions later without rewriting the homepage. |
 
 ## Working assumptions to validate
@@ -265,3 +266,13 @@ For future decisions, use:
 - **Alternatives:** A larger, bold editorial headline; a smaller, understated headline.
 - **Consequences:** The introduction remains visually important without dominating the first viewport or pushing featured/recent writing too far down. Responsive typography and wrapping must preserve comfortable reading and the established serif/script hierarchy.
 - **Revisit when:** Responsive visual testing shows that the headline is too dominant, too quiet, or wraps awkwardly at common viewport widths.
+
+
+### D-059 — Homepage hero text alignment
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Define the default alignment for the homepage hero's introductory text in the split text-left/image-right composition.
+- **Decision:** Left-align the hero text by default. Provide a typed, validated site-owner configuration option for centered alignment as an alternative. This is a source-level presentation setting, not a visitor-facing control.
+- **Alternatives:** Center-align the hero text by default; support only one fixed alignment.
+- **Consequences:** The default split hero has a clear editorial reading flow and aligns naturally with the image beside it. Owners can select a softer centered treatment without changing the headline content, image source, or hero composition data.
+- **Revisit when:** Visual and responsive testing shows that another alignment works better for the selected hero composition or content length.
