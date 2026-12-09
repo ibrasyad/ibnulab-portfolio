@@ -1,7 +1,7 @@
 # Ibnulab Website Portfolio
 
-**Status:** In active planning and implementation  
-**Framework:** Astro + TypeScript  
+**Status:** Astro foundation scaffolded; M0 in progress  
+**Framework:** Astro 7 + TypeScript  
 **Repository:** This repository contains both the project documentation and website implementation.
 
 Ibnulab is a content-focused personal website: a warm, editorial home for writing, projects, experiments, and things learned along the way. The site is being built as an independently maintainable Astro application, with a portable content model and an optional integration boundary for Ibnulab Studio.
@@ -14,16 +14,15 @@ Ibnulab is a content-focused personal website: a warm, editorial home for writin
 │   ├── README.md
 │   ├── specs/
 │   └── guides/
-├── public/
 ├── src/
-├── scripts/
-├── tests/
+│   ├── pages/
+│   └── styles/
+├── public/
 ├── astro.config.mjs
 ├── package.json
+├── tsconfig.json
 └── README.md
 ```
-
-The application directories and Astro configuration will be introduced during M0. The documentation is organized under `docs/`.
 
 ## Start here
 
@@ -53,6 +52,8 @@ The application directories and Astro configuration will be introduced during M0
 - **Ibnulab Studio** remains a separate authoring/publishing application. Website integration is optional and must use an explicit adapter.
 - The website must remain usable and buildable without Studio.
 
-## Development status
+## Development
 
-The project is progressing milestone by milestone. M0 establishes the repository structure and development foundation. See the [implementation plan](docs/IMPLEMENTATION-PLAN.md) for scope and exit criteria.
+The repository pins Node.js through `.nvmrc` and pins Astro in `package.json`. Install dependencies with `npm install`, start the local server with `npm run dev`, and create a production build with `npm run build`.
+
+The lockfile and clean-install verification will be added once the scaffold is installed in a Node environment that meets Astro's current minimum requirement. See [the implementation plan](docs/IMPLEMENTATION-PLAN.md) for M0 exit criteria.
