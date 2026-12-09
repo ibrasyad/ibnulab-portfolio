@@ -322,3 +322,12 @@ Treat the hero headline as the primary introduction. Supporting copy uses a mini
 ## Homepage hero supporting line and spacing
 
 The default homepage hero supporting line is **“Learning as I go.”** Store it with editable homepage content/configuration, not inside the hero component. Keep the line short and understated so the headline remains dominant. Use moderate spacing between headline and supporting line, and moderate separation between the hero and featured-post section. Implement these as centralized design-token or typed presentation values so responsive refinement does not require changing component structure.
+
+
+## Homepage hero action and responsive image behavior
+
+The homepage hero provides one understated **“Explore my writing”** link to the writing archive. The featured-post-derived hero image links to that featured post when present; omit the link when no image is rendered. Keep mobile image visibility configurable through typed site-owner configuration, defaulting to visible and stacked after the text. These are presentation and navigation behaviors, not visitor-facing configuration controls.
+
+## Project decision workflow
+
+Use the established product direction, design system, and accepted decisions to resolve routine implementation and visual details without repeatedly requesting approval. Keep configuration options for meaningful future flexibility, but avoid unnecessary toggles. Bring the user into decisions that materially affect product identity, architecture, content strategy, accessibility, or major user experience, and organize discussion around coherent milestones with reviewable outcomes.
