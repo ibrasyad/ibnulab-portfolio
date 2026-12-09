@@ -291,3 +291,8 @@ Use **“Exploring ideas, making things, and figuring it out along the way.”**
 ## Homepage hero headline typography
 
 Render the default hero headline primarily in **Playfair Display**, with **“along the way”** selectively highlighted in **Dancing Script**. Use the script face as a restrained handwritten accent, not for the entire heading. Preserve clear reading order and legibility across desktop and mobile; keep the typography treatment independent of the hero composition setting.
+
+
+## Homepage hero headline scale
+
+Use a compact, balanced headline scale: prominent enough to anchor the introduction, but restrained enough to preserve the compact hero and bring featured/recent writing into view sooner. Allow natural responsive line wrapping; do not hard-code desktop line breaks for mobile. Preserve legibility and the Playfair Display/Dancing Script hierarchy at all supported widths.
