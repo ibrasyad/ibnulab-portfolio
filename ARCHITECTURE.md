@@ -331,3 +331,8 @@ The homepage hero provides one understated **“Explore my writing”** link to 
 ## Project decision workflow
 
 Use the established product direction, design system, and accepted decisions to resolve routine implementation and visual details without repeatedly requesting approval. Keep configuration options for meaningful future flexibility, but avoid unnecessary toggles. Bring the user into decisions that materially affect product identity, architecture, content strategy, accessibility, or major user experience, and organize discussion around coherent milestones with reviewable outcomes.
+
+
+## Writing archive experience
+
+The v1 `/writing/` route uses a compact archive introduction, category/tag filtering, result context, an editorial vertical list, and crawlable pagination. Reuse the same post-row presentation for category and tag archive routes. Rows support optional cover thumbnails with a consistent fallback, quiet category/date metadata, title, excerpt, useful tags, and a restrained pinned indicator. Apply published-post filtering, pinned priority, and publication-date-descending order consistently before pagination. Keep keyword search in the existing global search overlay rather than duplicating a full search interface in the archive. Refer to `WRITING-ARCHIVE-SPEC.md` for the accepted experience baseline and implementation requirements.
