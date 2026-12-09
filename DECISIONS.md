@@ -317,3 +317,13 @@ For future decisions, use:
 - **Alternatives:** A dense multi-column card grid or a more visual masonry-style archive.
 - **Consequences:** The archive emphasizes reading and scanning, complements the image-card presentation on the homepage, and remains compact as the post collection grows. Routine dimensions and styling are deferred to implementation and responsive QA.
 - **Revisit when:** A working implementation or usability testing demonstrates that a different listing presentation materially improves browsing.
+
+
+### D-064 — Post detail reading experience
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Establish the v1 presentation and navigation baseline for individual writing posts.
+- **Decision:** Adopt the accepted `POST-DETAIL-SPEC.md` baseline: a calm, centered editorial article header; optional slightly wider cover image; narrow, comfortable reading column; restrained in-flow table of contents; consistent semantic content components; quiet end matter and chronological previous/next navigation; and a small related-writing section. Retain the previously agreed hybrid TOC and related-post behavior, automatic reading-time display by default, and configurable centered/left header alignment. Keep the default article experience free of sidebars, sticky TOC rails, floating action toolbars, comments, and reactions.
+- **Alternatives:** A sidebar-led layout, sticky table-of-contents rail, or engagement/action-heavy article template.
+- **Consequences:** Long-form reading remains the primary activity. The article presentation complements the expressive homepage and compact archive without competing with the content. Routine typography, spacing, responsive, and component details are resolved during implementation and QA.
+- **Revisit when:** Real content, accessibility review, or responsive testing demonstrates a meaningful usability problem.
