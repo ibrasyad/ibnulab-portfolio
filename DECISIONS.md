@@ -100,3 +100,18 @@ For future decisions, use:
 - **Alternatives:** Slightly above/below-center alignment; narrower or wider horizontal padding; fixed 48px or 64px wordmark/navigation gaps; 18px or 22px search icon; heavier or filled icon treatment.
 - **Consequences:** The header has balanced vertical alignment, comfortable but controlled edge spacing, and a layout that adapts naturally to different wordmark and navigation lengths. The search affordance remains visually light and consistent with the minimal navigation.
 - **Revisit when:** Responsive testing or final branding/icon design shows a clear usability or visual reason to adjust these defaults.
+
+
+### D-048 — Header content width, navigation alignment, and scroll transition
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Refine the shared header's alignment, content measure, search spacing, and scrolling feedback.
+- **Decision:**
+  - Vertically center the primary navigation relative to the wordmark.
+  - Constrain the header's inner content to the same 1,160px maximum width as the main site content.
+  - Set the gap between the final navigation item and the search icon to 28px.
+  - After scrolling, change the header background without adding a shadow or bottom border by default.
+  - Use a 140ms transition duration by default for header scroll-state changes. Expose the duration as a site-owner setting, with 100ms, 140ms, 180ms, 220ms, and 300ms as the supported preset values.
+- **Alternatives:** Slightly offset navigation alignment; a 1,280px or full-width header; 20px or 36px search spacing; subtle shadow or bottom border; instant or longer transitions.
+- **Consequences:** The header aligns with the site's editorial content grid, keeps the search affordance distinct without excessive separation, and changes state quickly but smoothly. Owners can tune transition timing without changing component implementation.
+- **Revisit when:** Responsive and motion testing, accessibility review, or final visual QA demonstrates a clear improvement from different defaults.
