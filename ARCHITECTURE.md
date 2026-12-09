@@ -302,3 +302,8 @@ Keep the homepage hero headline in editable site content/configuration, separate
 ## Homepage hero headline typography
 
 The homepage hero headline uses Playfair Display as its primary editorial typeface, with the phrase **“along the way”** rendered in Dancing Script as a selective handwritten accent. Keep this typographic treatment within the hero presentation layer and preserve legibility at responsive sizes. Do not apply the handwritten face to the full headline by default.
+
+
+## Homepage hero headline sizing
+
+The homepage hero headline should use a compact, balanced display scale rather than an oversized or overly understated treatment. Size and wrapping must adapt to viewport width; avoid fixed line breaks that create awkward mobile layouts. Maintain the compact hero's goal of keeping content below the introduction discoverable without excessive scrolling.
