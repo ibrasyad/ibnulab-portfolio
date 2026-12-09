@@ -195,3 +195,13 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 - Render the search icon at 20px using a simple outline style.
 - Expose vertical alignment, desktop/mobile horizontal padding, search icon size, and search icon style as independently configurable site-owner settings.
 - Preserve the established responsive navigation behavior and accessible search-overlay interaction.
+
+
+## 13. Header content alignment and scroll feedback
+
+- Vertically center the primary navigation relative to the wordmark.
+- Constrain the header's inner content to the shared 1,160px site content maximum width.
+- Use a 28px gap between the final navigation item and the search control.
+- On scroll, the header changes background only by default; do not add a shadow or bottom border.
+- Use a 140ms transition for header scroll-state changes by default. Make the duration configurable, with presets of 100ms, 140ms, 180ms, 220ms, and 300ms.
+- Keep these settings independent from header height, horizontal padding, sticky behavior, background mode, and search icon appearance/size.
