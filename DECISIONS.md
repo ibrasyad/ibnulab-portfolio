@@ -307,3 +307,13 @@ For future decisions, use:
 - **Alternatives:** No hero action or multiple actions; a non-clickable or configurable hero image link; always hide or always show the mobile image; request approval for each small detail.
 - **Consequences:** The hero offers a clear route into the site's writing without feeling promotional. The featured image becomes a useful navigation affordance, while mobile presentation can be adjusted if real-device testing warrants it. Project discussions move faster and reserve the user's attention for decisions with meaningful product impact.
 - **Revisit when:** Usability or responsive testing reveals a problem, or the user asks to change the workflow or a specific design choice.
+
+
+### D-063 — Writing archive experience
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Establish the overall v1 browsing experience for the unified post collection.
+- **Decision:** Adopt the Writing Archive milestone blueprint in `WRITING-ARCHIVE-SPEC.md`. The archive uses a compact introduction followed by category/tag filters, result context, an editorial vertical list of posts, and crawlable pagination. Each row uses an optional consistent thumbnail, quiet category/date metadata, a prominent title, a short description, useful tags, and a restrained pinned indicator. Published pinned posts appear first, followed by publication-date-descending posts. Keep the established category/tag archive routes, combinable filters, and global search behavior.
+- **Alternatives:** A dense multi-column card grid or a more visual masonry-style archive.
+- **Consequences:** The archive emphasizes reading and scanning, complements the image-card presentation on the homepage, and remains compact as the post collection grows. Routine dimensions and styling are deferred to implementation and responsive QA.
+- **Revisit when:** A working implementation or usability testing demonstrates that a different listing presentation materially improves browsing.
