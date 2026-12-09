@@ -45,6 +45,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-037 | Use a symbol-plus-text wordmark by default, with a site-owner configuration toggle for text-only presentation and a replaceable symbol asset. | A restrained symbol adds a recognizable brand mark while keeping the header editorial and personal. Central configuration allows the owner to switch presentation or replace the symbol without changing header component code; the text remains a reliable fallback if the asset is unavailable. |
 | D-038 | Defer the final wordmark symbol design to a later branding pass; an organic, hand-drawn mark is the current preference, not a final commitment. | This preserves the chosen warm, journal-like direction without prematurely locking the identity before visual exploration. Revisit and settle the symbol before creating the final logo asset. |
 | D-039 | Use Playfair Display as the default wordmark font, with configurable Lora and custom-font alternatives. | Playfair Display keeps the wordmark consistent with the editorial heading system, while central configuration allows a softer Lora treatment or a separately specified custom font without changing heading or body typography. |
+| D-040 | Use a balanced 24px wordmark size by default, with a configurable site-owner setting. | The default gives the wordmark a clear but restrained presence in the compact header; central configuration lets the owner tune its size independently of the wordmark font and symbol/text presentation. |
 
 ## Working assumptions to validate
 
