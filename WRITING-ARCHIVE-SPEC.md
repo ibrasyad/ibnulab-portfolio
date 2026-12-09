@@ -1,6 +1,6 @@
 # Writing Archive Specification
 
-**Status:** Proposed milestone blueprint — awaiting overall review before being treated as accepted.
+**Status:** Accepted milestone baseline — approved overall direction; implementation details remain subject to responsive and accessibility QA.
 **Route:** `/writing/`
 **Related decisions:** D-014 through D-025, D-031, D-032.
 
@@ -140,6 +140,6 @@ Avoid separate implementations for category and tag archives; they should compos
 | Pagination | Crawlable Previous/Next and page links |
 | Drafts | Excluded from production |
 
-## 12. Open for milestone review
+## 12. Implementation notes and review boundaries
 
-The main experience proposal is the editorial vertical list. The user should review that overall presentation direction; routine details such as exact thumbnail dimensions, divider opacity, filter spacing, and responsive breakpoints can be settled during implementation and visual QA without separate approval rounds.
+The editorial vertical list is accepted as the v1 baseline. Routine details such as exact thumbnail dimensions, divider opacity, filter spacing, and responsive breakpoints should be resolved during implementation and visual QA without separate approval rounds. Reopen the overall presentation only if implementation or usability evidence reveals a meaningful problem.
