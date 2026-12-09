@@ -297,3 +297,8 @@ The homepage hero defaults to the original cover image of the featured post, reu
 ## Homepage introduction content
 
 Keep the homepage hero headline in editable site content/configuration, separate from the hero component and its composition settings. The default headline is **“Exploring ideas, making things, and figuring it out along the way.”** All supported hero compositions consume the same headline value; changing its wording must not require component changes.
+
+
+## Homepage hero headline typography
+
+The homepage hero headline uses Playfair Display as its primary editorial typeface, with the phrase **“along the way”** rendered in Dancing Script as a selective handwritten accent. Keep this typographic treatment within the hero presentation layer and preserve legibility at responsive sizes. Do not apply the handwritten face to the full headline by default.
