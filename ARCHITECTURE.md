@@ -267,3 +267,8 @@ The mobile header defaults to a 60px height with 20px horizontal padding. It dis
 ## 14. Mobile navigation presentation and motion
 
 The mobile navigation uses a full-screen overlay that slides down from the top, with a solid Paper Beige background (color #F8F5ED). Navigation links are left-aligned with 32px vertical spacing. Search remains in the persistent mobile header and is not duplicated in the overlay. Keep animation style, duration, and item spacing configurable in central site-owner settings. Honor reduced-motion preferences and preserve accessible focus management and keyboard interaction.
+
+
+## 15. Mobile navigation typography and controls
+
+Mobile navigation items default to 22px Medium (500), with the active page indicated by Sage Green text. The menu's header control changes from a hamburger to an X close icon in the same position while open. Do not render an additional menu footer or social links by default. Keep typography and active-state presentation configurable, and provide an accessible close-menu name and reliable focus restoration.
