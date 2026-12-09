@@ -301,3 +301,8 @@ Use a compact, balanced headline scale: prominent enough to anchor the introduct
 ## Homepage hero text alignment
 
 Left-align the hero introduction by default in the split text-left/image-right composition. Expose a typed, validated site-owner setting for `left` (default) or `center` alignment. This changes text presentation only; all supported alignments use the same headline, supporting copy, and image data. Keep the setting independent of hero composition and responsive layout behavior.
+
+
+## Homepage hero supporting-copy tone
+
+Use a minimal, understated supporting line beneath the homepage hero headline. The headline remains the primary message; supporting copy should be short, quiet, and non-competing rather than a second explanatory sentence. Keep the wording editable as homepage content/configuration, and allow it to be refined independently of the hero component. A supporting line may be omitted if the final content review shows it is unnecessary.
