@@ -336,3 +336,8 @@ Use the established product direction, design system, and accepted decisions to 
 ## Writing archive experience
 
 The v1 `/writing/` route uses a compact archive introduction, category/tag filtering, result context, an editorial vertical list, and crawlable pagination. Reuse the same post-row presentation for category and tag archive routes. Rows support optional cover thumbnails with a consistent fallback, quiet category/date metadata, title, excerpt, useful tags, and a restrained pinned indicator. Apply published-post filtering, pinned priority, and publication-date-descending order consistently before pagination. Keep keyword search in the existing global search overlay rather than duplicating a full search interface in the archive. Refer to `WRITING-ARCHIVE-SPEC.md` for the accepted experience baseline and implementation requirements.
+
+
+## Post detail reading experience
+
+Individual writing posts use the accepted calm editorial reading baseline documented in `POST-DETAIL-SPEC.md`: centered editorial header by default (left alignment configurable), optional slightly wider cover, narrow comfortable reading column, semantic content components, hybrid in-flow TOC, quiet end matter, chronological previous/next navigation, and related writing. Estimated reading time is enabled by default. Avoid default sidebars, sticky TOC rails, floating action toolbars, comments, and reactions. The established post metadata contract remains unchanged.
