@@ -25,7 +25,7 @@ Initial layout targets:
 - **Wide desktop gutters:** 32px.
 - **Tablet gutters:** 24px.
 - **Mobile gutters:** 18–20px.
-- **Header height:** approximately 68–76px on desktop; slightly shorter on mobile.
+- **Header height:** comfortable by default — 76px on desktop and 64px on mobile. Expose independently configurable desktop and mobile height values in central site configuration so the owner can adjust them without editing the header component.
 - **Section spacing:** approximately 64–80px on desktop, 48–56px on tablet, and 40–48px on mobile.
 - **Card internal padding:** approximately 20–24px on desktop and 16–18px on mobile.
 - **Corner radius:** restrained and consistent, approximately 10–14px for cards; smaller controls can use 8–10px.
