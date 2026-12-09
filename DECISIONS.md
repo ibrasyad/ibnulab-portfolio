@@ -132,3 +132,20 @@ For future decisions, use:
 - **Alternatives:** Symbol-only or configurable wordmark presentation; menu icon with text or text-only control; search inside the menu or configurable placement; 64px or 68px header height; 16px or 24px horizontal padding.
 - **Consequences:** The mobile header remains compact without hiding the brand, and both navigation and search remain immediately discoverable. The 60px height gives the content more vertical room while retaining comfortable controls.
 - **Revisit when:** Device testing, accessibility review, or final wordmark proportions show that the compact layout needs adjustment.
+
+
+### D-050 — Mobile navigation overlay presentation
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Define the visual presentation and motion of the full-screen mobile navigation overlay.
+- **Decision:**
+  - Animate the full-screen menu sliding down from the top by default.
+  - Use a solid Paper Beige background, color #F8F5ED.
+  - Left-align navigation items.
+  - Use 32px vertical spacing between navigation items.
+  - Keep search in the persistent mobile header; do not add a duplicate search item inside the menu.
+  - Keep animation style, duration, and navigation-item spacing configurable through site-owner settings where applicable.
+  - Respect reduced-motion preferences by suppressing or minimizing the opening/closing animation.
+- **Alternatives:** Fade or slide from the right; translucent or Warm Cream background; centered or larger left-aligned navigation; 24px or 40px item spacing; duplicate or menu-only search.
+- **Consequences:** The overlay feels like a natural extension of the paper-toned site, remains easy to scan, and avoids duplicating a search action already available in the header.
+- **Revisit when:** Mobile usability testing, accessibility review, or visual QA indicates that another presentation is clearer or more comfortable.
