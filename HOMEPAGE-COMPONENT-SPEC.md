@@ -281,3 +281,8 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 - Use the existing image presentation defaults: vertically centered against the hero text, rounded-rectangle crop, and subtle warm-toned treatment.
 - Preserve meaningful alternative text, responsive image sizing, and mobile stacking with text before the image.
 - The selected image source must not alter the featured post's own cover metadata or duplicate its content record.
+
+
+## Homepage hero headline
+
+Use **“Exploring ideas, making things, and figuring it out along the way.”** as the default hero headline. Treat it as editable homepage content/configuration, separate from the hero component and its visual composition. Keep the wording consistent across the supported hero layouts. The phrase should retain its conversational, self-directed-learning character; it is intended to sound like an honest personal introduction, not a promotional tagline.
