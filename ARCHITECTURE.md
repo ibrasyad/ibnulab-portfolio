@@ -262,3 +262,8 @@ The header's inner content shares the site's 1,160px maximum content width. Prim
 ## 13. Mobile header configuration
 
 The mobile header defaults to a 60px height with 20px horizontal padding. It displays the symbol-and-text wordmark, a simple hamburger menu trigger, and a search icon that remains visible outside the navigation overlay. The full-screen overlay remains the default mobile navigation mode. Expose these mobile-specific presentation and dimension choices through central site-owner configuration where applicable. Preserve accessible names, keyboard operation, adequate touch targets, and the established reduced-motion behavior.
+
+
+## 14. Mobile navigation presentation and motion
+
+The mobile navigation uses a full-screen overlay that slides down from the top, with a solid Paper Beige background (color #F8F5ED). Navigation links are left-aligned with 32px vertical spacing. Search remains in the persistent mobile header and is not duplicated in the overlay. Keep animation style, duration, and item spacing configurable in central site-owner settings. Honor reduced-motion preferences and preserve accessible focus management and keyboard interaction.
