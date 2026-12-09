@@ -53,6 +53,8 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-045 | Use Ink Dark for the wordmark, match the symbol color to the text, apply a subtle opacity hover transition, and make the entire wordmark link to the homepage by default. | A single restrained color keeps the identity cohesive; matching the symbol and text avoids unnecessary visual noise; a subtle hover state provides feedback without distraction; linking the complete wordmark gives visitors a predictable route home. Color and hover treatment remain configurable through site-owner settings where appropriate. |
 | D-046 | Use sans-serif navigation typography at 14px and Medium (500), 28px spacing between links, a subtle color-change active indicator, and color-transition-only hover feedback by default. | Sans-serif navigation contrasts cleanly with the serif wordmark; the selected size, weight, and spacing balance readability with a compact header; a restrained active color and simple hover transition provide clear feedback without decorative clutter. Navigation typography, spacing, and interaction styling should be independently configurable through site-owner settings where useful. |
 
+| D-053 | Use a text-left/image-right homepage hero by default, with the composition configurable by the site owner. | The balanced editorial layout supports the warm journal-like identity, while a source setting preserves the ability to try centered text-only, full-width visual, or asymmetric compositions later without rewriting the homepage. |
+
 ## Working assumptions to validate
 
 | ID | Proposal | Status |
@@ -180,3 +182,19 @@ For future decisions, use:
 - **Alternatives:** Underline or dot active indicators; animated underline or opacity hover effects; text-only or full-header-height click targets; 24px or 32px spacing; breakpoint-based collapse.
 - **Consequences:** Desktop navigation remains calm and predictable, with clear active-page feedback and forgiving interaction targets. The inline layout avoids introducing an unnecessary menu interaction on desktop.
 - **Revisit when:** Responsive testing with real navigation labels or accessibility review demonstrates a concrete need to change the layout.
+
+
+### D-053 — Configurable homepage hero composition
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Choose a homepage introduction layout that feels personal and editorial while preserving room to evolve the visual presentation.
+- **Decision:**
+  - Default to a two-part desktop hero with introductory text on the left and one calm, warm image on the right.
+  - Expose the hero composition as a typed, validated site-owner source-configuration setting; it is not a visitor-facing toggle.
+  - Support the agreed default plus centered text-only, full-width visual, and asymmetric editorial alternatives where practical.
+  - Keep hero content and presentation separate so changing the composition does not require changing the homepage content model.
+  - Treat the hero image as optional; when omitted, use a deliberate text-only/fallback presentation rather than a broken or empty image region.
+  - On mobile, preserve a readable stacked layout with text before imagery, regardless of the selected desktop composition where a meaningful mobile adaptation exists.
+- **Alternatives:** Hard-code the two-part layout; expose only a text-only alternative; use a full-width visual as the default.
+- **Consequences:** The homepage has a clear, balanced default while retaining controlled visual flexibility. Additional layout modes add some responsive implementation and QA work, so each mode should reuse the same content and be validated rather than becoming an unrestricted layout builder.
+- **Revisit when:** Responsive implementation or visual testing shows that an alternative is difficult to support accessibly or does not work with real hero content.
