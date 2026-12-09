@@ -311,3 +311,11 @@ Use a minimal, understated supporting line beneath the homepage hero headline. T
 ## Homepage hero supporting line and spacing
 
 Use **“Learning as I go.”** as the default supporting line beneath the hero headline. Keep this wording editable through homepage content/configuration rather than hard-coding it in the component. Maintain a minimal, understated tone. Use moderate vertical spacing between the headline and supporting line so they read as one introduction without feeling crowded. Use moderate separation between the hero and featured-post section so the sections remain distinct while featured content appears within the initial browsing flow. Treat both spacing values as design settings/tokens that can be tuned during responsive implementation.
+
+
+## Homepage hero action and responsive image behavior
+
+- Include one subtle primary hero link labeled **“Explore my writing”** that navigates to the writing archive. Keep it visually secondary to the headline and consistent with the warm editorial design; do not add a second hero CTA by default.
+- When the hero image is sourced from the featured post, make the image a link to that featured post. Preserve meaningful accessible link text/semantics and do not make a missing image region clickable.
+- On mobile, show the hero image by default after the text. Expose image visibility as a typed, validated site-owner setting so it can be hidden when a specific layout or performance need justifies it.
+- Routine presentation details should follow the established design system without requiring individual user approval; reserve review questions for meaningful experience or product decisions.
