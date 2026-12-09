@@ -297,3 +297,13 @@ For future decisions, use:
 - **Alternatives:** Other short supporting lines; tighter or more spacious spacing at either transition.
 - **Consequences:** The hero stays compact and understated, with a personal line that reinforces the self-directed-learning theme without competing with the headline. Moderate spacing preserves clear grouping while allowing the featured content to appear promptly.
 - **Revisit when:** Responsive visual testing shows that either spacing relationship feels cramped or unnecessarily spacious, or the homepage introduction content changes.
+
+
+### D-062 — Homepage hero actions, image behavior, and decision workflow
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Complete the remaining hero behavior decisions and reduce unnecessary approval rounds during the project.
+- **Decision:** The hero includes one subtle **“Explore my writing”** link as its primary call to action. The hero image links to the featured post when a featured post and image are available. On mobile, the image remains visible by default, with visibility exposed as a site-owner configuration option. For the project workflow, the assistant should make routine visual and implementation decisions using the established design direction and prior choices, keeping sensible flexibility in configuration where useful. User approval should focus on consequential decisions and milestone reviews rather than tiny details.
+- **Alternatives:** No hero action or multiple actions; a non-clickable or configurable hero image link; always hide or always show the mobile image; request approval for each small detail.
+- **Consequences:** The hero offers a clear route into the site's writing without feeling promotional. The featured image becomes a useful navigation affordance, while mobile presentation can be adjusted if real-device testing warrants it. Project discussions move faster and reserve the user's attention for decisions with meaningful product impact.
+- **Revisit when:** Usability or responsive testing reveals a problem, or the user asks to change the workflow or a specific design choice.
