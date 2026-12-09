@@ -1,6 +1,6 @@
 # Post Detail Page Specification
 
-**Status:** Proposed milestone blueprint — awaiting overall review before being treated as accepted.
+**Status:** Accepted milestone baseline — approved overall direction; implementation details remain subject to responsive and accessibility QA.
 
 ## 1. Design intent
 
@@ -187,7 +187,7 @@ The site remains light-mode-only in v1, with the semantic token system prepared 
 
 ## 13. Implementation and review boundaries
 
-The overall experience proposed for approval is a centered editorial article header, optional slightly wider cover, narrow and comfortable reading column, restrained in-flow TOC, clear end matter/navigation, and a small related-writing section.
+The accepted overall experience is a centered editorial article header, optional slightly wider cover, narrow and comfortable reading column, restrained in-flow TOC, clear end matter/navigation, and a small related-writing section.
 
 Routine details—including exact font sizes, margins, cover crop, divider treatment, TOC threshold, and responsive breakpoints—should be resolved during implementation and visual QA rather than through separate approval rounds.
 
