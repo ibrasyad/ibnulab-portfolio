@@ -216,3 +216,14 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 - Retain the full-screen overlay as the default mobile navigation presentation.
 - Expose mobile wordmark presentation, menu-control appearance, search placement, header height, and horizontal padding as site-owner configuration where applicable.
 - Ensure the menu trigger and search control remain independently keyboard-accessible, have clear accessible names, and provide comfortable touch targets within the compact header.
+
+
+## 15. Mobile navigation overlay presentation
+
+- The full-screen mobile navigation overlay slides down from the top by default.
+- Use a solid Paper Beige background, color #F8F5ED.
+- Left-align navigation items with 32px vertical spacing.
+- Do not duplicate search inside the menu; search remains available in the persistent mobile header.
+- Make animation style, animation duration, and item spacing configurable through site-owner settings.
+- Respect reduced-motion preferences and ensure opening/closing remains understandable without animation.
+- Preserve keyboard operation, focus management, an accessible expanded state, and clear focus indication.
