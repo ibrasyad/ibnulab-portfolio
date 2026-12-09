@@ -149,3 +149,18 @@ For future decisions, use:
 - **Alternatives:** Fade or slide from the right; translucent or Warm Cream background; centered or larger left-aligned navigation; 24px or 40px item spacing; duplicate or menu-only search.
 - **Consequences:** The overlay feels like a natural extension of the paper-toned site, remains easy to scan, and avoids duplicating a search action already available in the header.
 - **Revisit when:** Mobile usability testing, accessibility review, or visual QA indicates that another presentation is clearer or more comfortable.
+
+
+### D-051 — Mobile navigation typography and controls
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Complete the mobile navigation overlay's typographic hierarchy and interaction controls.
+- **Decision:**
+  - Set mobile navigation item text to 22px with Medium (500) font weight by default.
+  - Indicate the active page using Sage Green text.
+  - When the menu is open, replace the hamburger control with an X close icon in the same header position.
+  - Do not add a separate footer or social-link area to the mobile menu.
+  - Keep navigation typography and active-state styling configurable through site-owner settings.
+- **Alternatives:** 20px or 24px text; Regular or Semibold weight; underline or decorative-dot active indicator; close icon with text or text-only close control; social-link or copyright footer.
+- **Consequences:** The menu has clear, readable navigation hierarchy and an obvious close action without adding competing content. Active state remains visible without extra decoration.
+- **Revisit when:** Mobile usability, accessibility, or visual testing identifies a clearer typographic or interaction treatment.
