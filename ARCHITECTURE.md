@@ -292,3 +292,8 @@ Keep hero copy in site content/configuration rather than hard-coding it in the c
 ## 19. Homepage hero image source and fallback
 
 The homepage hero defaults to the original cover image of the featured post, reusing that post's existing media asset rather than requiring a separate upload. The default art direction is cozy-workspace photography: warm, natural desk or creative-workspace imagery with details such as a journal, books, coffee, and soft daylight. Keep the image-source strategy and optional fallback hero asset in typed, validated site-owner configuration where practical. If the featured post has no cover, use the configured fallback; if neither exists, omit the media region and render a balanced text-led hero. Never display a broken image or reserve an empty media slot. Preserve the established rounded-rectangle crop, subtle warm treatment, vertical centering, useful alt text, and mobile text-before-image order. This is a source-level site-owner setting, not a visitor-facing control.
+
+
+## Homepage introduction content
+
+Keep the homepage hero headline in editable site content/configuration, separate from the hero component and its composition settings. The default headline is **“Exploring ideas, making things, and figuring it out along the way.”** All supported hero compositions consume the same headline value; changing its wording must not require component changes.
