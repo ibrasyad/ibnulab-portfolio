@@ -164,3 +164,19 @@ For future decisions, use:
 - **Alternatives:** 20px or 24px text; Regular or Semibold weight; underline or decorative-dot active indicator; close icon with text or text-only close control; social-link or copyright footer.
 - **Consequences:** The menu has clear, readable navigation hierarchy and an obvious close action without adding competing content. Active state remains visible without extra decoration.
 - **Revisit when:** Mobile usability, accessibility, or visual testing identifies a clearer typographic or interaction treatment.
+
+
+### D-052 — Desktop navigation behavior and interaction
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Finalize desktop navigation's active state, hover feedback, click targets, spacing, and responsive presentation.
+- **Decision:**
+  - Indicate the active desktop navigation item with Sage Green text.
+  - Use color transition only for hover feedback; do not add an underline animation or opacity effect by default.
+  - Give each navigation item a comfortable padded click/tap area rather than making only the text clickable.
+  - Set desktop navigation item spacing to 28px.
+  - Keep desktop navigation visible inline; do not collapse it into a hamburger at wider breakpoints.
+  - Keep visual styling and spacing configurable through site-owner settings where useful, while preserving the inline desktop navigation behavior.
+- **Alternatives:** Underline or dot active indicators; animated underline or opacity hover effects; text-only or full-header-height click targets; 24px or 32px spacing; breakpoint-based collapse.
+- **Consequences:** Desktop navigation remains calm and predictable, with clear active-page feedback and forgiving interaction targets. The inline layout avoids introducing an unnecessary menu interaction on desktop.
+- **Revisit when:** Responsive testing with real navigation labels or accessibility review demonstrates a concrete need to change the layout.
