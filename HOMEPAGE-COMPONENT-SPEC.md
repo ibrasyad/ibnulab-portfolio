@@ -306,3 +306,8 @@ Left-align the hero introduction by default in the split text-left/image-right c
 ## Homepage hero supporting-copy tone
 
 Use a minimal, understated supporting line beneath the homepage hero headline. The headline remains the primary message; supporting copy should be short, quiet, and non-competing rather than a second explanatory sentence. Keep the wording editable as homepage content/configuration, and allow it to be refined independently of the hero component. A supporting line may be omitted if the final content review shows it is unnecessary.
+
+
+## Homepage hero supporting line and spacing
+
+Use **“Learning as I go.”** as the default supporting line beneath the hero headline. Keep this wording editable through homepage content/configuration rather than hard-coding it in the component. Maintain a minimal, understated tone. Use moderate vertical spacing between the headline and supporting line so they read as one introduction without feeling crowded. Use moderate separation between the hero and featured-post section so the sections remain distinct while featured content appears within the initial browsing flow. Treat both spacing values as design settings/tokens that can be tuned during responsive implementation.
