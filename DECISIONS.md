@@ -46,6 +46,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-038 | Defer the final wordmark symbol design to a later branding pass; an organic, hand-drawn mark is the current preference, not a final commitment. | This preserves the chosen warm, journal-like direction without prematurely locking the identity before visual exploration. Revisit and settle the symbol before creating the final logo asset. |
 | D-039 | Use Playfair Display as the default wordmark font, with configurable Lora and custom-font alternatives. | Playfair Display keeps the wordmark consistent with the editorial heading system, while central configuration allows a softer Lora treatment or a separately specified custom font without changing heading or body typography. |
 | D-040 | Use a balanced 24px wordmark size by default, with a configurable site-owner setting. | The default gives the wordmark a clear but restrained presence in the compact header; central configuration lets the owner tune its size independently of the wordmark font and symbol/text presentation. |
+| D-041 | Use Regular wordmark weight by default, with a configurable site-owner setting. | Regular preserves the light editorial character of the chosen serif wordmark; central configuration lets the owner adjust weight independently of font family and size. |
 
 ## Working assumptions to validate
 
