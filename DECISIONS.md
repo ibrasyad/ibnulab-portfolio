@@ -198,3 +198,19 @@ For future decisions, use:
 - **Alternatives:** Hard-code the two-part layout; expose only a text-only alternative; use a full-width visual as the default.
 - **Consequences:** The homepage has a clear, balanced default while retaining controlled visual flexibility. Additional layout modes add some responsive implementation and QA work, so each mode should reuse the same content and be validated rather than becoming an unrestricted layout builder.
 - **Revisit when:** Responsive implementation or visual testing shows that an alternative is difficult to support accessibly or does not work with real hero content.
+
+
+### D-054 — Homepage hero image and supporting-copy treatment
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Refine the default split hero so its image and supporting copy feel cohesive with the warm, personal journal-like direction.
+- **Decision:**
+  - Vertically center the hero image relative to the text block by default.
+  - Use a rounded-rectangle image shape by default.
+  - Apply a subtle warm-toned treatment to the image by default; keep it natural and restrained rather than heavily filtered.
+  - Make the supporting copy configurable by the site owner, with a concise one-line tagline as the default.
+  - Keep image alignment, corner treatment, and image treatment adjustable through typed site-owner configuration where practical; these are not visitor-facing controls.
+  - Preserve the optional-image behavior and ensure the layout remains balanced when no hero image is supplied.
+- **Alternatives:** Top-align or offset the image; use irregular or nearly square image edges; use unfiltered photography or a visible paper texture; use fixed supporting copy.
+- **Consequences:** The hero feels balanced and gently art-directed without competing with the handwritten headline. Configurable copy and restrained image styling allow future adjustments without changing the hero's content structure.
+- **Revisit when:** Real imagery, responsive testing, or accessibility/contrast review shows that a different crop, treatment, or alignment is clearer.
