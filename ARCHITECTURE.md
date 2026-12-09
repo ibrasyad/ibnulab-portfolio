@@ -312,3 +312,8 @@ The homepage hero headline should use a compact, balanced display scale rather t
 ## Homepage hero text alignment configuration
 
 The homepage hero text is left-aligned by default. Provide a typed, validated site-owner configuration option for `left` or `center` alignment, with `left` as the default. This is a source-level presentation choice rather than a visitor-facing toggle, and it must not alter the shared hero content contract or image behavior.
+
+
+## Homepage hero supporting copy
+
+Treat the hero headline as the primary introduction. Supporting copy uses a minimal, understated tone and remains a short, quiet line rather than a competing explanatory sentence. Keep the copy editable through homepage content/configuration and separate from component implementation; omission is acceptable if the final content review finds the line unnecessary.
