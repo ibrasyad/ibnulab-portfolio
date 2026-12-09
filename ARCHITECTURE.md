@@ -91,6 +91,7 @@ Provide one obvious place for common site-wide settings:
 - wordmark weight (Regular/400 by default; independently configurable through a typed site-owner setting)
 - wordmark symbol-to-text gap (10px by default; independently configurable through a typed site-owner setting)
 - wordmark symbol size (28px by default, alongside 24px text; independently configurable through a typed site-owner setting)
+- wordmark symbol/text alignment (optically centered by default; independently configurable through a typed site-owner setting)
 - navigation items (flat list; configurable labels, destinations, visibility, and order, with Home, Writing, About, and Contact as defaults)
 - mobile navigation presentation (`fullscreen` by default; `drawer` and `dropdown` alternatives)
 - header scroll behavior (`smart` by default; `always` and `static` alternatives)
