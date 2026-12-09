@@ -185,3 +185,13 @@ The following remain open for the next design pass:
 - final labels and copy for section headings, navigation, and links;
 
 These are visual refinements, not reasons to reopen the agreed content model or component choices.
+
+
+## 12. Header proportions and search affordance
+
+- Vertically center the wordmark, primary navigation, and search control within the header.
+- Default horizontal header padding: 32px on desktop and 20px on mobile.
+- Use flexible remaining space between the wordmark and the navigation/search group; do not enforce a fixed wordmark-to-navigation gap.
+- Render the search icon at 20px using a simple outline style.
+- Expose vertical alignment, desktop/mobile horizontal padding, search icon size, and search icon style as independently configurable site-owner settings.
+- Preserve the established responsive navigation behavior and accessible search-overlay interaction.
