@@ -237,3 +237,13 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 - Keep the menu focused on navigation; do not add a separate footer or social-link block.
 - Expose navigation font size, weight, and active-state styling through site-owner configuration.
 - Give the close control an accessible name such as "Close menu" and preserve focus management when opening and closing the overlay.
+
+
+## 17. Desktop navigation behavior
+
+- Keep desktop navigation visible inline; do not collapse it into a hamburger at wider breakpoints.
+- Use Sage Green text for the active navigation item.
+- Use a color-only transition for hover feedback, without an underline animation or opacity effect by default.
+- Make the full padded navigation-item area clickable, not just the text; preserve comfortable pointer and keyboard interaction.
+- Set desktop navigation item spacing to 28px.
+- Expose visual styling and spacing through site-owner configuration where useful, while retaining inline desktop navigation as the default behavior.
