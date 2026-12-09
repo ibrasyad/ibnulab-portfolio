@@ -54,6 +54,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-046 | Use sans-serif navigation typography at 14px and Medium (500), 28px spacing between links, a subtle color-change active indicator, and color-transition-only hover feedback by default. | Sans-serif navigation contrasts cleanly with the serif wordmark; the selected size, weight, and spacing balance readability with a compact header; a restrained active color and simple hover transition provide clear feedback without decorative clutter. Navigation typography, spacing, and interaction styling should be independently configurable through site-owner settings where useful. |
 
 | D-055 | Use the featured post's original cover image as the default homepage hero image, with a cozy-workspace visual direction and configurable fallback behavior. | Reusing the featured post's cover keeps the homepage introduction editorially connected to the content and avoids maintaining duplicate imagery; a separate fallback preserves a deliberate appearance when the featured post has no cover. |
+| D-056 | Use “Exploring ideas, making things, and figuring it out along the way.” as the default homepage hero headline, with the wording configurable as site content. | The phrase reflects the owner's lifelong self-directed, learn-by-doing approach (“otodidak”) and gives the site a personal, authentic voice without turning the introduction into a promotional slogan. |
 | D-053 | Use a text-left/image-right homepage hero by default, with the composition configurable by the site owner. | The balanced editorial layout supports the warm journal-like identity, while a source setting preserves the ability to try centered text-only, full-width visual, or asymmetric compositions later without rewriting the homepage. |
 
 ## Working assumptions to validate
@@ -231,3 +232,14 @@ For future decisions, use:
 - **Alternatives:** Maintain a dedicated hero image independent of post content; use a fixed stock/workspace image; use a nature, lifestyle, or abstract visual direction.
 - **Consequences:** The hero remains naturally connected to the featured writing and avoids duplicate image maintenance. A fallback allows the site owner to retain a consistent visual composition when the featured post has no cover. The default visual direction reinforces the warm, personal journal-like identity.
 - **Revisit when:** Real content and image testing shows that featured-post covers are too inconsistent for the hero, or a dedicated hero asset provides a clear editorial improvement.
+
+
+### D-056 — Homepage hero headline
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Choose an introductory headline that feels genuinely representative of the site owner and the spirit behind the personal website.
+- **Decision:** Use **“Exploring ideas, making things, and figuring it out along the way.”** as the default homepage hero headline. Keep the headline editable as homepage content/configuration rather than hard-coding it into the hero component.
+- **Reasoning:** “Figuring it out along the way” is an authentic expression of the owner's lifelong self-directed, learn-by-doing approach — the spirit of *otodidak*. It communicates curiosity, experimentation, making, and ongoing learning without sounding like a personal-brand pitch.
+- **Alternatives:** “Thoughts, creations, and little discoveries along the way”; “A collection of things I make, learn, and find interesting”; “A little space for the things I think, make, and discover.”
+- **Consequences:** The homepage introduction has a clear, personal default voice while remaining easy to revise independently of layout and typography. The headline should work across all supported hero compositions.
+- **Revisit when:** The site owner's voice or content focus changes enough that the wording no longer feels authentic.
