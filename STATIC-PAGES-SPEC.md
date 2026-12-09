@@ -1,6 +1,6 @@
 # About, Contact & Footer Specification
 
-**Status:** Proposed milestone blueprint — awaiting overall review before being treated as accepted.
+**Status:** Accepted milestone baseline — approved overall direction; implementation details remain subject to responsive and accessibility QA.
 
 ## 1. Design intent
 
@@ -120,6 +120,6 @@ Not part of the default v1 scope:
 
 ## 8. Implementation and review boundaries
 
-The overall experience proposed for approval is a personal, first-person About page; a minimal Contact page centered on a configured direct email link and optional profile links; and one quiet, shared footer across the site.
+The accepted overall experience is a personal, first-person About page; a minimal Contact page centered on a configured direct email link and optional profile links; and one quiet, shared footer across the site.
 
-Routine details—exact spacing, footer alignment, image sizing, and responsive breakpoints—should be resolved during implementation and visual QA rather than through separate approval rounds. The user should review the overall content and experience direction before it is marked accepted.
+Routine details—exact spacing, footer alignment, image sizing, and responsive breakpoints—should be resolved during implementation and visual QA rather than through separate approval rounds. The overall content and experience direction is accepted. Routine implementation details remain subject to visual, responsive, and accessibility QA.
