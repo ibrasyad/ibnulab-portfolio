@@ -337,3 +337,13 @@ For future decisions, use:
 - **Alternatives:** Corporate résumé-style About page, a backend-dependent contact form, or page-specific elaborate footers.
 - **Consequences:** The site's personal identity remains authentic and maintainable, contact is low-friction, and shared navigation/identity stays consistent. Unconfigured contact and social links are omitted rather than shown as placeholders.
 - **Revisit when:** A real contact workflow requires form submissions or the site's content/identity changes enough to justify a different About structure.
+
+
+### D-066 — Site-wide essentials
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Establish the cross-site baseline for discovery, search-engine visibility, resilient navigation, accessibility, privacy, and performance across all v1 pages.
+- **Decision:** Adopt `SITE-WIDE-ESSENTIALS-SPEC.md` as the v1 baseline. This includes accessible global static-index search over published posts; page metadata, canonical URLs, social previews, and conservative structured data; RSS, sitemap, and robots.txt; a designed 404 and resilient optional-content fallbacks; semantic and keyboard accessibility with focus/reduced-motion handling; static-first performance; and no analytics, tracking, or remote search by default. Drafts and non-public routes/content must remain excluded from production discovery surfaces.
+- **Alternatives:** Defer cross-site essentials until after launch, or add hosted search, analytics, and third-party services by default.
+- **Consequences:** The site launches with a complete, privacy-conscious publishing and discovery foundation. Routine library and implementation details remain with the implementation phase, bounded by the accepted specification.
+- **Revisit when:** A concrete product requirement, accessibility review, privacy need, or production measurement justifies changing the baseline.
