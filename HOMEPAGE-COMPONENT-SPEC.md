@@ -38,6 +38,7 @@ These are design targets, not rigid pixel requirements. Tighten spacing where ne
 - Place the site wordmark on the left and primary navigation on the right.
 - Default wordmark presentation: a restrained symbol/monogram beside the `Ibnulab` text. Expose a typed site-owner setting in central configuration to switch between `symbol-and-text` (default) and `text-only`; this is not a visitor-facing toggle.
 - Keep the symbol asset path configurable so the owner can replace the mark without editing the header component. If the symbol asset is missing or unavailable, render the text wordmark cleanly rather than showing a broken-image placeholder.
+- The final symbol artwork is intentionally undecided. The current visual preference is an organic, hand-drawn mark that complements the journal-like direction; revisit and settle this during a dedicated branding pass before creating the final asset.
 - Place the global search icon at the far right of the header, after the primary navigation links. Keep it visually distinct from navigation items; activating it opens the global accessible search overlay.
 - Default header scroll behavior: `smart` — hide the header while scrolling down and reveal it while scrolling up. Expose a typed site-owner setting in central configuration with `smart` (default), `always` (remain visible while scrolling), and `static` (scroll away with the page) modes. This is not a visitor-facing toggle.
 - Default header background behavior: `scroll` — transparent at the top of the page, becoming a solid warm background after scrolling. Expose a separate typed site-owner setting with `scroll` (default), `solid` (solid background at all times), and `translucent` (subtly translucent background at all times) modes. This is not a visitor-facing toggle and must remain independent from the header scroll-behavior setting.
@@ -165,6 +166,7 @@ At all widths:
 The following remain open for the next design pass:
 
 - exact type scale and font loading strategy;
+- final wordmark symbol design (current preference: organic/hand-drawn; revisit during the branding pass);
 - fallback artwork treatment for posts without cover images;
 - exact card image crop and border treatment;
 - final labels and copy for section headings, navigation, and links;
