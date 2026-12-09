@@ -282,3 +282,8 @@ Desktop navigation remains visible inline and does not collapse into a hamburger
 ## 17. Homepage hero configuration
 
 Keep homepage hero content separate from its visual composition. The default desktop presentation is a split layout with introductory text on the left and a calm, warm image on the right. Expose a typed, validated site-owner setting with `split` as the default and `centered`, `full-visual`, and `asymmetric` alternatives. This is source configuration, not a visitor-facing toggle. All modes consume the same hero content and optional image data; an omitted image must produce an intentional text-only/fallback presentation. Adapt each supported mode for mobile, prioritizing text before imagery, compact height, readable contrast, and accessibility. Avoid turning this into an unrestricted page-builder system.
+
+
+## 18. Homepage hero image and copy settings
+
+Keep hero copy in site content/configuration rather than hard-coding it in the component. The supporting copy is configurable, with a concise one-line tagline as the default. The split hero image is optional, vertically centered against the text block, and uses a rounded-rectangle crop with a subtle warm-toned treatment by default. Expose image alignment, corner treatment, and warmth treatment as typed site-owner settings where practical. These settings affect presentation only; they must not change the shared hero content contract or create visitor-facing controls. When no image is supplied, adapt the layout cleanly rather than leaving an empty media slot.
