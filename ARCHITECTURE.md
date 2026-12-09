@@ -341,3 +341,8 @@ The v1 `/writing/` route uses a compact archive introduction, category/tag filte
 ## Post detail reading experience
 
 Individual writing posts use the accepted calm editorial reading baseline documented in `POST-DETAIL-SPEC.md`: centered editorial header by default (left alignment configurable), optional slightly wider cover, narrow comfortable reading column, semantic content components, hybrid in-flow TOC, quiet end matter, chronological previous/next navigation, and related writing. Estimated reading time is enabled by default. Avoid default sidebars, sticky TOC rails, floating action toolbars, comments, and reactions. The established post metadata contract remains unchanged.
+
+
+## About, Contact, and shared footer
+
+The v1 About and Contact routes are static pages, separate from the unified post collection. The About page uses an editable, first-person personal narrative rather than a résumé-style layout. The Contact page provides a configured direct email link and optional public profile links; no backend contact form is required. One quiet, responsive footer is shared across all routes, with configured links and an automatically generated copyright year. See `STATIC-PAGES-SPEC.md` for the accepted experience baseline.
