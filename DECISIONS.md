@@ -327,3 +327,13 @@ For future decisions, use:
 - **Alternatives:** A sidebar-led layout, sticky table-of-contents rail, or engagement/action-heavy article template.
 - **Consequences:** Long-form reading remains the primary activity. The article presentation complements the expressive homepage and compact archive without competing with the content. Routine typography, spacing, responsive, and component details are resolved during implementation and QA.
 - **Revisit when:** Real content, accessibility review, or responsive testing demonstrates a meaningful usability problem.
+
+
+### D-065 — About, Contact, and shared footer
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Define the personal information and contact experience that complements the site's writing-focused core.
+- **Decision:** Adopt `STATIC-PAGES-SPEC.md` as the v1 baseline. The About page uses an editable, conversational first-person narrative rather than a formal résumé. The Contact page prioritizes a configured direct email link and optional public profile links, without requiring a form backend. A single quiet, responsive footer is shared across all site pages, with configured links and an automatically generated copyright year. About and Contact remain static pages separate from the post collection.
+- **Alternatives:** Corporate résumé-style About page, a backend-dependent contact form, or page-specific elaborate footers.
+- **Consequences:** The site's personal identity remains authentic and maintainable, contact is low-friction, and shared navigation/identity stays consistent. Unconfigured contact and social links are omitted rather than shown as placeholders.
+- **Revisit when:** A real contact workflow requires form submissions or the site's content/identity changes enough to justify a different About structure.
