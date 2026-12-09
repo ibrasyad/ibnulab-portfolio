@@ -115,3 +115,20 @@ For future decisions, use:
 - **Alternatives:** Slightly offset navigation alignment; a 1,280px or full-width header; 20px or 36px search spacing; subtle shadow or bottom border; instant or longer transitions.
 - **Consequences:** The header aligns with the site's editorial content grid, keeps the search affordance distinct without excessive separation, and changes state quickly but smoothly. Owners can tune transition timing without changing component implementation.
 - **Revisit when:** Responsive and motion testing, accessibility review, or final visual QA demonstrates a clear improvement from different defaults.
+
+
+### D-049 — Mobile header composition and dimensions
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Define a compact mobile header that preserves the site's identity while keeping navigation and search easy to discover.
+- **Decision:**
+  - Keep the wordmark symbol and text visible together on mobile by default.
+  - Use a simple hamburger icon for the mobile menu control.
+  - Keep the search icon visible directly in the mobile header rather than moving it into the menu.
+  - Set mobile header height to 60px by default, replacing the earlier 64px provisional default.
+  - Set mobile horizontal header padding to 20px.
+  - Preserve the full-screen overlay as the default mobile navigation presentation.
+  - Keep mobile wordmark presentation, menu-control style, search placement, header height, and horizontal padding configurable through site-owner settings where applicable.
+- **Alternatives:** Symbol-only or configurable wordmark presentation; menu icon with text or text-only control; search inside the menu or configurable placement; 64px or 68px header height; 16px or 24px horizontal padding.
+- **Consequences:** The mobile header remains compact without hiding the brand, and both navigation and search remain immediately discoverable. The 60px height gives the content more vertical room while retaining comfortable controls.
+- **Revisit when:** Device testing, accessibility review, or final wordmark proportions show that the compact layout needs adjustment.
