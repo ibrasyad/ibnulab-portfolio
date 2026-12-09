@@ -37,6 +37,7 @@ These are design targets, not rigid pixel requirements. Tighten spacing where ne
 
 - Place the site wordmark on the left and primary navigation on the right.
 - Default wordmark presentation: a restrained symbol/monogram beside the `Ibnulab` text. Expose a typed site-owner setting in central configuration to switch between `symbol-and-text` (default) and `text-only`; this is not a visitor-facing toggle.
+- Default wordmark typeface: Playfair Display. Expose a typed site-owner setting in central configuration with `playfair` (default), `lora`, and `custom` options. When `custom` is selected, accept a separately configured font-family value and sensible fallback stack. This setting applies only to the wordmark; it must not change heading or body typography. This is not a visitor-facing toggle.
 - Keep the symbol asset path configurable so the owner can replace the mark without editing the header component. If the symbol asset is missing or unavailable, render the text wordmark cleanly rather than showing a broken-image placeholder.
 - The final symbol artwork is intentionally undecided. The current visual preference is an organic, hand-drawn mark that complements the journal-like direction; revisit and settle this during a dedicated branding pass before creating the final asset.
 - Place the global search icon at the far right of the header, after the primary navigation links. Keep it visually distinct from navigation items; activating it opens the global accessible search overlay.
