@@ -56,6 +56,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-055 | Use the featured post's original cover image as the default homepage hero image, with a cozy-workspace visual direction and configurable fallback behavior. | Reusing the featured post's cover keeps the homepage introduction editorially connected to the content and avoids maintaining duplicate imagery; a separate fallback preserves a deliberate appearance when the featured post has no cover. |
 | D-056 | Use “Exploring ideas, making things, and figuring it out along the way.” as the default homepage hero headline, with the wording configurable as site content. | The phrase reflects the owner's lifelong self-directed, learn-by-doing approach (“otodidak”) and gives the site a personal, authentic voice without turning the introduction into a promotional slogan. |
 | D-057 | Use Playfair Display for the homepage hero headline, with “along the way” highlighted in Dancing Script. | The editorial serif keeps the headline readable and cohesive with the site's typography, while a selective handwritten accent gives the personally meaningful phrase warmth and character without making the whole heading difficult to read. |
+| D-058 | Use a compact, balanced hero headline size, with responsive line wrapping. | This keeps the introduction prominent but controlled, preserving the compact hero and allowing visitors to reach featured and recent writing sooner. |
 | D-053 | Use a text-left/image-right homepage hero by default, with the composition configurable by the site owner. | The balanced editorial layout supports the warm journal-like identity, while a source setting preserves the ability to try centered text-only, full-width visual, or asymmetric compositions later without rewriting the homepage. |
 
 ## Working assumptions to validate
@@ -254,3 +255,13 @@ For future decisions, use:
 - **Alternatives:** Use Playfair Display throughout; use Dancing Script throughout; pair the serif with a sans-serif accent.
 - **Consequences:** The heading retains an editorial, readable foundation while the meaningful closing phrase adds warmth and personality. Use the accent selectively rather than applying script styling to the entire heading.
 - **Revisit when:** Responsive typography and accessibility/legibility testing shows that the script accent needs adjustment.
+
+
+### D-058 — Homepage hero headline scale
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Set the visual scale of the homepage headline while preserving the previously agreed compact hero.
+- **Decision:** Use a compact, balanced headline scale rather than an oversized display treatment or a small understated heading. Let line wrapping respond naturally to available width and viewport size; do not force desktop line breaks onto mobile.
+- **Alternatives:** A larger, bold editorial headline; a smaller, understated headline.
+- **Consequences:** The introduction remains visually important without dominating the first viewport or pushing featured/recent writing too far down. Responsive typography and wrapping must preserve comfortable reading and the established serif/script hierarchy.
+- **Revisit when:** Responsive visual testing shows that the headline is too dominant, too quiet, or wraps awkwardly at common viewport widths.
