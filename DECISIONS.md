@@ -287,3 +287,13 @@ For future decisions, use:
 - **Alternatives:** Personal and conversational; creative and exploratory; no supporting text. The selected direction is minimal and understated, with no requirement to remove the supporting line entirely.
 - **Consequences:** The hero remains focused and compact, with the headline carrying the emotional and editorial weight. Final wording can be refined as homepage content without changing the component.
 - **Revisit when:** A visual review shows that the supporting line adds no value, or a real content need calls for a different tone.
+
+
+### D-060 — Minimal homepage hero supporting copy
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Set the tone and role of the short supporting copy beneath the homepage hero headline.
+- **Decision:** Use a minimal, understated supporting line. Keep it concise and quiet so the headline remains the primary message; avoid a longer explanatory sentence or copy that competes for attention. The supporting copy remains editable homepage content/configuration, consistent with D-054.
+- **Alternatives:** Personal and conversational; creative and exploratory; no supporting text. The selected direction is minimal and understated, with no requirement to remove the supporting line entirely.
+- **Consequences:** The hero remains focused and compact, with the headline carrying the emotional and editorial weight. Final wording can be refined as homepage content without changing the component.
+- **Revisit when:** A visual review shows that the supporting line adds no value, or a real content need calls for a different tone.
