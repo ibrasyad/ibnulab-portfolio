@@ -1,0 +1,50 @@
+export type NavigationItem = { label: string; href: string };
+export type HeaderScrollMode = 'smart' | 'always' | 'static';
+export type HeaderBackgroundMode = 'scroll' | 'solid' | 'translucent';
+export type MobileMenuMode = 'fullscreen' | 'drawer' | 'dropdown';
+
+export const siteConfig = {
+  name: 'Ibnulab',
+  description: 'A personal space for writing, projects, experiments, and things learned along the way.',
+  url: 'https://ibnulab.com',
+  language: 'en',
+  navigation: [
+    { label: 'Home', href: '/' },
+    { label: 'Writing', href: '/writing/' },
+    { label: 'About', href: '/about/' },
+    { label: 'Contact', href: '/contact/' },
+  ] satisfies NavigationItem[],
+  header: {
+    desktopHeight: '76px',
+    mobileHeight: '60px',
+    desktopPadding: '32px',
+    mobilePadding: '20px',
+    contentWidth: '1160px',
+    scrollMode: 'smart' as HeaderScrollMode,
+    backgroundMode: 'scroll' as HeaderBackgroundMode,
+    mobileMenuMode: 'fullscreen' as MobileMenuMode,
+    wordmark: {
+      presentation: 'symbol-and-text' as 'symbol-and-text' | 'text-only',
+      font: 'playfair' as 'playfair' | 'lora' | 'custom',
+      customFontFamily: 'Georgia, serif',
+      size: '24px',
+      weight: 400,
+      symbolSize: '28px',
+      symbolGap: '10px',
+      color: 'var(--color-ink)',
+    },
+    navigation: {
+      fontFamily: 'var(--font-ui)',
+      fontSize: '14px',
+      fontWeight: 500,
+      gap: '28px',
+    },
+    searchIconSize: '20px',
+  },
+  footer: {
+    signoff: 'Made with curiosity, one step at a time.',
+    links: [] as NavigationItem[],
+  },
+} as const;
+
+export type SiteConfig = typeof siteConfig;

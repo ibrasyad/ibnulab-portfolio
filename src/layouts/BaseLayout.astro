@@ -1,0 +1,26 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+import { siteConfig } from '../config/site';
+
+interface Props { title?: string; description?: string; currentPath?: string }
+const { title = siteConfig.name, description = siteConfig.description, currentPath = Astro.url.pathname } = Astro.props;
+const pageTitle = title === siteConfig.name ? title : title + ' — ' + siteConfig.name;
+---
+<!doctype html>
+<html lang={siteConfig.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F8F5ED" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader currentPath={currentPath} />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>
