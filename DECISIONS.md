@@ -48,6 +48,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-040 | Use a balanced 24px wordmark size by default, with a configurable site-owner setting. | The default gives the wordmark a clear but restrained presence in the compact header; central configuration lets the owner tune its size independently of the wordmark font and symbol/text presentation. |
 | D-041 | Use Regular wordmark weight by default, with a configurable site-owner setting. | Regular preserves the light editorial character of the chosen serif wordmark; central configuration lets the owner adjust weight independently of font family and size. |
 | D-042 | Use 10px spacing between the wordmark symbol and text by default, with a configurable site-owner setting. | Balanced spacing keeps the symbol and name visually connected while giving each enough room; central configuration allows independent adjustment without changing the wordmark asset or typography. |
+| D-043 | Use a 28px wordmark symbol by default alongside the 24px text, with an independently configurable site-owner setting. | A slightly larger symbol gives the organic mark more identity while keeping the overall header balanced; central configuration allows the owner to tune symbol size independently of text size and spacing. |
 
 ## Working assumptions to validate
 
