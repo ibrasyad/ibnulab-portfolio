@@ -1,6 +1,6 @@
 # Site-wide Essentials Specification
 
-**Status:** Proposed milestone blueprint — awaiting overall review before being treated as accepted.
+**Status:** Accepted — v1 site-wide essentials baseline (D-066).
 
 ## 1. Purpose
 
@@ -195,6 +195,6 @@ Not part of the default v1 baseline:
 
 ## 12. Implementation and review boundaries
 
-This proposal consolidates the existing global search, accessibility, draft exclusion, and static-first decisions while defining a practical baseline for SEO, RSS, sitemap, robots.txt, 404 handling, and performance.
+This accepted baseline consolidates the existing global search, accessibility, draft exclusion, and static-first decisions while defining the v1 requirements for SEO, RSS, sitemap, robots.txt, 404 handling, privacy, and performance.
 
-The overall scope is for review. Library choices, exact metadata templates, social-image dimensions, structured-data implementation, and other routine technical details should be settled during implementation using these requirements, not as separate approval questions.
+Library choices, exact metadata templates, social-image dimensions, structured-data implementation, and other routine technical details are implementation decisions. Resolve them during implementation against these requirements rather than reopening the milestone scope.
