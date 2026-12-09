@@ -307,3 +307,8 @@ The homepage hero headline uses Playfair Display as its primary editorial typefa
 ## Homepage hero headline sizing
 
 The homepage hero headline should use a compact, balanced display scale rather than an oversized or overly understated treatment. Size and wrapping must adapt to viewport width; avoid fixed line breaks that create awkward mobile layouts. Maintain the compact hero's goal of keeping content below the introduction discoverable without excessive scrolling.
+
+
+## Homepage hero text alignment configuration
+
+The homepage hero text is left-aligned by default. Provide a typed, validated site-owner configuration option for `left` or `center` alignment, with `left` as the default. This is a source-level presentation choice rather than a visitor-facing toggle, and it must not alter the shared hero content contract or image behavior.
