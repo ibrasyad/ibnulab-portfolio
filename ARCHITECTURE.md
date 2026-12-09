@@ -272,3 +272,8 @@ The mobile navigation uses a full-screen overlay that slides down from the top, 
 ## 15. Mobile navigation typography and controls
 
 Mobile navigation items default to 22px Medium (500), with the active page indicated by Sage Green text. The menu's header control changes from a hamburger to an X close icon in the same position while open. Do not render an additional menu footer or social links by default. Keep typography and active-state presentation configurable, and provide an accessible close-menu name and reliable focus restoration.
+
+
+## 16. Desktop navigation behavior and configuration
+
+Desktop navigation remains visible inline and does not collapse into a hamburger at wider breakpoints. The active item uses Sage Green text; hover feedback is a color-only transition. Each item has a comfortable padded interaction area, with 28px spacing between items by default. Keep presentation and spacing configurable where useful, and ensure keyboard focus is visible independently of hover styling.
