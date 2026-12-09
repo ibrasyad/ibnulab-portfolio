@@ -85,7 +85,7 @@ The post detail route and publishing workflow should be shared. Avoid introducin
 
 Provide one obvious place for common site-wide settings:
 - site name and URL
-- wordmark presentation (`symbol-and-text` by default; `text-only` alternative) and configurable symbol asset path
+- wordmark presentation (`symbol-and-text` by default; `text-only` alternative) and configurable symbol asset path (final symbol artwork deferred to a future branding pass; current preference is organic/hand-drawn)
 - navigation items (flat list; configurable labels, destinations, visibility, and order, with Home, Writing, About, and Contact as defaults)
 - mobile navigation presentation (`fullscreen` by default; `drawer` and `dropdown` alternatives)
 - header scroll behavior (`smart` by default; `always` and `static` alternatives)
