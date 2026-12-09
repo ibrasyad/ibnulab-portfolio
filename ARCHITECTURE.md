@@ -287,3 +287,8 @@ Keep homepage hero content separate from its visual composition. The default des
 ## 18. Homepage hero image and copy settings
 
 Keep hero copy in site content/configuration rather than hard-coding it in the component. The supporting copy is configurable, with a concise one-line tagline as the default. The split hero image is optional, vertically centered against the text block, and uses a rounded-rectangle crop with a subtle warm-toned treatment by default. Expose image alignment, corner treatment, and warmth treatment as typed site-owner settings where practical. These settings affect presentation only; they must not change the shared hero content contract or create visitor-facing controls. When no image is supplied, adapt the layout cleanly rather than leaving an empty media slot.
+
+
+## 19. Homepage hero image source and fallback
+
+The homepage hero defaults to the original cover image of the featured post, reusing that post's existing media asset rather than requiring a separate upload. The default art direction is cozy-workspace photography: warm, natural desk or creative-workspace imagery with details such as a journal, books, coffee, and soft daylight. Keep the image-source strategy and optional fallback hero asset in typed, validated site-owner configuration where practical. If the featured post has no cover, use the configured fallback; if neither exists, omit the media region and render a balanced text-led hero. Never display a broken image or reserve an empty media slot. Preserve the established rounded-rectangle crop, subtle warm treatment, vertical centering, useful alt text, and mobile text-before-image order. This is a source-level site-owner setting, not a visitor-facing control.
