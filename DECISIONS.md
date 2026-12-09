@@ -85,3 +85,18 @@ For future decisions, use:
 - **Alternatives:** What else did we consider?
 - **Consequences:** What becomes easier or harder?
 - **Revisit when:** What evidence would justify changing this?
+
+
+### D-047 — Header alignment, spacing, and search icon
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Establish consistent header proportions and a restrained search affordance across desktop and mobile.
+- **Decision:**
+  - Vertically center the header contents.
+  - Use 32px horizontal header padding on desktop and 20px on mobile.
+  - Let flexible remaining space separate the wordmark from the navigation/search group rather than imposing a fixed gap.
+  - Use a 20px search icon with a simple outline appearance.
+  - Keep each value independently configurable through site-owner configuration.
+- **Alternatives:** Slightly above/below-center alignment; narrower or wider horizontal padding; fixed 48px or 64px wordmark/navigation gaps; 18px or 22px search icon; heavier or filled icon treatment.
+- **Consequences:** The header has balanced vertical alignment, comfortable but controlled edge spacing, and a layout that adapts naturally to different wordmark and navigation lengths. The search affordance remains visually light and consistent with the minimal navigation.
+- **Revisit when:** Responsive testing or final branding/icon design shows a clear usability or visual reason to adjust these defaults.
