@@ -53,6 +53,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-045 | Use Ink Dark for the wordmark, match the symbol color to the text, apply a subtle opacity hover transition, and make the entire wordmark link to the homepage by default. | A single restrained color keeps the identity cohesive; matching the symbol and text avoids unnecessary visual noise; a subtle hover state provides feedback without distraction; linking the complete wordmark gives visitors a predictable route home. Color and hover treatment remain configurable through site-owner settings where appropriate. |
 | D-046 | Use sans-serif navigation typography at 14px and Medium (500), 28px spacing between links, a subtle color-change active indicator, and color-transition-only hover feedback by default. | Sans-serif navigation contrasts cleanly with the serif wordmark; the selected size, weight, and spacing balance readability with a compact header; a restrained active color and simple hover transition provide clear feedback without decorative clutter. Navigation typography, spacing, and interaction styling should be independently configurable through site-owner settings where useful. |
 
+| D-055 | Use the featured post's original cover image as the default homepage hero image, with a cozy-workspace visual direction and configurable fallback behavior. | Reusing the featured post's cover keeps the homepage introduction editorially connected to the content and avoids maintaining duplicate imagery; a separate fallback preserves a deliberate appearance when the featured post has no cover. |
 | D-053 | Use a text-left/image-right homepage hero by default, with the composition configurable by the site owner. | The balanced editorial layout supports the warm journal-like identity, while a source setting preserves the ability to try centered text-only, full-width visual, or asymmetric compositions later without rewriting the homepage. |
 
 ## Working assumptions to validate
@@ -214,3 +215,19 @@ For future decisions, use:
 - **Alternatives:** Top-align or offset the image; use irregular or nearly square image edges; use unfiltered photography or a visible paper texture; use fixed supporting copy.
 - **Consequences:** The hero feels balanced and gently art-directed without competing with the handwritten headline. Configurable copy and restrained image styling allow future adjustments without changing the hero's content structure.
 - **Revisit when:** Real imagery, responsive testing, or accessibility/contrast review shows that a different crop, treatment, or alignment is clearer.
+
+
+### D-055 — Homepage hero image source and visual direction
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Choose an image direction for the right side of the split homepage hero and define how its image relates to published content.
+- **Decision:**
+  - Use a cozy-workspace visual direction by default: a warm, natural desk or creative workspace with details such as a journal, books, coffee, and soft daylight.
+  - By default, source the homepage hero image from the original cover image of the featured post. Reuse the post's existing cover asset; do not require a duplicate hero upload.
+  - If the featured post has no cover image, use a separately configurable site-owner fallback hero image when one is provided.
+  - If neither the featured post cover nor a fallback image is available, omit the image area and adapt the hero as an intentional text-led presentation; never show a broken or empty media slot.
+  - Keep the image-source behavior and fallback asset in typed, validated site-owner configuration where practical. They are source settings, not visitor-facing controls.
+  - Preserve the established crop, rounded-rectangle shape, subtle warm treatment, vertical centering, meaningful alt text, and mobile stacking behavior.
+- **Alternatives:** Maintain a dedicated hero image independent of post content; use a fixed stock/workspace image; use a nature, lifestyle, or abstract visual direction.
+- **Consequences:** The hero remains naturally connected to the featured writing and avoids duplicate image maintenance. A fallback allows the site owner to retain a consistent visual composition when the featured post has no cover. The default visual direction reinforces the warm, personal journal-like identity.
+- **Revisit when:** Real content and image testing shows that featured-post covers are too inconsistent for the hero, or a dedicated hero asset provides a clear editorial improvement.
