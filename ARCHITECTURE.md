@@ -252,3 +252,8 @@ Prefer a small reliable test suite over a large suite that nobody maintains.
 ## 11. Header layout defaults
 
 The shared site header uses vertically centered content, 32px desktop horizontal padding, and 20px mobile horizontal padding. The wordmark and navigation/search group are separated by flexible remaining space so the layout can adapt to different label lengths and viewport widths. The search control uses a 20px simple-outline icon. These are defaults, not hard-coded constraints: expose alignment, responsive padding, search icon size, and icon style through central site-owner configuration. Keep these layout settings independent from the previously established header height, background, sticky behavior, wordmark, and navigation settings.
+
+
+## 12. Header alignment and motion configuration
+
+The header's inner content shares the site's 1,160px maximum content width. Primary navigation is vertically centered relative to the wordmark, and the search control sits 28px after the final navigation item. The scrolled header changes background without a shadow or bottom border by default. Its scroll-state transition defaults to 140ms and supports configurable presets of 100ms, 140ms, 180ms, 220ms, and 300ms. Keep these values in central site-owner configuration and honor reduced-motion preferences, including disabling or minimizing transitions when requested by the user's system.
