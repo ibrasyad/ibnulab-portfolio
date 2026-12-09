@@ -257,3 +257,8 @@ The shared site header uses vertically centered content, 32px desktop horizontal
 ## 12. Header alignment and motion configuration
 
 The header's inner content shares the site's 1,160px maximum content width. Primary navigation is vertically centered relative to the wordmark, and the search control sits 28px after the final navigation item. The scrolled header changes background without a shadow or bottom border by default. Its scroll-state transition defaults to 140ms and supports configurable presets of 100ms, 140ms, 180ms, 220ms, and 300ms. Keep these values in central site-owner configuration and honor reduced-motion preferences, including disabling or minimizing transitions when requested by the user's system.
+
+
+## 13. Mobile header configuration
+
+The mobile header defaults to a 60px height with 20px horizontal padding. It displays the symbol-and-text wordmark, a simple hamburger menu trigger, and a search icon that remains visible outside the navigation overlay. The full-screen overlay remains the default mobile navigation mode. Expose these mobile-specific presentation and dimension choices through central site-owner configuration where applicable. Preserve accessible names, keyboard operation, adequate touch targets, and the established reduced-motion behavior.
