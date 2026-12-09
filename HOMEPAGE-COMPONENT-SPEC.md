@@ -286,3 +286,8 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 ## Homepage hero headline
 
 Use **“Exploring ideas, making things, and figuring it out along the way.”** as the default hero headline. Treat it as editable homepage content/configuration, separate from the hero component and its visual composition. Keep the wording consistent across the supported hero layouts. The phrase should retain its conversational, self-directed-learning character; it is intended to sound like an honest personal introduction, not a promotional tagline.
+
+
+## Homepage hero headline typography
+
+Render the default hero headline primarily in **Playfair Display**, with **“along the way”** selectively highlighted in **Dancing Script**. Use the script face as a restrained handwritten accent, not for the entire heading. Preserve clear reading order and legibility across desktop and mobile; keep the typography treatment independent of the hero composition setting.
