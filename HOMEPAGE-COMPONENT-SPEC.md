@@ -205,3 +205,14 @@ These are visual refinements, not reasons to reopen the agreed content model or 
 - On scroll, the header changes background only by default; do not add a shadow or bottom border.
 - Use a 140ms transition for header scroll-state changes by default. Make the duration configurable, with presets of 100ms, 140ms, 180ms, 220ms, and 300ms.
 - Keep these settings independent from header height, horizontal padding, sticky behavior, background mode, and search icon appearance/size.
+
+
+## 14. Mobile header composition
+
+- Keep the complete symbol-and-text wordmark visible on mobile by default.
+- Use a simple hamburger icon as the mobile menu trigger.
+- Keep the search icon visible in the header on mobile, outside the menu overlay.
+- Set the mobile header height to 60px by default and horizontal padding to 20px.
+- Retain the full-screen overlay as the default mobile navigation presentation.
+- Expose mobile wordmark presentation, menu-control appearance, search placement, header height, and horizontal padding as site-owner configuration where applicable.
+- Ensure the menu trigger and search control remain independently keyboard-accessible, have clear accessible names, and provide comfortable touch targets within the compact header.
