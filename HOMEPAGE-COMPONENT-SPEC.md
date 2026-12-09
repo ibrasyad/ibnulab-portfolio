@@ -1,6 +1,6 @@
 # Homepage Component Specification
 
-**Status:** Agreed initial component direction; layout measurements below are starting design targets to validate in implementation.
+**Status:** Consolidated homepage milestone blueprint; agreed product direction, ready for milestone review. Layout measurements remain starting design targets to validate in implementation.
 
 This document records the homepage component decisions for the warm, personal, journal-like visual direction. It supplements `ARCHITECTURE.md` and `DESIGN-PRINCIPLES.md`.
 
@@ -25,7 +25,7 @@ Initial layout targets:
 - **Wide desktop gutters:** 32px.
 - **Tablet gutters:** 24px.
 - **Mobile gutters:** 18–20px.
-- **Header height:** comfortable by default — 76px on desktop and 64px on mobile. Expose independently configurable desktop and mobile height values in central site configuration so the owner can adjust them without editing the header component.
+- **Header height:** 76px on desktop and 60px on mobile by default. Expose independently configurable desktop and mobile height values in central site configuration. The 60px mobile value supersedes the earlier 64px starting target.
 - **Section spacing:** approximately 64–80px on desktop, 48–56px on tablet, and 40–48px on mobile.
 - **Card internal padding:** approximately 20–24px on desktop and 16–18px on mobile.
 - **Corner radius:** restrained and consistent, approximately 10–14px for cards; smaller controls can use 8–10px.
@@ -70,15 +70,33 @@ These are design targets, not rigid pixel requirements. Tighten spacing where ne
 
 ## 4. Hero
 
-- Use the introductory headline: “A little corner of the web for thoughts and creativity.”
-- Set the headline in the selected handwritten accent typeface, with a short supporting sentence beneath it.
-- On desktop, use a balanced two-part composition: text on the left and one calm, warm photograph or still-life image on the right.
-- Starting desktop proportions: text approximately 55–60%, image approximately 40–45%.
-- Aim for a compact hero height of approximately 250–320px on common desktop viewports, excluding the global header.
-- Keep the headline to approximately two or three lines at common desktop widths; scale the script text carefully to avoid awkward wrapping.
-- Use at most one small decorative detail, such as a hand-drawn underline.
-- On mobile, stack the text before the image, reduce the headline size, and keep the image crop shallow enough that the hero does not consume the whole first screen.
-- Keep the hero compact: its purpose is to establish personality and lead naturally into the featured post, not dominate the first screen.
+**Default content**
+- Headline: **“Exploring ideas, making things, and figuring it out along the way.”**
+- Supporting line: **“Learning as I go.”**
+- One understated link: **“Explore my writing”**, pointing to the writing archive.
+- Keep headline and supporting line editable as homepage content/configuration, not hard-coded in the component.
+
+**Default composition and visual treatment**
+- Use a compact desktop split layout: text on the left, cozy-workspace image on the right.
+- Keep text left-aligned by default. Use Playfair Display for the main headline and selectively render **“along the way”** in Dancing Script.
+- Keep the headline compact and balanced, with natural responsive wrapping rather than forced line breaks.
+- Use moderate spacing between headline and supporting line, and moderate separation between the hero and featured-post section.
+- Vertically center the image against the text block. Use a rounded-rectangle crop and subtle warm-toned treatment; keep the photography natural and restrained.
+- The hero should establish the site's personality without dominating the first viewport. Preserve the goal of bringing featured and recent writing into view promptly.
+
+**Image source and interaction**
+- Reuse the featured post's original cover image by default; do not duplicate its asset or metadata.
+- If the featured post has no cover, use a separately configured fallback hero image when supplied.
+- If neither image exists, omit the media region and adapt to a balanced text-led hero. Never show a broken image or empty media slot.
+- Link the hero image to the featured post when that image is present. The image link must have meaningful accessible semantics.
+- Keep mobile image visibility configurable, defaulting to visible.
+
+**Configuration and responsive behavior**
+- Keep the desktop composition configurable through typed, validated site-owner settings: `split` (default), `centered`, `full-visual`, and `asymmetric`. These are owner settings, not visitor controls.
+- Centered text alignment is an available site-owner alternative to the default left alignment.
+- On mobile, place text before the image. Keep the image visible by default, but allow the owner to hide it through configuration if a tested layout or performance need justifies that choice.
+- All composition modes share the same content and image data. Simplify or adapt modes on narrow screens rather than preserving desktop geometry at the expense of readability.
+- Preserve accessible contrast, keyboard access for the CTA and image link, useful alternative text, and reduced-motion preferences.
 
 ## 5. Featured post
 
@@ -319,3 +337,37 @@ Use **“Learning as I go.”** as the default supporting line beneath the hero 
 - When the hero image is sourced from the featured post, make the image a link to that featured post. Preserve meaningful accessible link text/semantics and do not make a missing image region clickable.
 - On mobile, show the hero image by default after the text. Expose image visibility as a typed, validated site-owner setting so it can be hidden when a specific layout or performance need justifies it.
 - Routine presentation details should follow the established design system without requiring individual user approval; reserve review questions for meaningful experience or product decisions.
+
+
+## Homepage milestone baseline
+
+This section is the consolidated reference for the agreed v1 homepage experience. If an earlier exploratory note in this document conflicts with this baseline, follow this consolidated baseline and the latest accepted decision log entry.
+
+**Page structure**
+1. Global site header and navigation.
+2. Compact personal hero.
+3. One prominent featured post by default.
+4. Three recent-writing cards.
+5. A short About introduction linking to the full About page.
+6. Quiet footer with a small set of relevant contact/social links.
+
+**Editorial visual system**
+- Warm, personal, journal-like direction with Paper Beige background, Warm Cream surfaces, Ink Dark text, Sage Green interactive accent, and restrained Earth Brown details.
+- Playfair Display for headings/editorial titles, Lora for body and longer reading, Dancing Script only for selective handwritten accents.
+- A centered content container capped around 1,160px, responsive gutters, restrained corner radii, subtle borders, and little or no shadow.
+- Light mode only in v1. Semantic tokens should leave room for a future dark theme without shipping a theme switcher now.
+
+**Content behavior**
+- The featured item comes from the unified post collection and uses the separate `featured` metadata. The default presentation is one horizontal editorial feature with image left and text right; a multi-card mode remains an owner-configurable alternative.
+- Recent writing displays the three newest eligible published posts, using the agreed publication-date ordering and consistent image fallbacks for posts without covers.
+- About preview remains brief and secondary; the full story lives on the dedicated About page.
+- All post imagery is optional. Missing imagery must produce a designed fallback, never a broken image or accidental layout gap.
+
+**Navigation and usability**
+- Default navigation: Home, Writing, About, Contact; search remains a distinct icon at the far right and opens the accessible search overlay.
+- Desktop navigation stays inline. Mobile uses the full-screen navigation overlay, with the wordmark and search remaining in the compact header.
+- Preserve keyboard operation, visible focus, meaningful image alternatives, sufficient contrast, reduced-motion support, stable image dimensions, and no horizontal overflow.
+
+**Implementation posture**
+- Treat dimensions and spacing as responsive starting values, not rigid pixel contracts.
+- Routine visual details should be resolved in implementation using this blueprint and the shared design tokens. Reopen decisions only when testing reveals a meaningful usability, accessibility, performance, or visual problem.
