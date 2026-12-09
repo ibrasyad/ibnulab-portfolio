@@ -317,3 +317,8 @@ The homepage hero text is left-aligned by default. Provide a typed, validated si
 ## Homepage hero supporting copy
 
 Treat the hero headline as the primary introduction. Supporting copy uses a minimal, understated tone and remains a short, quiet line rather than a competing explanatory sentence. Keep the copy editable through homepage content/configuration and separate from component implementation; omission is acceptable if the final content review finds the line unnecessary.
+
+
+## Homepage hero supporting line and spacing
+
+The default homepage hero supporting line is **“Learning as I go.”** Store it with editable homepage content/configuration, not inside the hero component. Keep the line short and understated so the headline remains dominant. Use moderate spacing between headline and supporting line, and moderate separation between the hero and featured-post section. Implement these as centralized design-token or typed presentation values so responsive refinement does not require changing component structure.
