@@ -58,6 +58,7 @@ Record decisions here as they are made. Update status when a proposal is confirm
 | D-057 | Use Playfair Display for the homepage hero headline, with “along the way” highlighted in Dancing Script. | The editorial serif keeps the headline readable and cohesive with the site's typography, while a selective handwritten accent gives the personally meaningful phrase warmth and character without making the whole heading difficult to read. |
 | D-058 | Use a compact, balanced hero headline size, with responsive line wrapping. | This keeps the introduction prominent but controlled, preserving the compact hero and allowing visitors to reach featured and recent writing sooner. |
 | D-059 | Left-align homepage hero text by default, with center alignment available through site-owner configuration. | Left alignment supports the split hero's natural editorial reading flow, while a configuration option preserves the softer centered treatment without changing shared hero content. |
+| D-060 | Keep homepage hero supporting copy minimal and understated; the headline should carry most of the introduction. | A short, quiet supporting line avoids competing with the personal headline and preserves the compact, editorial feel of the homepage. |
 | D-053 | Use a text-left/image-right homepage hero by default, with the composition configurable by the site owner. | The balanced editorial layout supports the warm journal-like identity, while a source setting preserves the ability to try centered text-only, full-width visual, or asymmetric compositions later without rewriting the homepage. |
 
 ## Working assumptions to validate
@@ -276,3 +277,13 @@ For future decisions, use:
 - **Alternatives:** Center-align the hero text by default; support only one fixed alignment.
 - **Consequences:** The default split hero has a clear editorial reading flow and aligns naturally with the image beside it. Owners can select a softer centered treatment without changing the headline content, image source, or hero composition data.
 - **Revisit when:** Visual and responsive testing shows that another alignment works better for the selected hero composition or content length.
+
+
+### D-060 — Minimal homepage hero supporting copy
+- **Date:** 2026-12-09
+- **Status:** Accepted
+- **Context:** Set the tone and role of the short supporting copy beneath the homepage hero headline.
+- **Decision:** Use a minimal, understated supporting line. Keep it concise and quiet so the headline remains the primary message; avoid a longer explanatory sentence or copy that competes for attention. The supporting copy remains editable homepage content/configuration, consistent with D-054.
+- **Alternatives:** Personal and conversational; creative and exploratory; no supporting text. The selected direction is minimal and understated, with no requirement to remove the supporting line entirely.
+- **Consequences:** The hero remains focused and compact, with the headline carrying the emotional and editorial weight. Final wording can be refined as homepage content without changing the component.
+- **Revisit when:** A visual review shows that the supporting line adds no value, or a real content need calls for a different tone.
