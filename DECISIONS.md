@@ -289,11 +289,11 @@ For future decisions, use:
 - **Revisit when:** A visual review shows that the supporting line adds no value, or a real content need calls for a different tone.
 
 
-### D-060 — Minimal homepage hero supporting copy
+### D-061 — Homepage hero supporting line and spacing
 - **Date:** 2026-12-09
 - **Status:** Accepted
-- **Context:** Set the tone and role of the short supporting copy beneath the homepage hero headline.
-- **Decision:** Use a minimal, understated supporting line. Keep it concise and quiet so the headline remains the primary message; avoid a longer explanatory sentence or copy that competes for attention. The supporting copy remains editable homepage content/configuration, consistent with D-054.
-- **Alternatives:** Personal and conversational; creative and exploratory; no supporting text. The selected direction is minimal and understated, with no requirement to remove the supporting line entirely.
-- **Consequences:** The hero remains focused and compact, with the headline carrying the emotional and editorial weight. Final wording can be refined as homepage content without changing the component.
-- **Revisit when:** A visual review shows that the supporting line adds no value, or a real content need calls for a different tone.
+- **Context:** Finalize the default wording for the understated hero supporting line and establish the two key vertical spacing relationships in the homepage introduction.
+- **Decision:** Set the default supporting line to **“Learning as I go.”** Keep it editable as homepage content/configuration. Use moderate spacing between the headline and supporting line, and moderate separation between the hero and featured-post section.
+- **Alternatives:** Other short supporting lines; tighter or more spacious spacing at either transition.
+- **Consequences:** The hero stays compact and understated, with a personal line that reinforces the self-directed-learning theme without competing with the headline. Moderate spacing preserves clear grouping while allowing the featured content to appear promptly.
+- **Revisit when:** Responsive visual testing shows that either spacing relationship feels cramped or unnecessarily spacious, or the homepage introduction content changes.
