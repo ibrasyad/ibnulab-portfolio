@@ -296,3 +296,8 @@ Render the default hero headline primarily in **Playfair Display**, with **“al
 ## Homepage hero headline scale
 
 Use a compact, balanced headline scale: prominent enough to anchor the introduction, but restrained enough to preserve the compact hero and bring featured/recent writing into view sooner. Allow natural responsive line wrapping; do not hard-code desktop line breaks for mobile. Preserve legibility and the Playfair Display/Dancing Script hierarchy at all supported widths.
+
+
+## Homepage hero text alignment
+
+Left-align the hero introduction by default in the split text-left/image-right composition. Expose a typed, validated site-owner setting for `left` (default) or `center` alignment. This changes text presentation only; all supported alignments use the same headline, supporting copy, and image data. Keep the setting independent of hero composition and responsive layout behavior.
