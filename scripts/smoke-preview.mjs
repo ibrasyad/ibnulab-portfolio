@@ -23,8 +23,8 @@ async function request(path) {
 
 async function expectStatus(path, expectedStatus = 200) {
   const result = await request(path);
-  assert.equal(result.response.status, expectedStatus, \`${path}: expected HTTP ${expectedStatus}, received ${result.response.status} (${result.url})\`);
-  console.log(\`PASS ${expectedStatus} ${path}\`);
+  assert.equal(result.response.status, expectedStatus, `${path}: expected HTTP ${expectedStatus}, received ${result.response.status} (${result.url})`);
+  console.log(`PASS ${expectedStatus} ${path}`);
   return result;
 }
 
@@ -64,8 +64,8 @@ for (const [name, body] of [
   ['rss.xml', rss.body],
   ['sitemap.xml', sitemap.body],
 ]) {
-  assert.ok(!body.includes('A future draft'), \`${name} must not expose future-dated draft content.\`);
-  assert.ok(!body.includes('/writing/future-draft/'), \`${name} must not expose the future-draft route.\`);
+  assert.ok(!body.includes('A future draft'), `${name} must not expose future-dated draft content.`);
+  assert.ok(!body.includes('/writing/future-draft/'), `${name} must not expose the future-draft route.`);
 }
 
 await expectStatus('/__ibnulab_preview_smoke_missing_route__', 404);
