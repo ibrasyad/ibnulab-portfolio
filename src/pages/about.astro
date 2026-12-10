@@ -1,0 +1,12 @@
+---
+import {getCollection,render} from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+const page=(await getCollection('pages')).find(item=>item.id==='about'&&!item.data.draft);
+const {Content}=await render(page);
+---
+<BaseLayout title="About" description={page.data.description} currentPath="/about/">
+<article class="about"><header><p>A little introduction</p><h1>About</h1><div>A curious mind, learning by making and figuring things out along the way.</div></header><div class="body"><Content/></div></article>
+</BaseLayout>
+<style>
+.about{width:min(calc(100% - 48px),720px);margin:auto;padding:64px 0 12px}.about header{text-align:center;margin-bottom:42px}.about header>p{color:var(--color-sage);font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase}.about h1{margin:8px 0;font:500 clamp(42px,6vw,58px)/1.1 var(--font-display)}.about header>div{max-width:600px;margin:14px auto 0;color:var(--color-muted);font-size:17px;line-height:1.75}.body{font-size:17px;line-height:1.85}.body :global(h2){margin:2em 0 .6em;font:500 28px/1.25 var(--font-display)}.body :global(p){margin:0 0 1.3em}.body :global(a){color:var(--color-sage)}@media(max-width:600px){.about{padding-top:44px}}
+</style>

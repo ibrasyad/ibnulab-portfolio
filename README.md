@@ -1,6 +1,6 @@
 # Ibnulab Website Portfolio
 
-**Status:** M2 content contract implementation in progress  
+**Status:** M3 core page experiences in progress — M2 content contract merged  
 **Framework:** Astro 7 + TypeScript  
 **Repository:** This repository contains both the project documentation and website implementation.
 

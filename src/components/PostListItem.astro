@@ -1,0 +1,19 @@
+---
+import { getPostUrl } from '../lib/content.mjs';
+import { getCoverMedia } from '../lib/media.mjs';
+const { post } = Astro.props;
+const cover = getCoverMedia(post);
+const date = new Date(post.data.publishedAt);
+---
+<article class="post-row">
+  {cover && <a class="post-row__media" href={getPostUrl(post)} tabindex="-1" aria-hidden="true"><img src={cover.src} alt="" loading="lazy" /></a>}
+  <div class="post-row__content">
+    <p class="post-row__meta">{post.data.category} <span aria-hidden="true">·</span> <time datetime={date.toISOString()}>{date.toLocaleDateString('en', { month: 'long', day: 'numeric', year: 'numeric' })}</time>{post.data.pinned && <span class="post-row__pinned">Pinned</span>}</p>
+    <h2><a href={getPostUrl(post)}>{post.data.title}</a></h2>
+    <p class="post-row__description">{post.data.description}</p>
+    {post.data.tags?.length > 0 && <ul class="post-row__tags" aria-label="Tags">{post.data.tags.slice(0,4).map(tag => <li>{tag}</li>)}</ul>}
+  </div>
+</article>
+<style>
+.post-row{display:grid;grid-template-columns:164px minmax(0,1fr);gap:26px;padding:26px 0;border-bottom:1px solid var(--color-border)}.post-row:first-child{padding-top:0}.post-row__media img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:var(--color-surface)}.post-row__content{min-width:0}.post-row__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 9px;color:var(--color-muted);font:12px/1.5 var(--font-ui)}.post-row__pinned{color:var(--color-sage)}.post-row h2{margin:0;font:500 clamp(21px,2.5vw,27px)/1.25 var(--font-display)}.post-row h2 a{text-decoration:none}.post-row h2 a:hover{color:var(--color-sage)}.post-row__description{max-width:680px;margin:9px 0 0;color:var(--color-muted);font-size:14px;line-height:1.7}.post-row__tags{display:flex;flex-wrap:wrap;gap:7px 14px;padding:0;margin:12px 0 0;list-style:none;color:var(--color-muted);font:11px/1.5 var(--font-ui)}.post-row__tags li::before{content:'#'}@media(max-width:600px){.post-row{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:21px 0}.post-row__meta{font-size:11px}.post-row__description{font-size:13px}.post-row__tags{display:none}}
+</style>

@@ -2,6 +2,7 @@ export type NavigationItem = { label: string; href: string };
 export type HeaderScrollMode = 'smart' | 'always' | 'static';
 export type HeaderBackgroundMode = 'scroll' | 'solid' | 'translucent';
 export type MobileMenuMode = 'fullscreen' | 'drawer' | 'dropdown';
+export type ExternalLink = { label: string; href: string };
 
 export const siteConfig = {
   name: 'Ibnulab',
@@ -44,6 +45,10 @@ export const siteConfig = {
   footer: {
     signoff: 'Made with curiosity, one step at a time.',
     links: [] as NavigationItem[],
+  },
+  contact: {
+    email: '',
+    links: [] as ExternalLink[],
   },
 } as const;
 

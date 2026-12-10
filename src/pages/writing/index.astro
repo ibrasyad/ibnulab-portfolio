@@ -1,0 +1,16 @@
+---
+import {getCollection} from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostListItem from '../../components/PostListItem.astro';
+import ArchiveFilters from '../../components/ArchiveFilters.astro';
+import Pagination from '../../components/Pagination.astro';
+import {getPublishedPosts,sortPosts} from '../../lib/content.mjs';
+const posts=sortPosts(getPublishedPosts(await getCollection('posts')));
+const size=10, pages=Math.max(1,Math.ceil(posts.length/size));
+---
+<BaseLayout title="Writing" description="Articles, notes, projects, and things learned along the way." currentPath="/writing/">
+  <div class="archive"><header><p>The notebook</p><h1>Writing</h1><div>A collection of ideas explored, things made, and lessons picked up along the way.</div></header><ArchiveFilters posts={posts}/><p class="count">{posts.length} {posts.length===1?'piece':'pieces'} of writing</p>{posts.length?<div>{posts.slice(0,size).map(post=><PostListItem post={post}/>)}</div>:<p class="empty">Nothing here just yet. Check back soon.</p>}<Pagination currentPage={1} totalPages={pages}/></div>
+</BaseLayout>
+<style>
+.archive{width:min(calc(100% - 48px),820px);margin:auto;padding:62px 0 12px}.archive header>p{color:var(--color-sage);font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase}.archive h1{margin:8px 0;font:500 clamp(42px,6vw,58px)/1.1 var(--font-display)}.archive header>div{max-width:580px;color:var(--color-muted);font-size:15px;line-height:1.8}.count,.empty{color:var(--color-muted);font:12px/1.6 var(--font-ui)}@media(max-width:600px){.archive{padding-top:42px}}
+</style>

@@ -1,6 +1,6 @@
 # Implementation Plan
 
-**Status:** Approved implementation direction — M0 in progress.
+**Status:** M0 foundation and M1 shared shell are established; M2 content contract is merged; M3 core page experiences are in progress.
 **Source of truth:** This repository (`ibrasyad/ibnulab-portfolio`), with project documentation in `docs/` and the Astro implementation at the repository root.
 
 ## 1. Objective
