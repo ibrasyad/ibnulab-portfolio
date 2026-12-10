@@ -11,7 +11,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test tests/content.test.mjs tests/studio-adapter.test.mjs",
+    "test": "node --test tests/content.test.mjs tests/studio-adapter.test.mjs tests/markdown-compat.test.mjs",
     "test:production": "node --test tests/production-output.test.mjs"
   },
   "dependencies": {
