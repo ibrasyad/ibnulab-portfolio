@@ -59,6 +59,7 @@ function transformChildren(nodes = []) {
       const fit = attributes.fit === 'contain' ? 'contain' : 'cover';
       properties.className = ['markdown-grid', `markdown-grid--columns-${columns}`, `markdown-grid--fit-${fit}`];
       properties.dataAspect = aspect;
+      properties.style = `--grid-aspect: ${aspect}`;
       properties.dataColumns = String(columns);
     } else {
       properties.className = ['markdown-callout', `markdown-callout--${kind}`];
