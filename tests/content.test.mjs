@@ -85,5 +85,5 @@ test('schema rejects inconsistent dates and missing cover alt text', () => {
   assert.equal(postSchema.safeParse(base).success, true);
   assert.equal(postSchema.safeParse({ ...base, updatedAt: '2026-12-09' }).success, false);
   assert.equal(postSchema.safeParse({ ...base, coverImage: 'cover.jpg' }).success, false);
-  assert.equal(postSchema.safeParse({ ...base, title: '' }).success, false);
+  assert.equal(postSchema.safeParse({ ...base, title: '' }).success, false);\n  assert.equal(postSchema.safeParse({ ...base, slug: 'manual-slug' }).success, false);\n  assert.equal(postSchema.safeParse({ ...base, publishedAt: 'not-a-date' }).success, false);
 });
