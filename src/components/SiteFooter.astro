@@ -1,0 +1,13 @@
+---
+import { siteConfig } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p>{siteConfig.footer.signoff}</p>
+    <div class="site-footer__meta">
+      {siteConfig.footer.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      <span>© {year} {siteConfig.name}</span>
+    </div>
+  </div>
+</footer>

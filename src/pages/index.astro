@@ -1,28 +1,17 @@
 ---
-import '../styles/global.css';
-
-const title = 'Ibnulab — learning, making, and figuring things out';
-const description =
-  'A personal space for writing, projects, experiments, and things learned along the way.';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f5ef" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main class="page">
-      <p class="eyebrow">A personal corner of the internet</p>
-      <h1>Ibnulab<span class="period">.</span></h1>
-      <p class="intro">
-        A place for things I’m learning, making, and figuring out along the way.
-      </p>
-      <p class="note">The foundation is in place. The rest is taking shape.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Ibnulab" currentPath="/">
+  <section class="foundation-intro" aria-labelledby="foundation-title">
+    <p class="foundation-intro__eyebrow">A personal corner of the internet</p>
+    <h1 id="foundation-title">A little space for <em>figuring things out.</em></h1>
+    <p>The shared design foundation is taking shape. The homepage experience comes next.</p>
+  </section>
+</BaseLayout>
+<style>
+  .foundation-intro { display:grid; align-content:center; width:min(calc(100% - 40px),760px); min-height:min(66vh,620px); margin-inline:auto; padding-block:72px; }
+  .foundation-intro__eyebrow { margin:0 0 22px; color:var(--color-sage); font:600 11px/1.4 var(--font-ui); letter-spacing:.14em; text-transform:uppercase; }
+  h1 { max-width:720px; margin:0; font:500 clamp(42px,7vw,76px)/1.12 var(--font-display); letter-spacing:-.045em; }
+  h1 em { color:var(--color-sage); font-weight:400; }
+  .foundation-intro > p:last-child { max-width:480px; margin:26px 0 0; color:var(--color-muted); font-size:16px; line-height:1.8; }
+</style>
