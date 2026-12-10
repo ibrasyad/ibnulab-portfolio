@@ -1,0 +1,12 @@
+---
+const { currentPage, totalPages, basePath = '/writing/' } = Astro.props;
+const hrefFor = (page) => page === 1 ? basePath : `${basePath}page/${page}/`;
+---
+{totalPages > 1 && <nav class="pagination" aria-label="Pagination">
+  {currentPage > 1 ? <a href={hrefFor(currentPage - 1)} rel="prev">← Newer</a> : <span aria-hidden="true"></span>}
+  <span>Page {currentPage} of {totalPages}</span>
+  {currentPage < totalPages ? <a href={hrefFor(currentPage + 1)} rel="next">Older →</a> : <span aria-hidden="true"></span>}
+</nav>}
+<style>
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:30px;color:var(--color-muted);font:13px/1.5 var(--font-ui)}.pagination a{color:var(--color-ink);text-decoration:none}.pagination a:hover{color:var(--color-sage)}
+</style>
