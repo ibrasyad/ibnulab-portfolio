@@ -36,15 +36,17 @@ the portfolio does not consume it.
 ## Publishing target
 
 Studio's existing Worker already supports a configurable GitHub destination
-through its server-side `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_BRANCH`, and
-`STUDIO_PENDING_BRANCH` environment variables. To keep the current Shirone
+through its server-side `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_BRANCH`,
+`STUDIO_PENDING_BRANCH`, and `CONTENT_TARGET=portfolio` environment variables. To keep the current Shirone
 installation untouched, connect a separate Studio deployment/configuration to
 `ibrasyad/ibnulab-portfolio` with production branch `main` and pending branch
 `studio-pending`. Keep the GitHub token in the Worker secret store; never put
 it in browser configuration. The portfolio does not call Studio and does not
 need Studio to build or deploy.
 
-This milestone supplies and tests the content mapping boundary. A dedicated
-Studio UI destination selector and media-upload adaptation are follow-up work;
-do not point the existing Shirone production Studio at the portfolio until the
-separate destination has been configured and verified.
+In portfolio target mode, Studio maps legacy metadata on save, preserves
+unrecognized frontmatter, and stores uploaded media under
+`public/images/<post-slug>/`. Its editor preview resolves those assets through
+the authenticated media endpoint. Keep the existing Shirone Studio deployment
+on its current configuration; use a separate Worker deployment or environment
+for the portfolio target.
