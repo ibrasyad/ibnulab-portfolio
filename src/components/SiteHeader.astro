@@ -50,8 +50,9 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   <div class="search-dialog__panel">
     <div class="search-dialog__topline"><h2 id="search-dialog-title">Search Ibnulab</h2><button class="icon-button search-close" type="button" aria-label="Close search">×</button></div>
     <label class="visually-hidden" for="site-search-input">Search writing</label>
-    <input id="site-search-input" class="search-input" type="search" placeholder="What are you looking for?" autocomplete="off" />
-    <p class="search-dialog__hint">Search across writing and ideas. Search results will arrive with the content experience.</p>
+    <input id="site-search-input" class="search-input" type="search" placeholder="Search articles, notes, and ideas…" autocomplete="off" aria-controls="search-results" aria-describedby="search-dialog-hint" />
+    <p id="search-dialog-hint" class="search-dialog__hint">Start typing to search across writing. Press Ctrl/⌘ K to open search.</p>
+    <div id="search-results" class="search-results" role="region" aria-label="Search results" aria-live="polite"></div>
   </div>
 </dialog>
 <script>
@@ -61,7 +62,9 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   const searchDialog = document.querySelector('#site-search-dialog');
   const searchButton = document.querySelector('.search-trigger');
   const searchInput = document.querySelector('#site-search-input');
+  const searchResults = document.querySelector('#search-results');
   let lastY = window.scrollY;
+  let searchIndex;
 
   const closeMenu = (restore = true) => {
     if (!menuButton || !mobileNav) return;
@@ -88,14 +91,81 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     if (event.target instanceof HTMLAnchorElement) closeMenu(false);
   });
 
-  const openSearch = () => {
+  const normalize = (value) => value.toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  const renderResults = (query) => {
+    if (!searchResults) return;
+    searchResults.replaceChildren();
+    const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+    if (!terms.length) return;
+    if (!searchIndex) {
+      searchResults.textContent = 'Loading search index…';
+      return;
+    }
+    const ranked = searchIndex.map((post) => {
+      const title = normalize(post.title);
+      const description = normalize(post.description);
+      const category = normalize(post.category);
+      const tags = normalize((post.tags ?? []).join(' '));
+      const content = normalize(post.content);
+      let score = 0;
+      for (const term of terms) {
+        if (title.includes(term)) score += title === term ? 12 : 8;
+        if (description.includes(term)) score += 4;
+        if (category.includes(term) || tags.includes(term)) score += 3;
+        if (content.includes(term)) score += 1;
+      }
+      return { post, score };
+    }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || new Date(b.post.publishedAt) - new Date(a.post.publishedAt)).slice(0, 8);
+
+    if (!ranked.length) {
+      const empty = document.createElement('p');
+      empty.className = 'search-empty';
+      empty.textContent = 'No matches yet. Try another word or phrase.';
+      searchResults.append(empty);
+      return;
+    }
+    const list = document.createElement('ul');
+    list.className = 'search-results__list';
+    for (const { post } of ranked) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = post.url;
+      const heading = document.createElement('strong');
+      heading.textContent = post.title;
+      const meta = document.createElement('span');
+      meta.textContent = `${post.category} · ${new Date(post.publishedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}`;
+      const summary = document.createElement('span');
+      summary.textContent = post.description;
+      link.append(heading, meta, summary);
+      item.append(link);
+      list.append(item);
+    }
+    searchResults.append(list);
+  };
+
+  const loadSearchIndex = async () => {
+    if (searchIndex) return searchIndex;
+    const response = await fetch('/search-index.json');
+    if (!response.ok) throw new Error('Search index unavailable');
+    searchIndex = await response.json();
+    return searchIndex;
+  };
+
+  const openSearch = async () => {
     if (!(searchDialog instanceof HTMLDialogElement) || searchDialog.open) return;
     closeMenu(false);
     header?.classList.remove('is-hidden');
     searchDialog.showModal();
     window.requestAnimationFrame(() => searchInput?.focus());
+    try {
+      await loadSearchIndex();
+      renderResults(searchInput?.value ?? '');
+    } catch {
+      if (searchResults) searchResults.textContent = 'Search is temporarily unavailable. Please try again later.';
+    }
   };
 
+  searchInput?.addEventListener('input', () => renderResults(searchInput.value));
   searchButton?.addEventListener('click', openSearch);
   document.querySelector('.search-close')?.addEventListener('click', () => searchDialog?.close());
   searchDialog?.addEventListener('close', () => searchButton?.focus());
