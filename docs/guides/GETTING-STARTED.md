@@ -67,6 +67,6 @@ Start with the [documentation index](../README.md), then read the project plan, 
 
 ## 5. Current implementation status
 
-The repository currently contains the initial Astro application scaffold. The homepage is a temporary placeholder, not the approved finished homepage.
+M0–M5 are complete and merged. The Astro site includes the shared shell, core page experiences, content contract, site-wide essentials, and optional Studio publishing adapter. M6 is validating the production output, responsive/accessibility behavior, Cloudflare deployment, documentation, and migration/rollback readiness.
 
-M0 is complete only when a clean install and production build have been verified and the baseline CI is passing. Continue with the [implementation plan](../IMPLEMENTATION-PLAN.md) for milestone scope and exit criteria.
+For a full release candidate check, follow the [release-readiness guide](RELEASE-READINESS.md). See the [implementation plan](../IMPLEMENTATION-PLAN.md) for milestone scope and exit criteria.
