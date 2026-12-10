@@ -87,5 +87,6 @@ test('schema rejects inconsistent dates and missing cover alt text', () => {
   assert.equal(postSchema.safeParse({ ...base, coverImage: 'cover.jpg' }).success, false);
   assert.equal(postSchema.safeParse({ ...base, title: '' }).success, false);
   assert.equal(postSchema.safeParse({ ...base, slug: 'manual-slug' }).success, false);
+  assert.equal(postSchema.safeParse({ ...base, legacyStudioField: { retained: true } }).success, true);
   assert.equal(postSchema.safeParse({ ...base, publishedAt: 'not-a-date' }).success, false);
 });
