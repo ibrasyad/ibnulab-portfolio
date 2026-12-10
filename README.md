@@ -1,6 +1,6 @@
 # Ibnulab Website Portfolio
 
-**Status:** M6 release readiness in progress — M0–M5 merged  
+**Status:** M9 content verification in progress — M8 content migration complete; PR #11 merged  
 **Framework:** Astro 7 + TypeScript  
 **Repository:** This repository contains both the project documentation and website implementation.
 

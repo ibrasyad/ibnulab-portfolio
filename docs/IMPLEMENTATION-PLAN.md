@@ -1,6 +1,6 @@
 # Implementation Plan
 
-**Status:** M0–M5 are merged; M6 release readiness and migration verification are in progress.
+**Status:** The original implementation plan is historical. Current delivery follows the revised M8–M13 roadmap in `docs/ROADMAP.md`; M9 content verification is in progress.
 **Source of truth:** This repository (`ibrasyad/ibnulab-portfolio`), with project documentation in `docs/` and the Astro implementation at the repository root.
 
 ## 1. Objective
@@ -95,7 +95,9 @@ Do not promise pixel-identical preview for custom syntax the website does not su
 
 Compatibility acceptance requires representative posts to survive edit, preview, publish, and website build; images resolve; supported syntax behaves consistently; drafts and dates map correctly; unknown fields survive round trips where feasible; and unsupported mappings fail visibly. The site must continue to build and publish when Studio is unavailable.
 
-## 6. Delivery milestones
+## 6. Original implementation milestones (historical)
+
+The M0–M6 sequence below records the original build plan. It is retained for architectural context and is not the active delivery roadmap; use `docs/ROADMAP.md` for current milestones M8–M13.
 
 ### M0 — Repository and development foundation
 - Restructure the existing documentation into `docs/`, `docs/specs/`, and `docs/guides/`; update internal links.
