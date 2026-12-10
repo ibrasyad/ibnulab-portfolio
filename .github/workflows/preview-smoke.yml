@@ -1,0 +1,36 @@
+name: Preview HTTP smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Cloudflare workers.dev preview URL (not the production domain)
+        required: true
+        type: string
+        default: https://milestone-m6-release-readiness-ibnulab-portfolio.ibnulab.workers.dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: Check deployed preview responses
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Run HTTP smoke checks
+        env:
+          PREVIEW_BASE_URL: ${{ inputs.base_url }}
+        run: node scripts/smoke-preview.mjs

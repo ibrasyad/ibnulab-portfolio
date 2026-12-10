@@ -42,6 +42,13 @@ A preview deployment should be verified first. The deployment check should cover
 
 The GitHub CI workflow intentionally does not deploy. Deployment remains an explicit operation so a branch build cannot unexpectedly replace a live Worker or custom domain.
 
+### Run the deployed-preview smoke test
+
+After the preview Worker is deployed, open **Actions → Preview HTTP smoke test → Run workflow** in GitHub. Keep the default `workers.dev` preview URL (or enter another Cloudflare preview URL) and start the workflow. It performs read-only GET requests; it does not deploy, publish, or change Worker settings.
+
+The check verifies the main public routes, representative writing posts, discovery endpoints, production canonical origin, draft exclusion from discovery output, and the HTTP 404 response for a missing route. It only accepts HTTPS `workers.dev` hosts to prevent accidentally targeting the production domain. If Cloudflare's bot protection blocks GitHub-hosted runners, treat that as an inconclusive automated check and complete the HTTP checks in a normal browser instead; a runner failure is not proof that the Worker is unavailable.
+
+
 ## Browser and accessibility review
 
 Automated build tests cannot establish real browser accessibility or responsive quality. Before release, test the preview at approximately 320–375 px (small mobile), 390–430 px (large mobile), 768 px (tablet), 1024 px (small desktop), and 1440 px (wide desktop).
