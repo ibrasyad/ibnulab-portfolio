@@ -11,7 +11,7 @@ tags:
 featured: true
 pinned: true
 draft: false
-coverImage: "learning/desk-notes.jpg"
+coverImage: "learning/desk-notes.svg"
 coverAlt: "An open notebook and handwritten notes on a warm wooden desk"
 ---
 
