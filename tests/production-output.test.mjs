@@ -57,8 +57,8 @@ test('production discovery surfaces exclude drafts and future-dated content', as
   assert.equal(indexedPosts.some((post) => post.title === 'A future draft'), false);
   assert.equal(feed.includes('A future draft'), false);
   assert.equal(sitemap.includes('/writing/future-draft/'), false);
-  assert.match(robots, /^User-agent: \\*/);
-  assert.match(robots, /Sitemap: https:\\/\\//);
+  assert.ok(robots.includes('User-agent: *'));
+  assert.ok(robots.includes('Sitemap: https://'));
 });
 
 test('representative post routes are generated', async () => {
@@ -69,18 +69,18 @@ test('representative post routes are generated', async () => {
 
 test('generated HTML includes canonical and social metadata', async () => {
   const html = await read('index.html');
-  assert.match(html, /<link rel="canonical" href="https:\\/\\/ibnulab\\.com\\/"/);
-  assert.match(html, /property="og:title"/);
-  assert.match(html, /name="twitter:card"/);
-  assert.match(html, /application\/ld\+json/);
+  assert.ok(html.includes('<link rel="canonical" href="https://ibnulab.com/"'));
+  assert.ok(html.includes('property="og:title"'));
+  assert.ok(html.includes('name="twitter:card"'));
+  assert.ok(html.includes('application/ld+json'));
 });
 
 test('draft-only source text does not leak into generated public files', async () => {
   const files = await walk(dist);
   const publicText = (await Promise.all(files.map(async (file) => {
-    if (!/\\.(?:html|json|xml|txt)$/i.test(file)) return '';
+    if (!['.html', '.json', '.xml', '.txt'].includes(path.extname(file))) return '';
     return readFile(file, 'utf8');
-  }))).join('\\n');
+  }))).join('\n');
 
   assert.equal(publicText.includes('This content is intentionally not public.'), false);
 });
