@@ -1,110 +1,89 @@
 # Roadmap
 
-This roadmap is intentionally staged. Do not begin later phases until the previous phase has produced a working, understandable result.
+This is the active delivery roadmap for the Ibnulab Website Portfolio. It supersedes the original M0–M6 implementation sequence documented in `IMPLEMENTATION-PLAN.md`. Keep milestone boundaries intact: complete verification before starting post-launch improvements.
 
-## Phase 0 — Resume and define
+| Milestone | Focus | Status |
+|---|---|---|
+| M8 | Content migration — Shirone → Portfolio | Complete |
+| M9 | Content verification — posts, assets, URLs, Studio compatibility | In progress |
+| M10 | Post-launch review and improvement discovery | Planned |
+| M11 | High-impact UX and design improvements | Planned |
+| M12 | Content, case studies, and portfolio refinement | Planned |
+| M13 | Performance, SEO, and discoverability | Planned |
 
-**Outcome:** A clear product brief and confirmed technical direction.
+## M8 — Content migration
 
-- [ ] Confirm the meaning of the hybrid approach.
-- [x] Choose the initial target website category.
-- [ ] Review 3–5 template references and identify what to learn from them.
-- [x] Define the minimum useful first release direction.
-- [ ] Choose framework and deployment target after a small comparison.
-- [x] Establish the planning repository and baseline documentation.
+**Outcome:** Published Shirone content is migrated into the Portfolio.
 
-**Exit criteria:** Scope, target user, stack, and first-release requirements are written down. Framework and deployment remain open.
+- Migrate the selected published articles and their media.
+- Preserve meaningful publication dates, titles, descriptions, categories, and tags.
+- Add legacy URL redirects.
+- Verify the migrated content can be consumed by the Portfolio.
 
-## Phase 1 — Foundation
+**Status:** Complete. PR #10 delivered the migration. PR #11 was a small follow-up to the lightbox caption/thumbnail layout; it is merged and does not change the M9 scope.
 
-**Outcome:** A clean project that builds and deploys.
+## M9 — Content verification
 
-- [ ] Initialize the framework project.
-- [ ] Establish formatting, linting, type checking, and build scripts.
-- [ ] Add CI for pull requests.
-- [ ] Define global design tokens and typography.
-- [ ] Establish the content and asset conventions.
-- [ ] Document local development and deployment.
+**Outcome:** Establish that migrated content and existing publishing workflows work correctly on the Portfolio.
 
-**Exit criteria:** Fresh clone can install, test, build, and deploy by following the README.
+1. **Posts and metadata:** Verify all migrated articles, titles, descriptions, publication/update dates, slugs, categories, tags, and rendering.
+2. **Assets:** Verify cover images, inline image references, file paths, alt text, and lightbox behavior.
+3. **URLs and discovery:** Verify legacy redirects, canonical URLs, internal links, sitemap, RSS, and search index.
+4. **Studio compatibility:** Verify the actual Studio publishing workflow produces content the Portfolio can consume, including metadata, dates, media, and supported Markdown.
+5. **Regression checks:** Verify migration and lightbox changes have not broken existing pages or public routes.
 
-## Phase 2 — Complete default template
+Identify actual defects first, then fix them within M9. This milestone is verification and compatibility work, not a redesign.
 
-**Outcome:** A coherent website that works before customization.
+**Exit criteria:** Migrated posts render correctly; all referenced assets resolve; legacy URLs and discovery surfaces behave correctly; representative Studio publishing succeeds; automated and browser regression checks pass.
 
-- [ ] Global shell, navigation, and footer.
-- [ ] Home page.
-- [ ] Content listing page.
-- [ ] Content detail/article page.
-- [ ] Static informational page.
-- [ ] Responsive layouts.
-- [ ] Metadata, social previews, sitemap, and robots behavior as appropriate.
-- [ ] Error and empty states.
+## M10 — Post-launch review and improvement discovery
 
-**Exit criteria:** The default site is presentable and usable on desktop and mobile.
+**Outcome:** Gather evidence from the live site and identify the most valuable next improvements.
 
-## Phase 3 — Customization surface
+- Review real usage and feedback.
+- Inspect friction points and content gaps.
+- Separate confirmed problems from speculative enhancements.
+- Prioritize opportunities without implementing the M11–M13 scope early.
 
-**Outcome:** Common changes do not require editing many unrelated files.
+**Exit criteria:** A reviewed, prioritized improvement backlog with clear rationale.
 
-- [ ] Central site configuration.
-- [ ] Navigation and social-link configuration.
-- [ ] Theme/design token customization.
-- [ ] Feature switches only where they simplify real use cases.
-- [ ] Document how to replace sections and layouts.
-- [ ] Add examples of common customizations.
+## M11 — High-impact UX and design improvements
 
-**Exit criteria:** A user can make several common changes by following concise documentation.
+**Outcome:** Address the highest-value experience improvements identified in M10.
 
-## Phase 4 — Content workflow
+- Improve navigation and content discovery where evidence supports it.
+- Refine important page layouts and interaction patterns.
+- Improve accessibility and responsive usability where needed.
+- Keep changes focused on measurable user experience gains.
 
-**Outcome:** Content can be created and maintained reliably, independently of any CMS.
+**Exit criteria:** Approved high-impact improvements are implemented and verified.
 
-- [ ] Implement the portable post schema described in `CONTENT-MODEL-AND-STUDIO-INTEGRATION.md`.
-- [ ] Decide whether featured and pinned are one field or separate fields.
-- [ ] Add example posts covering article, note, and project/case-study use cases.
-- [ ] Define image, page-bundle, and asset conventions.
-- [ ] Define and test the supported Markdown/MDX subset.
-- [ ] Decide whether Series and Moments belong in v1.
-- [ ] Document the direct content-file workflow.
-- [ ] Decide whether Studio integration follows the first working website release.
-- [ ] If integration is approved, implement and test the explicit Studio adapter; do not couple the website core to Studio.
+## M12 — Content, case studies, and portfolio refinement
 
-**Exit criteria:** Content workflow is predictable, validated, documented, and usable without Studio. Any Studio integration passes the adapter acceptance criteria.
+**Outcome:** Strengthen the quality and usefulness of the portfolio itself.
 
-## Phase 5 — Quality and maintainability
+- Refine existing writing and project presentations.
+- Improve case-study structure and supporting media.
+- Identify missing context, outcomes, and links.
+- Improve content organization without changing the site's core direction unnecessarily.
 
-**Outcome:** The template can be maintained without rediscovering how it works.
+**Exit criteria:** Priority content and case studies are complete, accurate, and coherent.
 
-- [ ] Accessibility review.
-- [ ] Responsive review across common viewport sizes.
-- [ ] Performance and bundle review.
-- [ ] SEO and metadata review.
-- [ ] Automated tests for critical behavior.
-- [ ] Dependency update and release process.
-- [ ] Backup and recovery notes.
-- [ ] Upgrade/migration notes.
+## M13 — Performance, SEO, and discoverability
 
-**Exit criteria:** A release candidate passes the documented quality checklist.
+**Outcome:** Improve technical quality and the site's ability to be found.
 
-## Phase 6 — v1 release
+- Measure performance before optimizing.
+- Review metadata, canonical URLs, structured data, sitemap, and RSS.
+- Improve image delivery and loading behavior where measurements justify it.
+- Review indexing and search discoverability.
+- Re-run production and browser checks.
 
-**Outcome:** A versioned template ready for repeated use.
+**Exit criteria:** Measured improvements are documented and no regressions are introduced.
 
-- [ ] Freeze v1 scope.
-- [ ] Write setup and customization guide.
-- [ ] Write changelog and release notes.
-- [ ] Tag v1.0.0.
-- [ ] Test a fresh installation from the release tag.
-- [ ] Record known limitations and next priorities.
+## Working rules
 
-## Later possibilities — only if justified
-
-- Additional visual presets.
-- More page compositions.
-- Optional search or advanced content features.
-- CMS-specific integrations.
-- A configuration interface.
-- A distribution or starter-kit experience for other users.
-
-These are not v1 commitments.
+- Do not treat a merged follow-up fix as completion of a later milestone's main deliverable.
+- Do not begin later milestone work early unless an actual blocker requires it.
+- Prefer evidence from the repository, CI, deployed preview, and real publishing workflows over assumptions.
+- Keep the active milestone's scope explicit in PRs and reviews.
