@@ -1,6 +1,6 @@
 # Release readiness and deployment
 
-**Status:** M6 in progress. This document distinguishes automated checks from checks that still require a real browser or the Cloudflare account.
+**Status:** M9 content verification is in progress. This guide remains the operational reference for deployed-preview, browser/accessibility, and release checks; it is not the active milestone roadmap.
 
 ## Automated production checks
 
