@@ -23,6 +23,9 @@ This folder is the source of truth for the Ibnulab Website Portfolio's product d
 ## Guides
 
 - [Getting started](guides/GETTING-STARTED.md)
+- [Content authoring](guides/CONTENT-AUTHORING.md)
+- [Studio adapter](guides/STUDIO-ADAPTER.md)
+- [Release readiness and Cloudflare deployment](guides/RELEASE-READINESS.md)
 
 ## Working principles
 
