@@ -1,7 +1,7 @@
 ---
 import {getCollection,render} from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-const page=(await getCollection('pages')).find(item=>item.id==='about.md'&&!item.data.draft);
+const page=(await getCollection('pages')).find(item=>item.id==='about'&&!item.data.draft);
 const {Content}=await render(page);
 ---
 <BaseLayout title="About" description={page.data.description} currentPath="/about/">
