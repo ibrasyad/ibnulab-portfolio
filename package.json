@@ -15,6 +15,7 @@
     "test:production": "node --test tests/production-output.test.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
     "astro": "7.4.14"
   }
 }
