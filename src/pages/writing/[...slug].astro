@@ -2,6 +2,7 @@
 import {getCollection,render} from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleTOC from '../../components/ArticleTOC.astro';
+import ArticleLightbox from '../../components/ArticleLightbox.astro';
 import PostCard from '../../components/PostCard.astro';
 import {getPublishedPosts,sortPosts,getPostSlug,getPostUrl,getRelatedPosts,getReadingTime} from '../../lib/content.mjs';
 import {getCoverMedia} from '../../lib/media.mjs';
@@ -29,6 +30,7 @@ const taxonomySlug=value=>value.normalize('NFKD').toLowerCase().replace(/[^a-z0-
 </header>
 {cover&&<figure class="cover"><img src={cover.src} alt={cover.alt} fetchpriority="high"/></figure>}
 <div class="body"><ArticleTOC headings={headings}/><Content/></div>
+<ArticleLightbox />
 {post.data.tags?.length>0&&<ul class="tags" aria-label="Tags">{post.data.tags.map(tag=><li><a href={`/writing/tag/${taxonomySlug(tag)}/`}>#{tag}</a></li>)}</ul>}
 <a class="back" href="/writing/">← Back to writing</a>
 {(newer||older)&&<nav class="neighbors" aria-label="Post navigation">{newer?<a href={getPostUrl(newer)}><span>Newer</span><strong>{newer.data.title}</strong></a>:<span/>}{older?<a class="older" href={getPostUrl(older)}><span>Older</span><strong>{older.data.title}</strong></a>:<span/>}</nav>}
