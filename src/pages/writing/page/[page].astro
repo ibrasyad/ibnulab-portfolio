@@ -6,7 +6,7 @@ import ArchiveFilters from '../../../components/ArchiveFilters.astro';
 import Pagination from '../../../components/Pagination.astro';
 import {getPublishedPosts,sortPosts} from '../../../lib/content.mjs';
 const posts=sortPosts(getPublishedPosts(await getCollection('posts'))), size=10;
-export async function getStaticPaths(){const entries=sortPosts(getPublishedPosts(await getCollection('posts')));return Array.from({length:Math.max(0,Math.ceil(entries.length/size)-1)},(_,i)=>({params:{page:String(i+2)}}));}
+export async function getStaticPaths(){const entries=sortPosts(getPublishedPosts(await getCollection('posts'))), pageSize=10;return Array.from({length:Math.max(0,Math.ceil(entries.length/pageSize)-1)},(_,i)=>({params:{page:String(i+2)}}));}
 const current=Number(Astro.params.page), total=Math.ceil(posts.length/size), subset=posts.slice((current-1)*size,current*size);
 ---
 <BaseLayout title={`Writing — Page ${current}`} currentPath="/writing/"><div class="archive"><header><p>The notebook</p><h1>Writing</h1><div>More ideas, notes, and things made along the way.</div></header><ArchiveFilters posts={posts}/><p class="count">Page {current} of {total}</p>{subset.map(post=><PostListItem post={post}/>)}<Pagination currentPage={current} totalPages={total}/></div></BaseLayout>
