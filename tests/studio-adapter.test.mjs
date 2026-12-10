@@ -12,6 +12,7 @@ test('maps Shirone and Studio fields to the portfolio post schema', () => {
       updated: '2026-12-02',
       description: 'A short description.',
       image: '/images/learning/cover.jpg',
+      imageAlt: 'A screenshot of the learning site',
       category: 'Learning',
       tags: ['Astro', 'Writing'],
       draft: false,
@@ -33,6 +34,7 @@ test('maps Shirone and Studio fields to the portfolio post schema', () => {
     category: 'Learning',
     tags: ['Astro', 'Writing'],
     coverImage: '/images/learning/cover.jpg',
+    coverAlt: 'A screenshot of the learning site',
   });
 });
 
