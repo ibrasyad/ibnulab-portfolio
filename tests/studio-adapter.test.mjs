@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { adaptStudioPost } from '../src/lib/studio-adapter.mjs';
+import { postSchema } from '../src/content/schema.mjs';
 
 test('maps Shirone and Studio fields to the portfolio post schema', () => {
   const result = adaptStudioPost({
@@ -98,4 +99,20 @@ test('rejects unsafe or unsupported source paths', () => {
   });
   assert.equal(result.success, false);
   assert.ok(result.errors.some((error) => error.includes('safe filename-derived slug')));
+});
+
+test('mapped published and draft documents satisfy the Astro collection schema', () => {
+  const published = adaptStudioPost({
+    frontmatter: { title: 'Published', published: '2026-12-10', category: 'Learning' },
+    body: 'A useful body.',
+  });
+  const draft = adaptStudioPost({
+    frontmatter: { title: 'Unpublished draft', draft: true },
+    body: 'Still in progress.',
+  });
+  assert.equal(published.success, true);
+  assert.equal(postSchema.safeParse(published.data).success, true);
+  assert.equal(draft.success, true);
+  assert.equal(postSchema.safeParse(draft.data).success, true);
+  assert.equal(postSchema.safeParse({ ...published.data, publishedAt: undefined }).success, false);
 });
