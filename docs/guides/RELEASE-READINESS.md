@@ -80,7 +80,7 @@ Rollback means restoring the previous production routing/deployment and returnin
 
 ## Release sign-off
 
-M6 is complete only when all of these are evidenced:
+Retain the following evidence for future deployment or cutover reviews:
 - [ ] CI source tests and production-output checks pass on the release candidate.
 - [ ] Responsive and cross-browser review is recorded.
 - [ ] Keyboard and screen-reader review is recorded.
