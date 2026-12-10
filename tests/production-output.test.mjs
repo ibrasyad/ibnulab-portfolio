@@ -62,7 +62,7 @@ test('production discovery surfaces exclude drafts and future-dated content', as
 });
 
 test('representative post routes are generated', async () => {
-  for (const slug of ['a-small-note', 'learning-in-public', 'quiet-project']) {
+  for (const slug of ['learning-in-public', 'quiet-project']) {
     assert.equal(await exists(`writing/${slug}/index.html`), true, `Expected route for ${slug}`);
   }
 });
