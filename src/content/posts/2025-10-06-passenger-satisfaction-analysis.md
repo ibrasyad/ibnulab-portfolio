@@ -47,13 +47,11 @@ We examined the survey data using three methods:
 2. **Correlation analysis** to examine relationships between service ratings.
 3. **Clustering analysis** to identify groups of passengers with similar satisfaction patterns.
 
-:::grid{columns="3" aspect="16/9" fit="cover"}
-![Average service scores](/images/2025-10-06-passenger-satisfaction-analysis/average-score.webp "Average Score")
-
-![Correlation between service scores](/images/2025-10-06-passenger-satisfaction-analysis/correlation-score.webp "Correlation Score")
-
-![Passenger clustering results](/images/2025-10-06-passenger-satisfaction-analysis/clustering-result.webp "Clustering Result")
-:::
+<div class="markdown-grid markdown-grid--columns-3" aria-label="Passenger satisfaction analysis charts">
+  <img src="/images/2025-10-06-passenger-satisfaction-analysis/average-score.webp" alt="Average service scores" loading="lazy" />
+  <img src="/images/2025-10-06-passenger-satisfaction-analysis/correlation-score.webp" alt="Correlation between service scores" loading="lazy" />
+  <img src="/images/2025-10-06-passenger-satisfaction-analysis/clustering-result.webp" alt="Passenger clustering results" loading="lazy" />
+</div>
 
 ## Recommendations
 
