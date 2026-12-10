@@ -11,13 +11,18 @@
     <button class="article-lightbox__close" type="button" aria-label="Close image viewer">×</button>
   </div>
   <div class="article-lightbox__stage">
-    <button class="article-lightbox__nav article-lightbox__previous" type="button" aria-label="Previous image">‹</button>
+    <button class="article-lightbox__nav article-lightbox__previous" type="button" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+    </button>
     <figure>
       <img class="article-lightbox__image" alt="" />
       <figcaption class="article-lightbox__caption"></figcaption>
     </figure>
-    <button class="article-lightbox__nav article-lightbox__next" type="button" aria-label="Next image">›</button>
+    <button class="article-lightbox__nav article-lightbox__next" type="button" aria-label="Next image">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    </button>
   </div>
+  <nav class="article-lightbox__thumbnails" aria-label="Choose an image"></nav>
   <p class="article-lightbox__hint">Use ← and → to browse · Esc to close</p>
 </dialog>
 
@@ -32,6 +37,7 @@
     const closeButton = dialog.querySelector('.article-lightbox__close');
     const previousButton = dialog.querySelector('.article-lightbox__previous');
     const nextButton = dialog.querySelector('.article-lightbox__next');
+    const thumbnails = dialog.querySelector('.article-lightbox__thumbnails');
     let images = [];
     let activeIndex = 0;
     let previousFocus = null;
@@ -48,6 +54,22 @@
       viewerImage.alt = source.alt || '';
       caption.textContent = source.alt || '';
       count.textContent = `${activeIndex + 1} / ${images.length}`;
+      thumbnails.replaceChildren();
+      images.forEach((image, index) => {
+        const thumbnail = document.createElement('button');
+        const preview = document.createElement('img');
+        thumbnail.type = 'button';
+        thumbnail.className = 'article-lightbox__thumbnail';
+        thumbnail.setAttribute('aria-label', `Show image ${index + 1}${image.alt ? `: ${image.alt}` : ''}`);
+        if (index === activeIndex) thumbnail.setAttribute('aria-current', 'true');
+        preview.src = image.currentSrc || image.src;
+        preview.alt = '';
+        preview.loading = 'lazy';
+        thumbnail.append(preview);
+        thumbnail.addEventListener('click', () => showImage(index));
+        thumbnails.append(thumbnail);
+      });
+      thumbnails.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       previousButton.disabled = images.length < 2;
       nextButton.disabled = images.length < 2;
     };
@@ -124,7 +146,13 @@
   .article-lightbox__stage figure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0;min-height:0;height:100%;margin:0}
   .article-lightbox__image{display:block;max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;object-fit:contain;border-radius:3px}
   .article-lightbox__caption{max-width:min(720px,100%);color:rgb(248 245 237 / 78%);font:13px/1.5 var(--font-ui);text-align:center}
-  .article-lightbox__nav{width:48px;height:48px;font:38px/1 var(--font-ui)}
+  .article-lightbox__nav{width:48px;height:48px;padding:0}
+  .article-lightbox__nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .article-lightbox__thumbnails{display:flex;justify-content:center;gap:10px;max-width:min(100%,900px);margin:14px auto 12px;padding:5px 4px 9px;overflow-x:auto;overscroll-behavior-inline:contain}
+  .article-lightbox__thumbnail{flex:0 0 auto;width:76px;height:56px;padding:3px;border:1px solid transparent;border-radius:6px;background:rgb(255 255 255 / 8%);opacity:.62;cursor:pointer;transition:opacity var(--motion-fast),border-color var(--motion-fast)}
+  .article-lightbox__thumbnail img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+  .article-lightbox__thumbnail:hover{opacity:1}
+  .article-lightbox__thumbnail[aria-current="true"]{border-color:#d8e5cb;opacity:1;box-shadow:0 0 0 1px #d8e5cb}
   .article-lightbox__nav:disabled{opacity:.25;cursor:default}
   .article-lightbox__hint{margin:0;color:rgb(248 245 237 / 48%);font:11px/1.5 var(--font-ui);text-align:center}
   :global(.article .body img[role="button"]){cursor:zoom-in}
@@ -132,7 +160,10 @@
   @media(max-width:600px){
     .article-lightbox{padding:12px}
     .article-lightbox__stage{grid-template-columns:36px minmax(0,1fr) 36px;gap:6px}
-    .article-lightbox__nav{width:36px;height:42px;font-size:30px}
+    .article-lightbox__nav{width:36px;height:42px}
+    .article-lightbox__nav svg{width:21px;height:21px}
+    .article-lightbox__thumbnails{justify-content:flex-start;gap:8px;margin-top:8px}
+    .article-lightbox__thumbnail{width:64px;height:48px}
     .article-lightbox__image{max-height:calc(100vh - 130px)}
   }
 </style>
