@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Check preview smoke-test syntax
+        run: node --check scripts/smoke-preview.mjs
+
       - name: Run content utility and schema tests
         run: npm test
 
