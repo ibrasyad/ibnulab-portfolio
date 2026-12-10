@@ -1,6 +1,6 @@
 # Ibnulab Website Portfolio
 
-**Status:** M3 core page experiences in progress — M2 content contract merged  
+**Status:** M6 release readiness in progress — M0–M5 merged  
 **Framework:** Astro 7 + TypeScript  
 **Repository:** This repository contains both the project documentation and website implementation.
 
@@ -35,6 +35,7 @@ Ibnulab is a content-focused personal website: a warm, editorial home for writin
 - [Implementation plan](docs/IMPLEMENTATION-PLAN.md)
 - [Getting started guide](docs/guides/GETTING-STARTED.md)
 - [Content authoring guide](docs/guides/CONTENT-AUTHORING.md)
+- [Release readiness and Cloudflare deployment](docs/guides/RELEASE-READINESS.md)
 
 ## Technical direction
 
@@ -57,4 +58,4 @@ Ibnulab is a content-focused personal website: a warm, editorial home for writin
 
 The repository pins Node.js through `.nvmrc` and pins Astro in `package.json`. Install dependencies with `npm install`, start the local server with `npm run dev`, and create a production build with `npm run build`.
 
-Use `npm test` to run content utility and schema tests, and `npm run build` to validate the static site and all loaded content. See the [content authoring guide](docs/guides/CONTENT-AUTHORING.md) for the frontmatter contract and publishing rules.
+Use `npm test` for content/schema and Studio-adapter tests. Run `npm run build` followed by `npm run test:production` to verify the generated public site. CI runs all four stages on pushes and pull requests. See the [content authoring guide](docs/guides/CONTENT-AUTHORING.md) for the frontmatter contract and publishing rules, and the [release-readiness guide](docs/guides/RELEASE-READINESS.md) for deployment, QA, and rollback procedures.

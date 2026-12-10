@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Install and build
+    name: Install, test, and build
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -35,3 +35,6 @@ jobs:
 
       - name: Build static site
         run: npm run build
+
+      - name: Verify production output
+        run: npm run test:production

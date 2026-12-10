@@ -179,6 +179,20 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
       openSearch();
     }
     if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') closeMenu();
+
+    // Keep keyboard focus inside the open mobile navigation until it is dismissed.
+    if (event.key === 'Tab' && menuButton?.getAttribute('aria-expanded') === 'true' && mobileNav) {
+      const links = [...mobileNav.querySelectorAll('a[href]')];
+      const first = links[0];
+      const last = links[links.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
   });
 
   window.addEventListener('scroll', () => {
