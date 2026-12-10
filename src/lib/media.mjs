@@ -15,8 +15,11 @@ export function resolvePublicMediaPath(path, fallback = null) {
 }
 
 /** Return a safe, render-ready cover object or null when no valid image exists. */
-export function getCoverMedia(post, fallback = null) {
+export function getCoverMedia(post, fallback = '/images/learning/desk-notes.svg') {
   const src = resolvePublicMediaPath(post?.data?.coverImage, fallback);
   if (!src) return null;
-  return { src, alt: post.data.coverAlt?.trim() || post.data.title || 'Post cover image' };
+  return {
+    src,
+    alt: post?.data?.coverAlt?.trim() || (src === fallback ? 'Illustration of a notebook and desk' : post?.data?.title || 'Post cover image'),
+  };
 }
