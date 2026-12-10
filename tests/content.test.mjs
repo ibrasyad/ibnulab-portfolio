@@ -75,6 +75,17 @@ test('media paths reject remote URLs and traversal', () => {
   });
 });
 
+test('posts without a cover use the shared designed fallback', () => {
+  assert.deepEqual(getCoverMedia(post('no-cover.md', {})), {
+    src: '/images/learning/desk-notes.svg',
+    alt: 'Illustration of a notebook and desk',
+  });
+  assert.deepEqual(getCoverMedia(post('invalid-cover.md', { coverImage: '../outside.jpg' })), {
+    src: '/images/learning/desk-notes.svg',
+    alt: 'Illustration of a notebook and desk',
+  });
+});
+
 test('schema rejects inconsistent dates and missing cover alt text', () => {
   const base = {
     title: 'Valid title',
