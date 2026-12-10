@@ -63,7 +63,7 @@ function excerptFromMarkdown(markdown, limit = 220) {
 
 function safeSlugFromPath(path) {
   if (typeof path !== 'string') return null;
-  const normalized = path.replaceAll('\\\\', '/');
+  const normalized = path.replace(/\\\\/g, '/');
   const match = normalized.match(/^src\/content\/posts\/(.+)\.mdx?$/i);
   if (!match || match[1].split('/').some((part) => !part || part === '.' || part === '..')) return null;
   const slug = match[1].replace(/\/index$/i, '');
