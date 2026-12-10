@@ -10,7 +10,7 @@
 const KNOWN_FIELDS = new Set([
   'title', 'description', 'publishedAt', 'published', 'publishedAt', 'pubDate',
   'updatedAt', 'updated', 'updatedDate', 'draft', 'featured', 'pinned',
-  'category', 'tags', 'cover', 'coverImage', 'coverAlt', 'image', 'type',
+  'category', 'tags', 'cover', 'coverImage', 'coverAlt', 'image', 'imageAlt', 'type',
   'lang', 'language', 'readingTime', 'toc', 'relatedPosts',
 ]);
 
@@ -101,7 +101,7 @@ export function adaptStudioPost({ frontmatter = {}, body = '', sourcePath } = {}
 
   const cover = frontmatter.cover && typeof frontmatter.cover === 'object' ? frontmatter.cover : {};
   const rawImage = firstDefined(frontmatter, ['coverImage']) ?? firstDefined(cover, ['image']) ?? firstDefined(frontmatter, ['image']);
-  const rawAlt = firstDefined(frontmatter, ['coverAlt']) ?? firstDefined(cover, ['alt']);
+  const rawAlt = firstDefined(frontmatter, ['coverAlt']) ?? firstDefined(cover, ['alt']) ?? firstDefined(frontmatter, ['imageAlt']);
   const coverImage = typeof rawImage === 'string' ? rawImage.trim() : undefined;
   const coverAlt = typeof rawAlt === 'string' ? rawAlt.trim() : undefined;
   if (coverImage && !coverAlt) errors.push('A cover image requires meaningful alternative text (cover.alt or coverAlt).');
