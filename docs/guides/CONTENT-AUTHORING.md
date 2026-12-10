@@ -1,6 +1,6 @@
 # Content authoring
 
-Posts are the primary content type. Articles, notes, and project write-ups all live in the same `src/content/posts/` collection. About and Contact are static pages in `src/content/pages/`.
+Posts are the primary content type. Articles, notes, and project write-ups all live in the `src/content/posts/` collection. About and Contact are static pages in `src/content/pages/`.
 
 ## Create a post
 
@@ -42,7 +42,33 @@ draft: false
 | `coverAlt` | Required with cover | Meaningful alternative text whenever a cover is supplied. |
 | `readingTime` | Optional | Manual override in whole minutes; otherwise derive from content. |
 
-Frontmatter is validated strictly. Unknown fields, missing required values, invalid dates, an `updatedAt` earlier than `publishedAt`, and a cover without alternative text fail validation with an actionable schema error.
+## Markdown extensions
+
+The Portfolio supports standard Markdown first. A small compatibility layer also supports these block directives:
+
+### Image grids
+
+Use a grid to group related images. The `columns` value is clamped between one and four; `aspect` accepts a numeric ratio; `fit` accepts `cover` or `contain`.
+
+```md
+:::grid{columns="3" aspect="16/9" fit="cover"}
+![First chart](/images/example/first.webp)
+![Second chart](/images/example/second.webp)
+![Third chart](/images/example/third.webp)
+:::
+```
+
+### Callouts
+
+Supported callout types are `tip`, `note`, `warning`, and `danger`.
+
+```md
+:::tip
+A useful piece of advice.
+:::
+```
+
+Unsupported or unclosed directives are left as authored rather than silently deleting content. More complex legacy components (tabs, interactive embeds, math, Mermaid, and collapsible panels) remain future compatibility work and should be added when migrated content needs them.
 
 ## Publishing behavior
 
@@ -54,8 +80,8 @@ Frontmatter is validated strictly. Unknown fields, missing required values, inva
 
 ## Media
 
-Place public media in `public/images/` and reference it relative to that directory, such as `coverImage: "writing/example.jpg"`. Use `getCoverMedia` to resolve a safe source and its alt text. Unsafe traversal and remote/data URLs are rejected; no cover is represented as `null`, not as a broken image.
+Place public media in `public/images/` and reference it relative to that directory, such as `coverImage: "writing/example.jpg"`. Use `getCoverMedia` to resolve a safe source and its alt text. Unsafe traversal and remote/data URLs are rejected; posts without a valid cover use the shared designed fallback illustration.
 
 ## Tests
 
-Run `npm test` to exercise filename-derived URLs, taxonomy normalization, publication filtering, archive sorting, reading time, related posts, media safety, and schema validation. Intentionally malformed examples live under `tests/fixtures/invalid/` and are kept outside the Astro collection loader paths.
+Run `npm test` to exercise filename-derived URLs, taxonomy normalization, publication filtering, archive sorting, reading time, related posts, media safety, schema validation, and legacy Markdown directive conversion.

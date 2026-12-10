@@ -1,62 +1,65 @@
 ---
 title: Passenger Satisfaction Analysis
-published: 2024-11-15
+description: A data analysis project examining passenger satisfaction, service priorities, and customer segments for Revo Air.
 publishedAt: 2024-11-15
-updated: ""
-description: This was a learning project when I was starting my study as a Data Analyst in 2022.
-image: cover passenger.jpg
+type: project
+category: Project
 tags:
-  - Project
   - Python
-  - Analysis
+  - Data Analysis
   - Customer Segmentation
   - K-Means
   - Correlation
-category: Project
-lang: ""
-series: ""
-seriesOrder: null
-draft: false
-pinned: false
-comment: true
-encrypted: false
-password: ""
-passwordHint: ""
-hideHomeContent: true
-alias: ""
-permalink: ""
-type: project
 coverImage: "/images/2025-10-06-passenger-satisfaction-analysis/cover passenger.jpg"
 coverAlt: "Passenger Satisfaction Analysis"
+draft: false
+pinned: false
+featured: false
 ---
 
-## Summary
+## Overview
 
-Revo Air passenger satisfaction is declining, and in order to engage more customers, we must improve our service quality. So, we launched a survey to our passengers about their experience flying with us. After the analysis, we found 3 services as our main priority to improve on, namely: Online Boarding, Inflight Entertainment, and Seat Comfort.
+Revo Air was facing declining passenger satisfaction and needed to identify where service improvements would have the greatest impact. To better understand the passenger experience, we conducted a survey and analyzed the results.
 
-## Current Situation
+The analysis highlighted three priority areas: **Online Boarding, Inflight Entertainment, and Seat Comfort**.
 
-From the survey results, we find out that Revo Air only receives 43% satisfaction level which is pretty concerning for our business. So we have to improve the service to increase satisfaction level to 60% in 2023.
+## The Current Situation
 
-![current situation](/images/2025-10-06-passenger-satisfaction-analysis/current-situation-passenger.webp "Current Situation")
+The survey showed an overall passenger satisfaction level of **43%**. The project set a target of reaching **60% satisfaction in 2023**, making it important to understand which passengers were most dissatisfied and what experiences were contributing to that result.
 
-We managed to identify the characteristics of the dissatisfied passengers. They are within the age of 8-38 and 60+ group. They were in the Eco and Eco Plus Class. They were on a personal travel. Both our Member and Non-Member passengers. And that they were on a short-haul flight (Under 1000 Miles). The last part is the one that surprised us. Our initial hypothesis was that the longer the distance the more dissatisfied the passenger will be. The truth is passengers that traveled more than 1500 miles are satisfied with their flight, while passengers that traveled under 1000 miles (short-distance flight) are mostly dissatisfied.
+![Passenger satisfaction overview](/images/2025-10-06-passenger-satisfaction-analysis/current-situation-passenger.webp "Current Situation")
 
-## Result
+The analysis identified several characteristics among dissatisfied passengers:
 
-We analyze the data using 3 methods: EDA, Correlation and Clustering Analysis.
+- Passengers aged **8–38** and **60+**.
+- Passengers travelling in **Economy** and **Economy Plus**.
+- Passengers travelling for **personal reasons**.
+- Both **members and non-members**.
+- Passengers taking **short-haul flights under 1,000 miles**.
+
+The flight-distance finding was particularly interesting. We initially expected longer journeys to be associated with greater dissatisfaction. Instead, passengers travelling more than 1,500 miles were generally satisfied, while dissatisfaction was more common among passengers travelling fewer than 1,000 miles.
+
+## Analysis and Results
+
+We examined the survey data using three methods:
+
+1. **Exploratory Data Analysis (EDA)** to understand the overall patterns.
+2. **Correlation analysis** to examine relationships between service ratings.
+3. **Clustering analysis** to identify groups of passengers with similar satisfaction patterns.
 
 :::grid{columns="3" aspect="16/9" fit="cover"}
-![Average Score](/images/2025-10-06-passenger-satisfaction-analysis/average-score.webp "Average Score")
+![Average service scores](/images/2025-10-06-passenger-satisfaction-analysis/average-score.webp "Average Score")
 
-![Correlation Score](/images/2025-10-06-passenger-satisfaction-analysis/correlation-score.webp "Correlation Score")
+![Correlation between service scores](/images/2025-10-06-passenger-satisfaction-analysis/correlation-score.webp "Correlation Score")
 
-![Clustering Result](/images/2025-10-06-passenger-satisfaction-analysis/clustering-result.webp "Clustering Result")
+![Passenger clustering results](/images/2025-10-06-passenger-satisfaction-analysis/clustering-result.webp "Clustering Result")
 :::
 
-From the result shown above, we concluded 2 things:
+## Recommendations
 
-- We need to focus on 3 services, namely: Online Boarding, Inflight Entertainment, and Seat Comfort.
-- We need to focus on the 2nd cluster, which is where the majority of dissatisfied passengers are identified in.
+The results led to two main recommendations:
 
-As for our recommendation, you can read more details on our [**Canva Presentation**](https://www.canva.com/design/DAFBZzawX7Y/q30BuRiVnDIE-Xi0Iu4_cQ/view?utm_content=DAFBZzawX7Y&utm_campaign=designshare&utm_medium=link&utm_source=publishsharelink).
+1. Prioritize improvements to **Online Boarding, Inflight Entertainment, and Seat Comfort**.
+2. Focus on the **second passenger cluster**, which contained the majority of the dissatisfied passengers identified in the analysis.
+
+For the full analysis and supporting recommendations, see the [project presentation on Canva](https://www.canva.com/design/DAFBZzawX7Y/q30BuRiVnDIE-Xi0Iu4_cQ/view?utm_content=DAFBZzawX7Y&utm_campaign=designshare&utm_medium=link&utm_source=publishsharelink).
