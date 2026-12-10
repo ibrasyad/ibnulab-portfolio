@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">A quiet desk for learning</title>
+  <desc id="desc">A notebook, pencil, and cup of tea on a warm desk beside a sunlit window.</desc>
+  <rect width="1200" height="800" fill="#e9dfcf"/>
+  <path d="M0 0h1200v420H0z" fill="#f4eee3"/>
+  <path d="M90 80h340v290H90z" rx="8" fill="#d6e0d0"/>
+  <path d="M110 100h300v250H110z" fill="#f8f5ed"/>
+  <path d="M260 100v250M110 225h300" stroke="#d6e0d0" stroke-width="12"/>
+  <path d="M0 470h1200v330H0z" fill="#b9916c"/>
+  <path d="M0 505c230-45 430 30 660-4s360-8 540-42v341H0z" fill="#c9a47d"/>
+  <g transform="rotate(-8 610 560)">
+    <rect x="360" y="390" width="480" height="320" rx="16" fill="#9b8065"/>
+    <rect x="375" y="375" width="450" height="320" rx="12" fill="#fffdf7"/>
+    <path d="M600 380v310" stroke="#e6dfd2" stroke-width="5"/>
+    <g stroke="#d8d0c2" stroke-width="4">
+      <path d="M420 455h145M420 500h145M420 545h145M420 590h145M650 455h130M650 500h130M650 545h130M650 590h130"/>
+    </g>
+    <path d="M680 625l95-145" stroke="#6b8f5b" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(900 455)">
+    <ellipse cx="105" cy="190" rx="110" ry="22" fill="#9d7959" opacity=".3"/>
+    <path d="M20 40h160l-15 130q-65 40-130 0z" fill="#f8f5ed"/>
+    <path d="M180 65q90-12 55 72q-20 34-65 20" fill="none" stroke="#f8f5ed" stroke-width="18"/>
+    <path d="M70 25q-20-40 10-65M110 25q-15-42 15-68" fill="none" stroke="#fffdf7" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+  </g>
+</svg>
