@@ -3,7 +3,9 @@ import { siteConfig } from '../config/site';
 interface Props { currentPath: string }
 const { currentPath } = Astro.props;
 const { header } = siteConfig;
-const isActive = (href: string) => href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href);
+const isActive = (href: string) => href === '/'
+  ? currentPath === '/'
+  : currentPath === href || currentPath.startsWith(href.endsWith('/') ? href : `${href}/`);
 const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : header.wordmark.font === 'custom' ? header.wordmark.customFontFamily : 'var(--font-display)';
 ---
 <header class="site-header" data-scroll-mode={header.scrollMode} data-background-mode={header.backgroundMode}
@@ -67,8 +69,10 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Open navigation');
     header?.classList.remove('menu-open');
+    document.documentElement.classList.remove('mobile-menu-open');
     if (restore) menuButton.focus();
   };
+
   menuButton?.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') === 'true';
     if (open) return closeMenu();
@@ -76,31 +80,49 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     menuButton.setAttribute('aria-expanded', 'true');
     menuButton.setAttribute('aria-label', 'Close navigation');
     header?.classList.add('menu-open');
+    document.documentElement.classList.add('mobile-menu-open');
     mobileNav.querySelector('a')?.focus();
   });
+
   mobileNav?.addEventListener('click', (event) => {
     if (event.target instanceof HTMLAnchorElement) closeMenu(false);
   });
+
   const openSearch = () => {
-    if (!(searchDialog instanceof HTMLDialogElement)) return;
+    if (!(searchDialog instanceof HTMLDialogElement) || searchDialog.open) return;
+    closeMenu(false);
+    header?.classList.remove('is-hidden');
     searchDialog.showModal();
     window.requestAnimationFrame(() => searchInput?.focus());
   };
+
   searchButton?.addEventListener('click', openSearch);
   document.querySelector('.search-close')?.addEventListener('click', () => searchDialog?.close());
   searchDialog?.addEventListener('close', () => searchButton?.focus());
-  searchDialog?.addEventListener('click', (event) => { if (event.target === searchDialog) searchDialog.close(); });
+  searchDialog?.addEventListener('click', (event) => {
+    if (event.target === searchDialog) searchDialog.close();
+  });
+
   document.addEventListener('keydown', (event) => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openSearch(); }
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    }
     if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') closeMenu();
   });
+
   window.addEventListener('scroll', () => {
     if (!header) return;
     const y = window.scrollY;
     header.classList.toggle('is-scrolled', y > 12);
-    const focused = header.contains(document.activeElement) || menuButton?.getAttribute('aria-expanded') === 'true';
-    if (header.dataset.scrollMode === 'smart' && !focused && y > 120) header.classList.toggle('is-hidden', y > lastY + 3);
-    else header.classList.remove('is-hidden');
+    const focused = header.contains(document.activeElement)
+      || menuButton?.getAttribute('aria-expanded') === 'true'
+      || (searchDialog instanceof HTMLDialogElement && searchDialog.open);
+    if (header.dataset.scrollMode === 'smart' && !focused && y > 120) {
+      header.classList.toggle('is-hidden', y > lastY + 3);
+    } else {
+      header.classList.remove('is-hidden');
+    }
     lastY = y;
   }, { passive: true });
 </script>
