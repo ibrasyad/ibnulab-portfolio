@@ -19,7 +19,7 @@ const published=new Date(post.data.publishedAt), updated=post.data.updatedAt?new
 const minutes=getReadingTime(post.body??'');
 const taxonomySlug=value=>value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 ---
-<BaseLayout title={post.data.title} description={post.data.description} currentPath="/writing/">
+<BaseLayout title={post.data.title} description={post.data.description} currentPath={getPostUrl(post)} type="article" image={cover?.src} publishedAt={published} updatedAt={updated ?? published}>
 <article class="article">
 <header class="article-header">
 <a class="category" href={`/writing/category/${taxonomySlug(post.data.category)}/`}>{post.data.category}</a>
