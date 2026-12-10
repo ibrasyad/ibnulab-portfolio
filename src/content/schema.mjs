@@ -5,7 +5,7 @@ const date = z.coerce.date();
 export const postSchema = z.object({
   title: z.string().trim().min(1, 'A post title is required.').max(160),
   description: z.string().trim().min(1).max(320),
-  publishedAt: date,
+  publishedAt: date.optional(),
   updatedAt: date.optional(),
   draft: z.boolean().default(false),
   featured: z.boolean().default(false),
@@ -17,7 +17,14 @@ export const postSchema = z.object({
   coverAlt: z.string().trim().min(1).optional(),
   readingTime: z.number().int().positive().optional(),
 }).strict().superRefine((post, context) => {
-  if (post.updatedAt && post.updatedAt < post.publishedAt) {
+  if (!post.draft && !post.publishedAt) {
+    context.addIssue({
+      code: 'custom',
+      path: ['publishedAt'],
+      message: 'A published post requires publishedAt; drafts may omit it.',
+    });
+  }
+  if (post.updatedAt && post.publishedAt && post.updatedAt < post.publishedAt) {
     context.addIssue({
       code: 'custom',
       path: ['updatedAt'],
