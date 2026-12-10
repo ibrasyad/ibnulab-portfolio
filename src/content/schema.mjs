@@ -16,7 +16,10 @@ export const postSchema = z.object({
   coverImage: z.string().trim().min(1).optional(),
   coverAlt: z.string().trim().min(1).optional(),
   readingTime: z.number().int().positive().optional(),
-}).strict().superRefine((post, context) => {
+}).passthrough().superRefine((post, context) => {
+  if (Object.hasOwn(post, 'slug')) {
+    context.addIssue({ code: 'custom', path: ['slug'], message: 'Post slugs come from filenames, not frontmatter.' });
+  }
   if (!post.draft && !post.publishedAt) {
     context.addIssue({
       code: 'custom',
