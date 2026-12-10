@@ -1,0 +1,91 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  getPostSlug,
+  getPostUrl,
+  getPublishedPosts,
+  getPostsByTaxonomy,
+  getReadingTime,
+  normalizeTaxonomy,
+  normalizeTaxonomyList,
+  sortPosts,
+  getRelatedPosts,
+} from '../src/lib/content.mjs';
+import { getCoverMedia, resolvePublicMediaPath } from '../src/lib/media.mjs';
+import { postSchema } from '../src/content/schema.mjs';
+
+const post = (id, data) => ({ id, data: { publishedAt: new Date('2026-12-01'), tags: [], category: 'Notes', ...data } });
+
+test('post slugs and URLs come from filenames, not frontmatter', () => {
+  assert.equal(getPostSlug('writing/hello-world.md'), 'writing/hello-world');
+  assert.equal(getPostSlug('hello-world.mdx'), 'hello-world');
+  assert.equal(getPostUrl({ id: 'hello-world.md', slug: 'ignored' }), '/writing/hello-world/');
+});
+
+test('taxonomy normalization is stable and deduplicated', () => {
+  assert.equal(normalizeTaxonomy('  Figuring It Out & Learning  '), 'figuring-it-out-and-learning');
+  assert.deepEqual(normalizeTaxonomyList(['Notes', 'notes', 'Writing']), ['notes', 'writing']);
+});
+
+test('published filtering excludes drafts and future-dated posts', () => {
+  const now = new Date('2026-12-10T00:00:00Z');
+  const posts = [
+    post('public.md', { draft: false, publishedAt: new Date('2026-12-01') }),
+    post('draft.md', { draft: true, publishedAt: new Date('2026-12-01') }),
+    post('scheduled.md', { draft: false, publishedAt: new Date('2027-01-01') }),
+  ];
+  assert.deepEqual(getPublishedPosts(posts, { now }).map(({ id }) => id), ['public.md']);
+  assert.equal(getPublishedPosts(posts, { now, includeDrafts: true }).length, 3);
+});
+
+test('archive sorting places pinned posts first, then newest first', () => {
+  const posts = [
+    post('old.md', { publishedAt: new Date('2026-11-01') }),
+    post('pinned.md', { pinned: true, publishedAt: new Date('2026-10-01') }),
+    post('new.md', { publishedAt: new Date('2026-12-01') }),
+  ];
+  assert.deepEqual(sortPosts(posts).map(({ id }) => id), ['pinned.md', 'new.md', 'old.md']);
+});
+
+test('category and tag filtering uses normalized taxonomy values', () => {
+  const posts = [post('one.md', { category: 'Learning', tags: ['Figuring It Out'] })];
+  assert.equal(getPostsByTaxonomy(posts, 'category', ' learning ').length, 1);
+  assert.equal(getPostsByTaxonomy(posts, 'tags', 'FIGURING IT OUT').length, 1);
+});
+
+test('reading time has a one-minute minimum', () => {
+  assert.equal(getReadingTime('A few words here.'), 1);
+  assert.equal(getReadingTime(Array(440).fill('word').join(' ')), 2);
+});
+
+test('related posts rank shared tags and category matches', () => {
+  const current = post('current.md', { category: 'Learning', tags: ['Making', 'Notes'] });
+  const related = post('related.md', { category: 'Learning', tags: ['Making'] });
+  const unrelated = post('unrelated.md', { category: 'Travel', tags: ['Elsewhere'] });
+  assert.deepEqual(getRelatedPosts([current, related, unrelated], current).map(({ id }) => id), ['related.md']);
+});
+
+test('media paths reject remote URLs and traversal', () => {
+  assert.equal(resolvePublicMediaPath('covers/one.jpg'), '/images/covers/one.jpg');
+  assert.equal(resolvePublicMediaPath('/uploads/one.jpg'), '/uploads/one.jpg');
+  assert.equal(resolvePublicMediaPath('../secret.jpg'), null);
+  assert.equal(resolvePublicMediaPath('https://example.com/image.jpg'), null);
+  assert.deepEqual(getCoverMedia(post('cover.md', { coverImage: 'cover.jpg', coverAlt: 'A cover' })), {
+    src: '/images/cover.jpg', alt: 'A cover',
+  });
+});
+
+test('schema rejects inconsistent dates and missing cover alt text', () => {
+  const base = {
+    title: 'Valid title',
+    description: 'A valid description',
+    publishedAt: '2026-12-10',
+    category: 'Learning',
+  };
+  assert.equal(postSchema.safeParse(base).success, true);
+  assert.equal(postSchema.safeParse({ ...base, updatedAt: '2026-12-09' }).success, false);
+  assert.equal(postSchema.safeParse({ ...base, coverImage: 'cover.jpg' }).success, false);
+  assert.equal(postSchema.safeParse({ ...base, title: '' }).success, false);
+  assert.equal(postSchema.safeParse({ ...base, slug: 'manual-slug' }).success, false);
+  assert.equal(postSchema.safeParse({ ...base, publishedAt: 'not-a-date' }).success, false);
+});

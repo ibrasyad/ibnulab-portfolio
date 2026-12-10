@@ -1,6 +1,6 @@
 # Ibnulab Website Portfolio
 
-**Status:** Astro foundation scaffolded; M0 in progress  
+**Status:** M2 content contract implementation in progress  
 **Framework:** Astro 7 + TypeScript  
 **Repository:** This repository contains both the project documentation and website implementation.
 
@@ -34,6 +34,7 @@ Ibnulab is a content-focused personal website: a warm, editorial home for writin
 - [Roadmap](docs/ROADMAP.md)
 - [Implementation plan](docs/IMPLEMENTATION-PLAN.md)
 - [Getting started guide](docs/guides/GETTING-STARTED.md)
+- [Content authoring guide](docs/guides/CONTENT-AUTHORING.md)
 
 ## Technical direction
 
@@ -56,4 +57,4 @@ Ibnulab is a content-focused personal website: a warm, editorial home for writin
 
 The repository pins Node.js through `.nvmrc` and pins Astro in `package.json`. Install dependencies with `npm install`, start the local server with `npm run dev`, and create a production build with `npm run build`.
 
-The lockfile and clean-install verification will be added once the scaffold is installed in a Node environment that meets Astro's current minimum requirement. See [the implementation plan](docs/IMPLEMENTATION-PLAN.md) for M0 exit criteria.
+Use `npm test` to run content utility and schema tests, and `npm run build` to validate the static site and all loaded content. See the [content authoring guide](docs/guides/CONTENT-AUTHORING.md) for the frontmatter contract and publishing rules.
