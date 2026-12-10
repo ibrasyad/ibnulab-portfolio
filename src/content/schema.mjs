@@ -16,7 +16,7 @@ export const postSchema = z.object({
   coverImage: z.string().trim().min(1).optional(),
   coverAlt: z.string().trim().min(1).optional(),
   readingTime: z.number().int().positive().optional(),
-}).superRefine((post, context) => {
+}).strict().superRefine((post, context) => {
   if (post.updatedAt && post.updatedAt < post.publishedAt) {
     context.addIssue({
       code: 'custom',
@@ -45,6 +45,6 @@ export const pageSchema = z.object({
   description: z.string().trim().min(1).max(320),
   draft: z.boolean().default(false),
   updatedAt: date.optional(),
-});
+}).strict();
 
 export const contentSchemas = { posts: postSchema, pages: pageSchema };
