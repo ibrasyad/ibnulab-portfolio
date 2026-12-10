@@ -16,7 +16,7 @@ Studio runtime dependency.
 | `featured`, `pinned` | same | Independent Booleans |
 | `category`, `tags` | same | Missing category becomes `Uncategorized`; tags default empty |
 | `cover.image`, `image`, `coverImage` | `coverImage` | Explicit precedence, source path retained |
-| `cover.alt`, `coverAlt` | `coverAlt` | Required whenever a cover image exists |
+| `cover.alt`, `coverAlt`, `imageAlt` | `coverAlt` | Required whenever a cover image exists |
 | `type` | `type` | `article`, `note`, `project`; unsupported values safely fall back to article with warning |
 | `readingTime` | `readingTime` | Positive integer only |
 
