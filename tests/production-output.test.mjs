@@ -67,6 +67,61 @@ test('representative post routes are generated', async () => {
   }
 });
 
+
+const migratedPostSlugs = [
+  '2025-10-06-comment-system-in-static-website-like-hugo',
+  '2025-10-06-customer-growth-through-profiling',
+  '2025-10-06-guest-speaker-revou-masterclass-data-analytics',
+  '2025-10-06-meloneats-recipe-finder',
+  '2025-10-06-passenger-satisfaction-analysis',
+  '2025-10-06-welcome-to-my-world',
+  '2025-11-20-gold-price-tracker',
+  '2026-07-09-building-more-realistic-synthetic-datasets-for-data-analytics-practice',
+];
+
+const migratedAssets = [
+  '2025-10-06-comment-system-in-static-website-like-hugo/cover comment.png',
+  '2025-10-06-customer-growth-through-profiling/cover profiling.jpg',
+  '2025-10-06-guest-speaker-revou-masterclass-data-analytics/cover masterclass.png',
+  '2025-10-06-meloneats-recipe-finder/cover meloneats.png',
+  '2025-10-06-passenger-satisfaction-analysis/average-score.webp',
+  '2025-10-06-passenger-satisfaction-analysis/clustering-result.webp',
+  '2025-10-06-passenger-satisfaction-analysis/correlation-score.webp',
+  '2025-10-06-passenger-satisfaction-analysis/cover passenger.jpg',
+  '2025-10-06-passenger-satisfaction-analysis/current-situation-passenger.webp',
+  '2025-10-06-welcome-to-my-world/cover.jpg',
+  '2025-11-20-gold-price-tracker/screenshot-2025-11-20-145215.png',
+  '2026-07-09-building-more-realistic-synthetic-datasets-for-data-analytics-practice/pasted-image-1783568863550.png',
+];
+
+test('all migrated posts generate their public routes and canonical URLs', async () => {
+  for (const slug of migratedPostSlugs) {
+    const route = `writing/${slug}/index.html`;
+    assert.equal(await exists(route), true, `Expected migrated route dist/${route}`);
+    const html = await read(route);
+    assert.ok(
+      html.includes(`<link rel="canonical" href="https://ibnulab.com/writing/${slug}/"`),
+      `Expected production canonical URL for ${slug}`,
+    );
+  }
+});
+
+test('all migrated cover and inline image assets are copied to production output', async () => {
+  for (const asset of migratedAssets) {
+    assert.equal(await exists(`images/${asset}`), true, `Expected migrated asset dist/images/${asset}`);
+  }
+});
+
+test('all migrated legacy post URLs retain their permanent redirects', async () => {
+  const redirects = await read('_redirects');
+  for (const slug of migratedPostSlugs) {
+    assert.ok(
+      redirects.includes(`/posts/${slug}/ /writing/${slug}/ 301`),
+      `Expected a 301 redirect for legacy post ${slug}`,
+    );
+  }
+});
+
 test('generated HTML includes canonical and social metadata', async () => {
   const html = await read('index.html');
   assert.ok(html.includes('<link rel="canonical" href="https://ibnulab.com/"'));
