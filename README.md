@@ -33,7 +33,8 @@ Ibnulab is a content-focused personal website: a warm, editorial home for writin
 - [Decision log](docs/DECISIONS.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Implementation plan](docs/IMPLEMENTATION-PLAN.md)
-- [Getting started guide](docs/guides/GETTING-STARTED.md)\n- [Content authoring guide](docs/guides/CONTENT-AUTHORING.md)
+- [Getting started guide](docs/guides/GETTING-STARTED.md)
+- [Content authoring guide](docs/guides/CONTENT-AUTHORING.md)
 
 ## Technical direction
 
