@@ -95,7 +95,7 @@ Never place Cloudflare credentials or API tokens in the repository.
 
 ## Release sign-off
 
-Retain the following evidence for future deployment or cutover reviews:
+Retain the following evidence for future production deployment and recovery reviews:
 - [ ] CI source tests and production-output checks pass on the release candidate.
 - [ ] Responsive and cross-browser review is recorded.
 - [ ] Keyboard and screen-reader review is recorded.
@@ -106,4 +106,4 @@ Retain the following evidence for future deployment or cutover reviews:
 - [ ] Rollback path is documented and understood.
 - [ ] User explicitly approves any production deployment.
 
-No production cutover is authorized by this checklist alone.
+No production deployment is authorized by this checklist alone.
