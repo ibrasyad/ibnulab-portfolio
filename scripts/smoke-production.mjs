@@ -29,6 +29,36 @@ async function expectStatus(path, expectedStatus = 200) {
   return result;
 }
 
+async function expectRedirect(path, destination) {
+  const sourceUrl = new URL(path, base.origin);
+  const response = await fetch(sourceUrl, {
+    redirect: 'manual',
+    signal: AbortSignal.timeout(timeoutMs),
+    headers: {
+      'user-agent': userAgent,
+      accept: 'text/html,application/json,application/xml,text/plain,*/*',
+    },
+  });
+  assert.equal(response.status, 301, path + ' should return a permanent 301 redirect.');
+  const location = response.headers.get('location');
+  assert.ok(location, path + ' should include a Location header.');
+  const target = new URL(location, sourceUrl);
+  assert.equal(target.origin, base.origin, path + ' should redirect within the production origin.');
+  assert.equal(target.pathname, destination, path + ' should redirect to its canonical Portfolio route.');
+  console.log('PASS 301 ' + path + ' -> ' + destination);
+}
+
+const migratedLegacySlugs = [
+  '2025-10-06-comment-system-in-static-website-like-hugo',
+  '2025-10-06-customer-growth-through-profiling',
+  '2025-10-06-guest-speaker-revou-masterclass-data-analytics',
+  '2025-10-06-meloneats-recipe-finder',
+  '2025-10-06-passenger-satisfaction-analysis',
+  '2025-10-06-welcome-to-my-world',
+  '2025-11-20-gold-price-tracker',
+  '2026-07-09-building-more-realistic-synthetic-datasets-for-data-analytics-practice',
+];
+
 function getNextPagePath(html) {
   for (const match of html.matchAll(/<a\b([^>]*)>/gi)) {
     const attributes = match[1];
@@ -128,6 +158,10 @@ assert.ok(
   archiveHtml.includes('/writing/a-small-note/'),
   'The published MDX note must appear in the production Writing archive.',
 );
+
+for (const slug of migratedLegacySlugs) {
+  await expectRedirect(`/posts/${slug}/`, `/writing/${slug}/`);
+}
 
 await expectStatus('/__ibnulab_production_smoke_missing_route__', 404);
 
