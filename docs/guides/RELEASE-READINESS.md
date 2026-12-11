@@ -1,6 +1,8 @@
 # Release readiness and deployment
 
-**Status:** M9 content verification is in progress. This guide remains the operational reference for deployed-preview, browser/accessibility, and release checks; it is not the active milestone roadmap.
+**Status:** M9 content verification is in progress; M10 post-launch review is also underway. This guide is the operational reference for preview, production deployment, browser/accessibility, and recovery checks; it is not the active milestone roadmap.
+
+**Current production:** [ibnulab.com](https://ibnulab.com/) is served by the `ibnulab-portfolio` Worker from the `ibrasyad/ibnulab-portfolio` repository. Shirone is retired. Ibnulab Studio is optional and publishes content to Portfolio; it is not part of the website's runtime or build.
 
 ## Automated production checks
 
@@ -46,7 +48,7 @@ The GitHub CI workflow intentionally does not deploy. Deployment remains an expl
 
 After the preview Worker is deployed, open **Actions → Preview HTTP smoke test → Run workflow** in GitHub. Keep the default `workers.dev` preview URL (or enter another Cloudflare preview URL) and start the workflow. It performs read-only GET requests; it does not deploy, publish, or change Worker settings.
 
-The check verifies the main public routes, representative writing posts, discovery endpoints, production canonical origin, draft exclusion from discovery output, and the HTTP 404 response for a missing route. It only accepts HTTPS `workers.dev` hosts to prevent accidentally targeting the production domain. If Cloudflare's bot protection blocks GitHub-hosted runners, treat that as an inconclusive automated check and complete the HTTP checks in a normal browser instead; a runner failure is not proof that the Worker is unavailable.
+The check verifies the main public routes, representative writing posts, discovery endpoints, production canonical origin, draft exclusion from discovery output, and the HTTP 404 response for a missing route. The production-output CI suite additionally verifies every published post appears in the generated archive pages, search index, RSS, and sitemap. It only accepts HTTPS `workers.dev` hosts to prevent accidentally targeting the production domain. If Cloudflare's bot protection blocks GitHub-hosted runners, treat that as an inconclusive automated check and complete the HTTP checks in a normal browser instead; a runner failure is not proof that the Worker is unavailable.
 
 
 ## Browser and accessibility review
@@ -63,20 +65,27 @@ Check:
 
 Record the browser/device, viewport, result, and any issue. Do not treat source inspection or CI success as a substitute for this manual review.
 
-## Migration and rollback
+## Production change and recovery
 
-The existing Shirone site and Studio publishing destination remain authoritative during the parallel run. Do not change Studio's publishing target as part of a preview deployment.
+Portfolio is already the production website. There is no parallel Shirone run, no Shirone publishing destination, and no domain cutover remaining in this project.
 
-Before cutover:
-1. Record the currently live Shirone URL, its deployment/repository/branch, and the current Studio publishing configuration.
-2. Deploy the portfolio to a separate preview Worker or hostname.
-3. Publish representative content through the portfolio workflow and verify the generated output.
-4. Compare key routes and content on the old and new sites; check redirects or URL differences.
-5. Confirm the rollback operator and procedure. Keep the Shirone repository, deployment, and Studio destination unchanged until the new site is accepted.
-6. Only after explicit approval, change the publishing destination and production routing/domain.
-7. Verify the production domain and publishing workflow immediately after cutover.
+Before a production deployment:
+1. Confirm the intended commit is on `main` and its GitHub CI run passed.
+2. Confirm the Worker/account and production domain target in Cloudflare. Record the currently active Worker deployment/version so recovery has a known target.
+3. Deploy and smoke-test a preview Worker first. Preview verification must not change the production domain.
+4. Obtain explicit approval before deploying to the production Worker.
+5. After deployment, verify the homepage, Writing archive, representative posts, About, Contact, 404 status, canonical origin, search index, RSS, sitemap, and legacy redirects.
+6. Record the deployed commit/version and the verification result.
 
-Rollback means restoring the previous production routing/deployment and returning Studio to its recorded Shirone destination. Preserve the portfolio repository and preview deployment; rollback must not delete content or repositories.
+The repository's GitHub CI workflow intentionally does not deploy. Production deployment is an explicit operation; a successful GitHub build does not mean the live Worker has changed.
+
+If a production deployment needs to be rolled back:
+- Use the Cloudflare dashboard's available deployment/version rollback controls to restore the recorded last-known-good Worker version, or rebuild and deploy the recorded last-known-good Portfolio commit.
+- Verify the production routes and discovery outputs after recovery.
+- Do not repoint Studio to Shirone or restore the retired Shirone Worker as an implicit rollback step.
+- Preserve Git history and content; rollback must not delete repositories or published source files.
+
+Never place Cloudflare credentials or API tokens in the repository.
 
 ## Release sign-off
 
@@ -87,8 +96,8 @@ Retain the following evidence for future deployment or cutover reviews:
 - [ ] Cloudflare preview deployment and HTTP smoke checks pass.
 - [ ] Canonical origin, sitemap, RSS, robots, and 404 status are verified on the deployed Worker.
 - [ ] Setup, configuration, authoring, deployment, upgrade, and recovery documentation is current.
-- [ ] Parallel-run comparison is complete.
+- [ ] The production Worker deployment/version and target commit are recorded.
 - [ ] Rollback path is documented and understood.
-- [ ] User explicitly approves any production cutover.
+- [ ] User explicitly approves any production deployment.
 
 No production cutover is authorized by this checklist alone.
