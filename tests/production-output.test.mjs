@@ -182,7 +182,7 @@ test('every rendered local image reference resolves to a production asset', asyn
 
   for (const file of htmlFiles) {
     const html = await readFile(file, 'utf8');
-    const imageTag = /<img\\b[^>]*\\bsrc=(?:"([^"]+)"|'([^']+)')/gi;
+    const imageTag = /<img\b[^>]*\bsrc=(?:"([^"]+)"|'([^']+)')/gi;
     let match;
 
     while ((match = imageTag.exec(html))) {
@@ -190,7 +190,7 @@ test('every rendered local image reference resolves to a production asset', asyn
       const pathname = new URL(source, 'https://ibnulab.com').pathname;
       if (!pathname.startsWith('/images/') && !pathname.startsWith('/uploads/')) continue;
 
-      const assetPath = decodeURIComponent(pathname).replace(/^\\/+/, '');
+      const assetPath = decodeURIComponent(pathname).replace(/^\/+/, '');
       imageReferences.push({ file, source, assetPath });
     }
   }
