@@ -48,7 +48,13 @@ The GitHub CI workflow intentionally does not deploy. Deployment remains an expl
 
 After the preview Worker is deployed, open **Actions → Preview HTTP smoke test → Run workflow** in GitHub. Keep the default `workers.dev` preview URL (or enter another Cloudflare preview URL) and start the workflow. It performs read-only GET requests; it does not deploy, publish, or change Worker settings.
 
-The check verifies the main public routes, representative writing posts, discovery endpoints, production canonical origin, draft exclusion from discovery output, and the HTTP 404 response for a missing route. The production-output CI suite additionally verifies every published post appears in the generated archive pages, search index, RSS, and sitemap. It only accepts HTTPS `workers.dev` hosts to prevent accidentally targeting the production domain. If Cloudflare's bot protection blocks GitHub-hosted runners, treat that as an inconclusive automated check and complete the HTTP checks in a normal browser instead; a runner failure is not proof that the Worker is unavailable.
+The check verifies the main public routes, representative writing posts, discovery endpoints, production canonical origin, draft exclusion from discovery output, and the HTTP 404 response for a missing route. The production-output CI suite additionally verifies every published post appears in the generated archive pages, search index, RSS, and sitemap.
+
+### Run the production smoke test
+
+After an approved production deployment—or when investigating a live discrepancy—open **Actions → Production HTTP smoke test → Run workflow** in GitHub. This workflow targets only `https://ibnulab.com` and performs read-only GET requests. It does not deploy or modify Cloudflare settings.
+
+The check compares the live search index with every Writing archive page, verifies every indexed post route, checks RSS and sitemap membership, and confirms the published MDX note is present. It also checks the production canonical origin and a genuine HTTP 404. Because the current M9 audit has already identified a missing live MDX post, this workflow is expected to flag that discrepancy until the production Worker serves the current Portfolio build. A runner/network failure is inconclusive; verify in a normal browser if Cloudflare blocks GitHub-hosted requests. It only accepts HTTPS `workers.dev` hosts to prevent accidentally targeting the production domain. If Cloudflare's bot protection blocks GitHub-hosted runners, treat that as an inconclusive automated check and complete the HTTP checks in a normal browser instead; a runner failure is not proof that the Worker is unavailable.
 
 
 ## Browser and accessibility review

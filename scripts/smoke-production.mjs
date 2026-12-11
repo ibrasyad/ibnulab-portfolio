@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+
+const base = new URL('https://ibnulab.com');
+const userAgent = 'IbnulabPortfolioProductionSmoke/1.0';
+const timeoutMs = 15_000;
+
+async function request(path) {
+  const url = new URL(path, base.origin);
+  const response = await fetch(url, {
+    redirect: 'follow',
+    signal: AbortSignal.timeout(timeoutMs),
+    headers: {
+      'user-agent': userAgent,
+      accept: 'text/html,application/json,application/xml,text/plain,*/*',
+    },
+  });
+  const body = await response.text();
+  return { response, body, url: response.url };
+}
+
+async function expectStatus(path, expectedStatus = 200) {
+  const result = await request(path);
+  assert.equal(
+    result.response.status,
+    expectedStatus,
+    `${path}: expected HTTP ${expectedStatus}, received ${result.response.status} (${result.url})`,
+  );
+  console.log(`PASS ${expectedStatus} ${path}`);
+  return result;
+}
+
+const [home, archive, robots, sitemap, rss, searchIndex] = await Promise.all([
+  expectStatus('/'),
+  expectStatus('/writing/'),
+  expectStatus('/robots.txt'),
+  expectStatus('/sitemap.xml'),
+  expectStatus('/rss.xml'),
+  expectStatus('/search-index.json'),
+]);
+
+assert.match(home.body, /<link[^>]+rel=["']canonical["'][^>]+href=["']https:\/\/ibnulab\.com\//i);
+assert.match(robots.body, /User-agent:\s*\*/i);
+assert.match(robots.body, /Sitemap:\s*https:\/\//i);
+assert.match(sitemap.body, /https:\/\/ibnulab\.com\//);
+assert.match(rss.body, /<rss[\s>]/i);
+
+const posts = JSON.parse(searchIndex.body);
+assert.ok(Array.isArray(posts), 'search-index.json should be an array.');
+assert.ok(posts.length > 0, 'search-index.json should contain published posts.');
+
+const pageCount = Math.max(1, Math.ceil(posts.length / 10));
+const archivePages = [archive.body];
+for (let page = 2; page <= pageCount; page += 1) {
+  const result = await expectStatus(`/writing/page/${page}/`);
+  archivePages.push(result.body);
+}
+const archiveHtml = archivePages.join('\n');
+
+for (const post of posts) {
+  assert.ok(post.url, `Search index entry "${post.title}" must include a URL.`);
+  const canonicalUrl = new URL(post.url, base.origin).href;
+  assert.ok(archiveHtml.includes(`href="${post.url}"`), `Writing archive must link to ${post.title} (${post.url}).`);
+  assert.ok(rss.body.includes(canonicalUrl), `RSS must include ${post.title}.`);
+  assert.ok(sitemap.body.includes(`<loc>${canonicalUrl}</loc>`), `Sitemap must include ${post.title}.`);
+  await expectStatus(post.url);
+}
+
+assert.ok(
+  posts.some((post) => post.url === '/writing/a-small-note/'),
+  'The published MDX note must appear in the production search index.',
+);
+assert.ok(
+  archiveHtml.includes('/writing/a-small-note/'),
+  'The published MDX note must appear in the production Writing archive.',
+);
+
+await expectStatus('/__ibnulab_production_smoke_missing_route__', 404);
+
+console.log(`All production smoke checks passed for ${posts.length} published posts across ${pageCount} archive page(s).`);
