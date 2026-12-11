@@ -81,7 +81,7 @@ test('every published post is represented in the archive, search, RSS, sitemap, 
   const archiveFiles = [
     path.join(dist, 'writing', 'index.html'),
     ...(await walk(path.join(dist, 'writing', 'page')))
-      .filter((file) => /^\\d+\\/index\\.html$/.test(path.relative(path.join(dist, 'writing', 'page'), file).split(path.sep).join('/'))),
+      .filter((file) => /^\d+\/index\.html$/.test(path.relative(path.join(dist, 'writing', 'page'), file).split(path.sep).join('/'))),
   ];
   const archiveHtml = (await Promise.all(archiveFiles.map((file) => readFile(file, 'utf8')))).join('\n');
 
