@@ -4,10 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       base_url:
-        description: Cloudflare workers.dev preview URL (not the production domain)
+        description: URL of the currently deployed Cloudflare workers.dev preview (not the production domain)
         required: true
         type: string
-        default: https://milestone-m6-release-readiness-ibnulab-portfolio.ibnulab.workers.dev
 
 permissions:
   contents: read
