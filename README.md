@@ -1,10 +1,10 @@
 # Ibnulab Website Portfolio
 
-**Status:** M9 content verification in progress — M8 content migration complete; PR #11 merged  
+**Status:** M8 content migration complete; M9 content verification and M10 post-launch review in progress  
 **Framework:** Astro 7 + TypeScript  
 **Repository:** This repository contains both the project documentation and website implementation.
 
-Ibnulab is a content-focused personal website: a warm, editorial home for writing, projects, experiments, and things learned along the way. The site is being built as an independently maintainable Astro application, with a portable content model and an optional integration boundary for Ibnulab Studio.
+Ibnulab is a content-focused personal website: a warm, editorial home for writing, projects, experiments, and things learned along the way. The live site is an independently maintainable Astro application, with a portable content model and an optional integration boundary for Ibnulab Studio.
 
 ## Project structure
 
@@ -50,12 +50,12 @@ Ibnulab is a content-focused personal website: a warm, editorial home for writin
 
 ## Project boundaries
 
-- **Shirone** is the legacy site being replaced by Portfolio. It is a historical source for migration/content verification only, not an active deployment or compatibility target.
+- **Shirone** is retired. It is a historical source for migration/content verification only, not an active deployment or compatibility target.
 - **Ibnulab Studio** remains a separate authoring/publishing application. Website integration is optional and must use an explicit adapter.
 - The website must remain usable and buildable without Studio.
 
 ## Development
 
-The repository pins Node.js through `.nvmrc` and pins Astro in `package.json`. Install dependencies with `npm install`, start the local server with `npm run dev`, and create a production build with `npm run build`.
+The repository pins Node.js through `.nvmrc` and pins Astro in `package.json`. Install the pinned dependencies with `npm ci`, start the local server with `npm run dev`, and create a production build with `npm run build`.
 
 Use `npm test` for content/schema and Studio-adapter tests. Run `npm run build` followed by `npm run test:production` to verify the generated public site. CI runs all four stages on pushes and pull requests. See the [content authoring guide](docs/guides/CONTENT-AUTHORING.md) for the frontmatter contract and publishing rules, and the [release-readiness guide](docs/guides/RELEASE-READINESS.md) for deployment, QA, and rollback procedures.
