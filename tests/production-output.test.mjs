@@ -164,6 +164,15 @@ test('representative post routes are generated', async () => {
   }
 });
 
+test('Project category consolidates legacy Projects entries into one archive', async () => {
+  assert.equal(await exists('writing/category/project/index.html'), true);
+  assert.equal(await exists('writing/category/projects/index.html'), false);
+
+  const projectArchive = await read('writing/category/project/index.html');
+  assert.ok(projectArchive.includes('A quiet project in progress'));
+  assert.ok(projectArchive.includes('Comment System in Static Website Like Hugo'));
+});
+
 
 const migratedPostSlugs = [
   '2025-10-06-comment-system-in-static-website-like-hugo',
