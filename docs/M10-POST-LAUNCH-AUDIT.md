@@ -250,3 +250,8 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Portfolio PR #59 is merged with CI passed. The public media resolver rejects percent-encoded and multiply encoded dot traversal, encoded slash/backslash separators, and malformed escapes before emitting local asset paths.
 - Studio PR #89 is merged with CI passed. The metadata editor consistently reads and writes canonical Portfolio `coverImage` / `coverAlt` fields when legacy aliases coexist.
 - Studio PR #90 is merged with CI passed; its publishing adapter now rejects the same encoded traversal and separator cases before writing cover metadata.
+
+
+### Studio frontmatter compatibility
+
+- Studio PR #91 is merged with CI passed. The API post-list parser now recognizes UTF-8 BOM-prefixed YAML frontmatter, and the Portfolio adapter preserves the BOM when saving. Regression tests cover both list metadata extraction and save normalization.
