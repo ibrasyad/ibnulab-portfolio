@@ -237,3 +237,9 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 
 - Portfolio PR #57 is merged; filename-derived slug handling now treats only a nested `index.md`/`index.mdx` as a page-bundle entry point. A root-level `index.md` maps to `/writing/index/` instead of colliding with the Writing archive root.
 - Regression tests cover nested bundles, MDX bundles, Windows-style separators, and the root-level `index.md` edge case. CI passed.
+
+
+### Encoded media-path traversal hardening
+
+- Portfolio PR #59 rejects encoded and repeatedly encoded dot-segment traversal, encoded path separators, and malformed percent-encoding in media paths. Ordinary `../` validation alone was insufficient because URL parsing normalizes `%2e%2e` segments.
+- Regression coverage includes mixed-case and partially encoded dot segments, double encoding, encoded slash/backslash, and malformed escapes. CI validation is pending.
