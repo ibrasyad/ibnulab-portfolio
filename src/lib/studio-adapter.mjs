@@ -8,10 +8,10 @@
  */
 
 const KNOWN_FIELDS = new Set([
-  'title', 'description', 'publishedAt', 'published', 'publishedAt', 'pubDate',
+  'title', 'description', 'publishedAt', 'published', 'pubDate',
   'updatedAt', 'updated', 'updatedDate', 'draft', 'featured', 'pinned',
   'category', 'tags', 'cover', 'coverImage', 'coverAlt', 'image', 'imageAlt', 'type',
-  'lang', 'language', 'readingTime', 'toc', 'relatedPosts',
+  'readingTime',
 ]);
 
 function firstDefined(source, keys) {
