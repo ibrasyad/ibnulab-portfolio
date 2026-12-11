@@ -61,6 +61,16 @@ test('production discovery surfaces exclude drafts and future-dated content', as
   assert.ok(robots.includes('Sitemap: https://'));
 });
 
+test('writing archive pagination generates and links every page', async () => {
+  const firstPage = await read('writing/index.html');
+  const secondPage = await read('writing/page/2/index.html');
+
+  assert.ok(firstPage.includes('/writing/page/2/'), 'Expected the first archive page to link to page 2');
+  assert.ok(secondPage.includes('Page 2 of'), 'Expected the second archive page to identify its page number');
+  assert.ok(secondPage.includes('/writing/'), 'Expected the second archive page to link back to the archive');
+  assert.ok(secondPage.includes('rel="prev"'), 'Expected the second archive page to expose a previous-page link');
+});
+
 test('representative post routes are generated', async () => {
   for (const slug of ['learning-in-public', 'quiet-project']) {
     assert.equal(await exists(`writing/${slug}/index.html`), true, `Expected route for ${slug}`);
