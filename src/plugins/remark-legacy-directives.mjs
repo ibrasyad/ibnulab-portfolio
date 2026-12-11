@@ -1,84 +1,69 @@
 /**
- * Small, dependency-free compatibility layer for Shirone-style container directives.
+ * Small adapter for the legacy container directives used in migrated content.
  *
- * Supported containers:
- *   :::grid{columns="3" aspect="16/9" fit="contain"}
- *   :::tip | :::note | :::warning | :::danger
- *
- * Directives become semantic HTML containers while their Markdown children continue
- * through Astro's normal Markdown renderer.
+ * remark-directive owns the Markdown syntax parsing; this plugin only maps the
+ * resulting directive nodes to semantic HTML and applies the supported options.
  */
-const DIRECTIVE_START = /^:::(grid|tip|note|warning|danger)(?:\{([^}]*)\})?\s*$/;
-const DIRECTIVE_END = /^:::\s*$/;
+const CALLOUT_TYPES = new Set(['tip', 'note', 'warning', 'danger']);
 const GRID_FITS = new Set(['contain', 'cover', 'fill', 'none', 'scale-down']);
 
-function paragraphText(node) {
-  if (node?.type !== 'paragraph') return '';
-  return (node.children ?? []).map((child) => child.type === 'text' ? child.value : '').join('').trim();
+function gridProperties(attributes = {}) {
+  const parsedColumns = Number.parseInt(attributes.columns ?? '2', 10);
+  const columns = Number.isFinite(parsedColumns)
+    ? Math.max(1, Math.min(4, parsedColumns))
+    : 2;
+  const aspectValue = attributes.aspect ?? '';
+  const aspect = /^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/.test(aspectValue)
+    ? aspectValue.replace(/\s+/g, '')
+    : '16/9';
+  const fit = GRID_FITS.has(attributes.fit) ? attributes.fit : 'contain';
+
+  return {
+    className: [
+      'markdown-grid',
+      'markdown-grid--columns-' + columns,
+      'markdown-grid--fit-' + fit,
+    ],
+    dataAspect: aspect,
+    dataColumns: String(columns),
+    style: '--grid-aspect: ' + aspect,
+  };
 }
 
-function parseAttributes(source = '') {
-  const attributes = {};
-  const pattern = /([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+))/g;
-  for (const match of source.matchAll(pattern)) {
-    attributes[match[1]] = match[2] ?? match[3] ?? match[4] ?? '';
+function transformNode(node) {
+  if (!node || typeof node !== 'object') return node;
+  if (Array.isArray(node.children)) node.children = node.children.map(transformNode);
+
+  if (node.type !== 'containerDirective') return node;
+
+  const { name, attributes = {} } = node;
+  let properties;
+
+  if (name === 'grid') {
+    properties = gridProperties(attributes);
+  } else if (CALLOUT_TYPES.has(name)) {
+    properties = {
+      className: ['markdown-callout', 'markdown-callout--' + name],
+      role: 'note',
+    };
+  } else {
+    return node;
   }
-  return attributes;
-}
 
-function transformChildren(nodes = []) {
-  const output = [];
-  for (let index = 0; index < nodes.length; index += 1) {
-    const node = nodes[index];
-    const start = DIRECTIVE_START.exec(paragraphText(node));
-    if (!start) {
-      if (Array.isArray(node.children)) node.children = transformChildren(node.children);
-      output.push(node);
-      continue;
-    }
+  node.data = {
+    ...node.data,
+    hName: 'div',
+    hProperties: {
+      ...node.data?.hProperties,
+      ...properties,
+    },
+  };
 
-    const children = [];
-    let end = index + 1;
-    while (end < nodes.length && !DIRECTIVE_END.test(paragraphText(nodes[end]))) {
-      children.push(nodes[end]);
-      end += 1;
-    }
-    if (end >= nodes.length) {
-      output.push(node);
-      continue;
-    }
-
-    const kind = start[1];
-    const attributes = parseAttributes(start[2]);
-    const properties = { className: [] };
-
-    if (kind === 'grid') {
-      const columns = Math.max(1, Math.min(4, Number.parseInt(attributes.columns ?? '2', 10) || 2));
-      const aspect = /^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/.test(attributes.aspect ?? '')
-        ? attributes.aspect.replace(/\s+/g, '')
-        : '16/9';
-      const fit = GRID_FITS.has(attributes.fit) ? attributes.fit : 'contain';
-      properties.className = ['markdown-grid', 'markdown-grid--columns-' + columns, 'markdown-grid--fit-' + fit];
-      properties.dataAspect = aspect;
-      properties.style = '--grid-aspect: ' + aspect;
-      properties.dataColumns = String(columns);
-    } else {
-      properties.className = ['markdown-callout', 'markdown-callout--' + kind];
-      properties.role = 'note';
-    }
-
-    output.push({
-      type: 'legacyDirective',
-      data: { hName: 'div', hProperties: properties },
-      children: transformChildren(children),
-    });
-    index = end;
-  }
-  return output;
+  return node;
 }
 
 export default function remarkLegacyDirectives() {
   return (tree) => {
-    tree.children = transformChildren(tree.children ?? []);
+    transformNode(tree);
   };
 }
