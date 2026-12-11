@@ -377,13 +377,13 @@ test('Writing archive pages expose exactly the published search-index post URL s
   const archiveFiles = [
     'writing/index.html',
     ...(await walk(path.join(dist, 'writing', 'page')))
-      .filter((file) => /^\\d+\\/index\\.html$/.test(path.relative(path.join(dist, 'writing', 'page'), file).split(path.sep).join('/')))
+      .filter((file) => /^\d+\/index\.html$/.test(path.relative(path.join(dist, 'writing', 'page'), file).split(path.sep).join('/')))
       .map((file) => path.relative(dist, file).split(path.sep).join('/')),
   ];
-  const archiveHtml = (await Promise.all(archiveFiles.map(read))).join('\\n');
-  const archiveUrls = [...archiveHtml.matchAll(/href="(\\/writing\\/[^"]+\\/)"/g)]
+  const archiveHtml = (await Promise.all(archiveFiles.map(read))).join('\n');
+  const archiveUrls = [...archiveHtml.matchAll(/href="(\/writing\/[^"]+\/)"/g)]
     .map((match) => match[1])
-    .filter((url) => !/^\\/writing\\/(?:category|tag|page)\\//.test(url));
+    .filter((url) => !/^\/writing\/(?:category|tag|page)\//.test(url));
 
   assert.equal(new Set(archiveUrls).size, archiveUrls.length, 'Writing archive pages must not duplicate post links');
   assert.deepEqual(
