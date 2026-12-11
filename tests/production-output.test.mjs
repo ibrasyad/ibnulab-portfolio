@@ -155,3 +155,22 @@ test('real Astro output renders legacy callouts and every image in a grid', asyn
     'Expected both Markdown images to be rendered inside the grid',
   );
 });
+
+
+test('published MDX posts generate routes and appear in production discovery surfaces', async () => {
+  const route = 'writing/a-small-note/index.html';
+  assert.equal(await exists(route), true, 'Expected the published MDX post route to exist');
+  const html = await read(route);
+  assert.ok(html.includes('A small note about curiosity'));
+  assert.ok(html.includes('Markdown remains the default'));
+
+  const [searchIndex, feed, sitemap] = await Promise.all([
+    read('search-index.json'),
+    read('rss.xml'),
+    read('sitemap.xml'),
+  ]);
+  const indexedPosts = JSON.parse(searchIndex);
+  assert.ok(indexedPosts.some((post) => post.title === 'A small note about curiosity'));
+  assert.ok(feed.includes('/writing/a-small-note/'));
+  assert.ok(sitemap.includes('/writing/a-small-note/'));
+});
