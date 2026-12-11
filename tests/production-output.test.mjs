@@ -173,6 +173,12 @@ test('Project category consolidates legacy Projects entries into one archive', a
   assert.ok(projectArchive.includes('Comment System in Static Website Like Hugo'));
 });
 
+test('the published Studio testbench remains in the public search index', async () => {
+  const posts = JSON.parse(await read('search-index.json'));
+  assert.ok(posts.some((post) => post.url === '/writing/testing-new-post/'));
+  assert.equal(await exists('writing/testing-new-post/index.html'), true);
+});
+
 
 const migratedPostSlugs = [
   '2025-10-06-comment-system-in-static-website-like-hugo',
