@@ -14,6 +14,11 @@ const KNOWN_FIELDS = new Set([
   'readingTime',
 ]);
 
+function normalizeCategory(value) {
+  const category = String(value ?? '').trim();
+  return ['project', 'projects'].includes(category.toLowerCase()) ? 'Project' : category;
+}
+
 function firstDefined(source, keys) {
   for (const key of keys) {
     if (source[key] !== undefined && source[key] !== null && source[key] !== '') return source[key];
@@ -124,7 +129,7 @@ export function adaptStudioPost({ frontmatter = {}, body = '', sourcePath } = {}
     featured: typeof featured === 'boolean' ? featured : false,
     pinned: typeof pinned === 'boolean' ? pinned : false,
     type: ['article', 'note', 'project'].includes(type) ? type : 'article',
-    category: typeof category === 'string' ? category.trim() : 'Uncategorized',
+    category: normalizeCategory(typeof category === 'string' ? category : 'Uncategorized'),
     tags: Array.isArray(tags) ? tags.map((tag) => tag.trim()) : [],
     ...(coverImage ? { coverImage } : {}),
     ...(coverAlt ? { coverAlt } : {}),
