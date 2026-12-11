@@ -137,3 +137,25 @@ test('mapped published and draft documents satisfy the Astro collection schema',
   assert.equal(postSchema.safeParse(draft.data).success, true);
   assert.equal(postSchema.safeParse({ ...published.data, publishedAt: undefined }).success, false);
 });
+
+
+test('normalizes legacy Project category variants at the Portfolio adapter boundary', () => {
+  for (const category of ['Project', 'Projects', ' project ', 'PROJECTS']) {
+    const frontmatter = {
+      title: 'Project post',
+      publishedAt: '2026-12-10',
+      category,
+    };
+    const result = adaptStudioPost({ frontmatter, body: 'Body' });
+
+    assert.equal(result.success, true);
+    assert.equal(result.data.category, 'Project');
+    assert.equal(frontmatter.category, category, 'The adapter must not mutate source frontmatter');
+  }
+
+  const custom = adaptStudioPost({
+    frontmatter: { title: 'Other post', publishedAt: '2026-12-10', category: 'Research' },
+    body: 'Body',
+  });
+  assert.equal(custom.data.category, 'Research');
+});
