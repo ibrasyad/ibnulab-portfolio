@@ -91,12 +91,15 @@ The following are existing accepted requirements, not new feature proposals:
 ## Open audit checklist
 
 - [ ] Retrieve/inspect the accepted design image and complete a side-by-side comparison with the live site.
-- [ ] Audit homepage, writing archive, post detail, About, Contact, navigation, footer, and 404 against their accepted specs.
-- [ ] Record each requirement as implemented and verified, outstanding, or deliberately deferred.
+- [x] Complete a source-level comparison of the homepage, writing archive, post detail, About, Contact, navigation, footer, and 404 against their accepted specs; findings are recorded below.
+- [ ] Complete hands-on visual, responsive, keyboard, and screen-reader QA for those surfaces; source inspection does not establish browser behavior or visual fidelity.
+- [x] Record the source-level requirements as implemented, outstanding, or deliberately deferred in the comparison below.
 - [ ] Browser-verify Featured/Pinned independent load, edit, save, and reload in Studio; confirm unrelated legacy frontmatter is preserved.
-- [x] Merge Studio PRs #82 and #83; browser-verify Posts, Media, and Publishing still work against Portfolio.
-- [x] Add CI coverage for Featured/Pinned mapping and independent defaults; verify migrated-post routes, assets, canonical URLs, legacy redirects, and all rendered local image references in production output.
-- [ ] Verify migrated posts, assets, redirects, canonical URLs, sitemap, RSS, and search index.
+- [x] Merge Studio PRs #82 and #83 to remove retired Series/Moments UI and API workflows.
+- [ ] Browser-verify Studio Posts, Media, and Publishing still work against Portfolio, including Featured/Pinned save-and-reload.
+- [x] Add CI coverage for Featured/Pinned mapping and independent defaults; verify migrated-post routes, canonical post URLs, legacy redirects, rendered local images, and production discovery consistency.
+- [x] Add a site-wide production-output check for same-site HTML links and local asset references (Portfolio PR #33).
+- [ ] Perform live/browser verification of migrated posts, media loads, redirects, canonical behavior, sitemap, RSS, and search index.
 - [ ] After PR #21 deploys, verify `A small note about curiosity` appears in the Writing archive, its own route, search index, RSS, and sitemap.
 - [ ] Confirm whether `Project` and `Projects` should remain separate archive categories.
 - [ ] Confirm whether the published `testing-new-post` verification entry should remain public or be removed.
@@ -122,6 +125,48 @@ The following are existing accepted requirements, not new feature proposals:
 - Portfolio production-output tests enumerate the eight migrated post routes, their canonical URLs, twelve migrated media files, and eight legacy 301 redirects.
 - Live spot checks: the homepage exposes the approved headline/supporting line and expected Featured / Recent / About section order; the Writing archive renders 11 published entries across two pages. `Welcome to my world!`, `MelonEats - Recipe Finder`, `Gold Price Tracker`, `Comment System`, `Guest Speaker`, `Customer Growth`, and `Passenger Satisfaction Analysis` load with their expected article structure and navigation. The Passenger Satisfaction article exposes all three analysis images in its grid. The legacy `/posts/2025-10-06-welcome-to-my-world/` URL redirects to the canonical `/writing/` route. These crawler checks do not replace hands-on browser checks for image loading, lightbox interaction, or responsive layout.
 - About content and the Gold Price Tracker Looker Studio embed remain M12 work, not M9/M10 implementation scope.
+
+## Source-level specification comparison (2026-12-11)
+
+This review compares the current source implementation with the accepted page and site-wide specifications. It is not a visual acceptance pass: the approved reference image is still unavailable for reliable side-by-side inspection, and browser/assistive-technology checks remain open.
+
+### Implemented or substantially aligned
+
+| Surface | Source evidence | Assessment |
+|---|---|---|
+| Homepage composition | `src/pages/index.astro` renders the compact hero, featured post, three recent posts, and short About introduction in the accepted order. The headline, supporting line, writing action, featured-post image link, and mobile image visibility match the accepted default behavior. | Section order and default copy align. The homepage reuses the archive's pinned-first sorter for its featured fallback and recent-writing list, although the homepage spec calls for the three newest eligible posts by publication date. Hero copy/presentation are also hard-coded rather than editable/configurable. Record both under M11 rather than changing homepage behavior during the audit. |
+| Writing archive | `src/pages/writing/index.astro` uses the editorial vertical list, compact introduction, result count, filter controls, ten-item page size, and crawlable pagination. | Core presentation aligns. Combined filters, URL-persisted filter state, and paginated taxonomy archives are not implemented; see M11. |
+| Post detail | `src/pages/writing/[...slug].astro` includes the editorial header, category, date, reading-time estimate, optional cover, generated TOC, body, tags, image lightbox, previous/next links, and related writing. | The principal reading experience is present. Browser checks for TOC anchors, keyboard lightbox use, image loading, and responsive behavior remain outstanding. |
+| About and Contact | About content is loaded from the separate Pages collection. Contact reads only explicitly configured email/profile links and shows a neutral placeholder when none are configured. | Architecture and privacy behavior align. The About content itself is still generic and the public contact details remain unconfigured; both are recorded M12 content work, not permission to invent or expose personal details. |
+| Shared shell | `BaseLayout` provides semantic header/main/footer landmarks, skip link, page language, canonical/social metadata, RSS autodiscovery, and structured data. The shared footer uses configured links and a generated copyright year. | Core shell is present. The header configuration exposes options that the component does not currently consume; see M11. |
+| Accessibility foundations | Source includes labeled navigation/search controls, native dialog elements, keyboard handling, focus restoration for the image viewer, skip navigation, visible focus styles, image alt attributes, and reduced-motion CSS. PR #30 and PR #33 add production-output checks for image alternatives and local references. | Good source foundations; this is not a substitute for keyboard-only or screen-reader testing in a real browser. |
+| Discovery surfaces | Static search index, RSS, sitemap, and robots.txt are generated. Production tests verify every published post is represented in its route, search index, RSS, and sitemap, and that local rendered references resolve. | Post-level discovery and generated file existence are covered by CI. Some route coverage and ordering details still need M13 review. |
+
+### Confirmed gaps and milestone disposition
+
+| Priority | Finding | Evidence | Milestone |
+|---|---|---|---|
+| High | Category, tag, and paginated archive pages pass `currentPath="/writing/"` to `BaseLayout`, so their canonical metadata points to the main Writing archive rather than each page's own URL. | `src/pages/writing/category/[slug].astro`, `src/pages/writing/tag/[slug].astro`, and `src/pages/writing/page/[page].astro`. | M13 — correct canonical handling and add production assertions. |
+| High | The sitemap includes the homepage, Writing root, About, Contact, and published post routes, but omits generated category/tag archives and paginated Writing pages. | `src/pages/sitemap.xml.ts` builds its path list from only those four static routes plus posts. | M13 — include all intended canonical archive routes and test exclusions. |
+| High | RSS reuses `sortPosts()`, which prioritizes pinned posts before publication date. The accepted RSS spec requires newest-first publication chronology; a pinned older post can therefore appear ahead of a newer post. | `src/pages/rss.xml.ts` calls `sortPosts`; `src/lib/content.mjs` explicitly sorts pinned posts first. | M13 — give feeds their own chronological ordering and add a pinned-old-post regression fixture. |
+| Medium | The generated `404.html` contains a canonical reference to `/404/`, which is not a generated route, and does not emit a noindex directive. | Production link-audit CI initially exposed the canonical reference in `dist/404.html`; `BaseLayout` currently emits canonical metadata for every page by default. | M13 — treat 404 as non-indexable and omit its canonical URL. |
+| Medium | Social metadata has no configured default/fallback image. Pages without a cover emit no Open Graph or Twitter image, despite the accepted site-wide spec calling for a configured fallback. | `src/layouts/BaseLayout.astro` only emits social image tags when the optional `image` prop is supplied; `siteConfig` has no default social image. | M13 — configure and validate a real approved fallback asset; do not invent artwork during this audit. |
+| Medium | The archive currently offers direct category links and a tag dropdown, but not combined category-plus-multiple-tag filtering or filter state in shareable URLs. Category/tag archive pages also have no pagination. | `src/components/ArchiveFilters.astro` links directly to single taxonomy routes; category/tag pages render every matching post without `Pagination`. | M11 — assess the intended discovery interaction and implement only the accepted, useful scope. |
+| Medium | The search overlay is blank before a query and has no explicit clear-query control or URL-persisted query state. | Search UI and rendering logic in `src/components/SiteHeader.astro`. | M11 — refine empty/clear states and decide whether shareable query state materially improves use. |
+| Medium | Several header settings are declared but not wired into the component, including mobile menu presentation, wordmark symbol asset/alignment/color, navigation typography, and search icon size. The mobile menu currently has one implementation rather than honoring the configured `fullscreen`/`drawer`/`dropdown` mode. | `src/config/site.ts` declares these values; `src/components/SiteHeader.astro` only applies a subset of them. | M11 — either wire the accepted settings or remove unsupported dead configuration after confirming the desired scope. |
+| Medium | Homepage hero copy and presentation are embedded directly in `src/pages/index.astro`, although the accepted spec calls for editable copy and site-owner settings for composition, text alignment, and image visibility. | Homepage source contains literal headline/supporting copy and no hero configuration object. | M11 — make the agreed content/settings editable without changing the approved visual direction. |
+| Medium | The homepage uses the archive's pinned-first `sortPosts()` result for its recent-writing cards and for the fallback featured item when no explicit `featured` post exists. This can surface an older pinned post ahead of newer writing, contrary to the homepage spec's newest-first recent list. | `src/pages/index.astro` derives `featured` and `recent` from `sortPosts()`; `src/lib/content.mjs` prioritizes `pinned` before publication date. | M11 — separate homepage recency selection from archive pinned ordering and add a pinned-old-post regression case. |
+| Deferred | The About page is not yet the adapted legacy first-person biography, and the Gold Price Tracker article does not yet contain the legacy Looker Studio embed. | Current About page and the audit's recorded legacy source details. | M12 — content and case-study refinement. |
+| Deferred | The live appearance has not been compared side by side with the accepted design image, and no full browser responsive/accessibility pass is recorded. | The reference image remains inaccessible to the audit tooling; crawler output cannot verify visual layout or interaction quality. | M10 exit dependency, then M11 implementation/QA. |
+
+### M10/M9 verification boundaries
+
+- Automated source/build checks are now broad: published routes, canonical post URLs, legacy redirects, all published-post discovery entries, archive pagination, taxonomy links, image alternatives, local image assets, and all same-site HTML link/resource references.
+- Portfolio PR #33 adds the last site-wide internal-reference check. It validates generated local files; it does not make external URLs, redirects at the edge, or browser network behavior testable.
+- The source-level audit found no unsupported MDX declarations or unsupported legacy directives in the 13 post files inspected.
+- The homepage is currently crawlable and exposes the approved headline/section sequence. Live access to the Writing archive and MDX/discovery endpoints was intermittent during this review, so those endpoints remain marked for live verification rather than being treated as confirmed from CI alone.
+- The public homepage currently shows the Studio verification entry and both `Project` and `Projects` categories. Their content disposition remains a user decision; no content was changed.
+- The accepted screenshot comparison, Studio browser round-trip, and full mobile/keyboard/screen-reader QA remain open. These cannot be honestly closed by source inspection or CI.
 
 ## Sources of truth
 
