@@ -249,4 +249,4 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 
 - Portfolio PR #59 is merged with CI passed. The public media resolver rejects percent-encoded and multiply encoded dot traversal, encoded slash/backslash separators, and malformed escapes before emitting local asset paths.
 - Studio PR #89 is merged with CI passed. The metadata editor consistently reads and writes canonical Portfolio `coverImage` / `coverAlt` fields when legacy aliases coexist.
-- Studio PR #90 adds matching encoded-path validation at the publishing boundary; its CI result is pending at the time of this audit update.
+- Studio PR #90 is merged with CI passed; its publishing adapter now rejects the same encoded traversal and separator cases before writing cover metadata.
