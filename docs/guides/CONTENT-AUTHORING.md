@@ -48,7 +48,7 @@ The Portfolio supports standard Markdown first. A small compatibility layer also
 
 ### Image grids
 
-Use a grid to group related images. The `columns` value is clamped between one and four; `aspect` accepts a numeric ratio; `fit` accepts `cover` or `contain`.
+Use a grid to group related images. The `columns` value accepts an integer and is clamped between one and four (default `2`); `aspect` accepts a positive numeric ratio (default `16/9`); `fit` accepts `contain`, `cover`, `fill`, `none`, or `scale-down` (default `contain`).
 
 ```md
 :::grid{columns="3" aspect="16/9" fit="cover"}

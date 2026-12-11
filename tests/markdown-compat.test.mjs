@@ -85,6 +85,24 @@ test('clamps grid columns and rejects unsafe aspect and fit values', () => {
   assert.equal(result.data.hProperties.dataAspect, '16/9');
 });
 
+test('uses safe image-grid defaults for invalid columns and zero aspect ratios', () => {
+  for (const columns of ['2.5', 'invalid']) {
+    const result = transform([directive('grid', [paragraph('Image')], { columns })])[0];
+    assert.ok(result.data.hProperties.className.includes('markdown-grid--columns-2'));
+  }
+
+  const clamped = transform([directive('grid', [paragraph('Image')], { columns: '99' })])[0];
+  assert.ok(clamped.data.hProperties.className.includes('markdown-grid--columns-4'));
+
+  for (const aspect of ['0/9', '16/0', '0/0']) {
+    const result = transform([directive('grid', [paragraph('Image')], { aspect })])[0];
+    assert.equal(result.data.hProperties.dataAspect, '16/9');
+  }
+
+  const decimalRatio = transform([directive('grid', [paragraph('Image')], { aspect: '4.5/3' })])[0];
+  assert.equal(decimalRatio.data.hProperties.dataAspect, '4.5/3');
+});
+
 test('supports every documented image fit mode and defaults to contain', () => {
   for (const fit of ['contain', 'cover', 'fill', 'none', 'scale-down']) {
     const result = transform([directive('grid', [paragraph('Image')], { fit })])[0];

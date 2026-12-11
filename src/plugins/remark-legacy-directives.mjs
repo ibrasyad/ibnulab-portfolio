@@ -8,13 +8,14 @@ const CALLOUT_TYPES = new Set(['tip', 'note', 'warning', 'danger']);
 const GRID_FITS = new Set(['contain', 'cover', 'fill', 'none', 'scale-down']);
 
 function gridProperties(attributes = {}) {
-  const parsedColumns = Number.parseInt(attributes.columns ?? '2', 10);
-  const columns = Number.isFinite(parsedColumns)
+  const parsedColumns = Number(attributes.columns ?? '2');
+  const columns = Number.isInteger(parsedColumns)
     ? Math.max(1, Math.min(4, parsedColumns))
     : 2;
   const aspectValue = attributes.aspect ?? '';
-  const aspect = /^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/.test(aspectValue)
-    ? aspectValue.replace(/\s+/g, '')
+  const aspectMatch = aspectValue.match(/^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/);
+  const aspect = aspectMatch && Number(aspectMatch[1]) > 0 && Number(aspectMatch[2]) > 0
+    ? aspectMatch[1] + '/' + aspectMatch[2]
     : '16/9';
   const fit = GRID_FITS.has(attributes.fit) ? attributes.fit : 'contain';
 
