@@ -225,3 +225,9 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - `specs/POST-DETAIL-SPEC.md`
 - `specs/STATIC-PAGES-SPEC.md`
 - `specs/SITE-WIDE-ESSENTIALS-SPEC.md`
+
+
+### Static Pages content contract
+
+- Portfolio PR #55 makes the Contact route render its Markdown source from the Pages collection, matching the existing About route and the accepted static-page specification. The route description also comes from page metadata; configured email/profile links remain in site configuration.
+- A production-output regression test verifies that both About and Contact render their editable Pages content. CI validation is pending.
