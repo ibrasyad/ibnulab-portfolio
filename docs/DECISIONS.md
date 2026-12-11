@@ -347,3 +347,13 @@ For future decisions, use:
 - **Alternatives:** Defer cross-site essentials until after launch, or add hosted search, analytics, and third-party services by default.
 - **Consequences:** The site launches with a complete, privacy-conscious publishing and discovery foundation. Routine library and implementation details remain with the implementation phase, bounded by the accepted specification.
 - **Revisit when:** A concrete product requirement, accessibility review, privacy need, or production measurement justifies changing the baseline.
+
+
+### D-067 — Accepted visual design reference
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Context:** Preserve the visual direction previously presented to and accepted by the site owner.
+- **Decision:** Treat the image linked in `M10-POST-LAUNCH-AUDIT.md` as the accepted visual reference for the Portfolio. Implementations should be reconciled against this reference and the written design specifications; do not introduce a replacement visual direction without an explicit review.
+- **Alternatives:** Reinterpret the site independently from the screenshot or create a new visual direction during post-launch review.
+- **Consequences:** The live-site visual discrepancy is an implementation/verification task, not an invitation to redesign. The reference URL is retained in project documentation. If the external image becomes unavailable, preserve the URL and request a durable copy before claiming pixel-level comparison is complete.
+- **Revisit when:** The owner explicitly approves a revised visual direction.
