@@ -4,7 +4,7 @@ description: "A representative project-style post with an optional cover and ind
 publishedAt: 2026-12-04
 updatedAt: 2026-12-05
 type: project
-category: "Projects"
+category: "Project"
 tags:
   - Making
   - Experiments
