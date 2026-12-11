@@ -45,6 +45,21 @@ function getNextPagePath(html) {
   return null;
 }
 
+function getProductionPathname(value, label) {
+  const url = new URL(value, base.origin);
+  assert.equal(url.origin, base.origin, label + ' must use the production origin.');
+  return url.pathname;
+}
+
+function assertExactUrlSet(name, actualUrls, expectedUrls) {
+  assert.equal(new Set(actualUrls).size, actualUrls.length, name + ' must not contain duplicate post URLs.');
+  assert.deepEqual(
+    [...actualUrls].sort(),
+    [...expectedUrls].sort(),
+    name + ' must contain exactly the published search-index posts.',
+  );
+}
+
 const [home, archive, robots, sitemap, rss, searchIndex] = await Promise.all([
   expectStatus('/'),
   expectStatus('/writing/'),
@@ -78,6 +93,23 @@ while (nextPagePath) {
 }
 
 const archiveHtml = archivePages.join('\n');
+
+const searchUrls = posts.map((post) => getProductionPathname(post.url, 'Search index URL'));
+const archiveRows = [...archiveHtml.matchAll(/<article\b[^>]*\bclass=["']([^"']*\bpost-row\b[^"']*)["'][^>]*>([\s\S]*?)<\/article>/gi)];
+const archiveUrls = archiveRows.map((match) => {
+  const href = match[2].match(/\bhref=["'](\/writing\/[^"']+\/)["']/i)?.[1];
+  assert.ok(href, 'Every production Writing archive row must link to a post.');
+  return getProductionPathname(href, 'Writing archive URL');
+});
+const rssUrls = [...rss.body.matchAll(/<guid\s+isPermaLink=["']true["']>([^<]+)<\/guid>/gi)]
+  .map((match) => getProductionPathname(match[1], 'RSS URL'));
+const sitemapUrls = [...sitemap.body.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/gi)]
+  .map((match) => getProductionPathname(match[1], 'Sitemap URL'))
+  .filter((pathname) => pathname !== '/writing/');
+
+assertExactUrlSet('Writing archive', archiveUrls, searchUrls);
+assertExactUrlSet('RSS', rssUrls, searchUrls);
+assertExactUrlSet('Sitemap', sitemapUrls, searchUrls);
 
 for (const post of posts) {
   assert.ok(post.url, `Search index entry "${post.title}" must include a URL.`);
