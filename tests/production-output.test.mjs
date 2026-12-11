@@ -80,7 +80,7 @@ test('every published post is represented in the archive, search, RSS, sitemap, 
   const posts = JSON.parse(searchIndex);
   const archiveFiles = (await walk(path.join(dist, 'writing')))
     .filter((file) => path.extname(file) === '.html');
-  const archiveHtml = (await Promise.all(archiveFiles.map((file) => readFile(file, 'utf8')))).join('\\n');
+  const archiveHtml = (await Promise.all(archiveFiles.map((file) => readFile(file, 'utf8')))).join('\n');
 
   assert.ok(posts.length > 0, 'Expected at least one published post in the search index');
   assert.ok(archiveFiles.length > 0, 'Expected generated Writing archive pages');
