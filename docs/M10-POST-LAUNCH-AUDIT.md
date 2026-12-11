@@ -99,11 +99,11 @@ The following are existing accepted requirements, not new feature proposals:
 - [ ] Browser-verify Studio Posts, Media, and Publishing still work against Portfolio, including Featured/Pinned save-and-reload.
 - [x] Add CI coverage for Featured/Pinned mapping and independent defaults; verify migrated-post routes, canonical post URLs, legacy redirects, rendered local images, and production discovery consistency.
 - [x] Add a site-wide production-output check for same-site HTML links and local asset references (Portfolio PR #33).
-- [ ] Perform live/browser verification of migrated posts, media loads, redirects, canonical behavior, sitemap, RSS, and search index.
-- [ ] After PR #21 deploys, verify `A small note about curiosity` appears in the Writing archive, its own route, search index, RSS, and sitemap.
-- [ ] Confirm whether `Project` and `Projects` should remain separate archive categories.
-- [ ] Confirm whether the published `testing-new-post` verification entry should remain public or be removed.
-- [ ] Produce a prioritized M11–M13 backlog with evidence, impact, and milestone assignment.
+- [ ] Perform live/browser verification of migrated posts, media loads, redirects, canonical behavior, sitemap, RSS, search index, and the MDX detail route.
+- [x] Verify the published MDX note is represented in the production build's archive, route, search index, RSS, and sitemap (automated coverage; live browser verification remains open).
+- [x] Consolidate `Project` and `Projects` under the canonical `Project` category in content, Studio, and the Portfolio adapter; retain a 301 redirect from the former category URL (Portfolio PRs #74–#76; Studio PR #92).
+- [x] Preserve the published `testing-new-post` entry as the owner's intentional public testbench.
+- [ ] Produce a prioritized M11–M13 backlog with evidence, impact, and milestone assignment, without implementing those milestones ahead of approval.
 
 ## Verification evidence added 2026-12-11
 
@@ -271,3 +271,14 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Next diagnostic: in Cloudflare **Security → Analytics → Events** (or Security Events, depending on dashboard layout), find the Ray ID and inspect the **Service** field. Record the product/rule responsible before changing configuration.
 - Cloudflare's current WAF documentation states that custom-rule Skip can bypass Super Bot Fight Mode, Managed Rules, and rate-limiting phases, but cannot bypass original Bot Fight Mode. Original Bot Fight Mode is outside the Ruleset Engine and has no per-request custom-rule exception. Therefore, a secret-header-based custom Skip exception is only viable if the event identifies a skippable product such as Super Bot Fight Mode; it must not be implemented as a presumed universal fix.
 - No Cloudflare settings, application code, production content, or deployment were changed as part of this diagnosis. Keep the smoke workflow read-only and preserve the existing protection until the exact source is known.
+
+
+## Verification evidence added 2026-12-12
+
+- Portfolio PR #74 normalizes the migrated `Projects` category to `Project`, preserves the intentional public `testing-new-post` testbench, and adds regression coverage.
+- Portfolio PR #75 adds a permanent 301 redirect from `/writing/category/projects/` to `/writing/category/project/` and verifies the redirect in production output and the read-only smoke checker.
+- Studio PR #92 normalizes singular/plural and case variants of the Project category in Studio's taxonomy picker and frontmatter workflow.
+- Portfolio PR #76 applies the same category normalization at the standalone Studio adapter boundary, preserves unrelated categories, and verifies that source frontmatter is not mutated.
+- Portfolio PR #76's merge commit is `121fb9b2c68700908323fa62bb3ca11cdac79b05`; its main-branch CI run #48867365561 completed successfully.
+- The owner inspected Cloudflare Security Events for the production smoke challenge and confirmed `Service: Bot fight mode` with `Action taken: Managed Challenge`. This confirms original Bot Fight Mode as the blocker. Do not propose a custom WAF Skip rule or secret-header bypass for this event; keep production protection unchanged unless the owner explicitly approves a different security approach.
+- No production deployment or Cloudflare configuration change was made.
