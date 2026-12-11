@@ -139,3 +139,19 @@ test('draft-only source text does not leak into generated public files', async (
 
   assert.equal(publicText.includes('This content is intentionally not public.'), false);
 });
+
+test('real Astro output renders legacy callouts and every image in a grid', async () => {
+  const html = await read('writing/testing-new-post/index.html');
+
+  assert.match(html, /class="[^"]*markdown-callout[^"]*markdown-callout--tip/);
+  assert.match(html, /class="[^"]*markdown-callout[^"]*markdown-callout--danger/);
+  assert.ok(html.includes('Lorem ipsum dolor sit amet, consectetur adipiscing elit'));
+
+  const grid = html.match(/<div class="[^"]*markdown-grid[^"]*"[^>]*>([\\s\\S]*?)<\\/div>/);
+  assert.ok(grid, 'Expected the real rendered page to contain a Markdown grid');
+  assert.equal(
+    (grid[1].match(/<img\\b/g) ?? []).length,
+    2,
+    'Expected both Markdown images to be rendered inside the grid',
+  );
+});
