@@ -172,6 +172,8 @@ for (const slug of migratedLegacySlugs) {
   await expectRedirect(`/posts/${slug}/`, `/writing/${slug}/`);
 }
 
+await expectRedirect('/writing/category/projects/', '/writing/category/project/');
+
 await expectStatus('/__ibnulab_production_smoke_missing_route__', 404);
 
 console.log(`All production smoke checks passed for ${posts.length} published posts across ${archivePages.length} archive page(s).`);
