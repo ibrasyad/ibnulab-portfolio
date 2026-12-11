@@ -364,7 +364,7 @@ For future decisions, use:
 - **Context:** The migrated writing archive exposed separate `Project` and `Projects` category filters for otherwise equivalent project-style posts.
 - **Decision:** Use **`Project`** as the single canonical category label. Normalize existing `Projects` category entries to `Project`; do not change post slugs, canonical post URLs, or content as part of this taxonomy cleanup.
 - **Alternatives:** Preserve both labels as separate categories.
-- **Consequences:** Project-style writing appears under one category archive, and the redundant `/writing/category/projects/` route is no longer generated. Production-output tests protect this behavior.
+- **Consequences:** Project-style writing appears under one category archive, and the redundant `/writing/category/projects/` archive is no longer generated. The former category URL remains usable through a permanent 301 redirect to `/writing/category/project/`; production-output and read-only production-smoke tests protect this behavior.
 - **Revisit when:** The owner explicitly chooses a different taxonomy.
 
 ### D-069 — Keep the published Studio testbench
