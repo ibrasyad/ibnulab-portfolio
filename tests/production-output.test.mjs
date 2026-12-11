@@ -365,3 +365,24 @@ test('every rendered local image reference resolves to a production asset', asyn
     );
   }
 });
+
+test('search index, RSS, and sitemap expose the same published post URL set', async () => {
+  const [searchIndex, feed, sitemap] = await Promise.all([
+    read('search-index.json'),
+    read('rss.xml'),
+    read('sitemap.xml'),
+  ]);
+  const indexedUrls = JSON.parse(searchIndex).map((post) => post.url);
+  const rssUrls = [...feed.matchAll(/<guid\s+isPermaLink="true">([^<]+)<\/guid>/g)].map((match) => new URL(match[1]).pathname);
+  const sitemapUrls = [...sitemap.matchAll(/<loc>(https:\/\/ibnulab\.com\/writing\/[^<]*)<\/loc>/g)]
+    .map((match) => new URL(match[1]).pathname)
+    .filter((pathname) => pathname !== '/writing/');
+
+  for (const [name, urls] of [['search index', indexedUrls], ['RSS', rssUrls], ['sitemap', sitemapUrls]]) {
+    assert.equal(new Set(urls).size, urls.length, `Expected ${name} to contain no duplicate post URLs`);
+  }
+
+  const expected = [...indexedUrls].sort();
+  assert.deepEqual([...rssUrls].sort(), expected, 'RSS must contain exactly the published search-index posts');
+  assert.deepEqual([...sitemapUrls].sort(), expected, 'Sitemap must contain exactly the published search-index posts');
+});
