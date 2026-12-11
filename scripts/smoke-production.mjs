@@ -28,7 +28,7 @@ async function expectStatus(path, expectedStatus = 200) {
     })
     .filter(Boolean)
     .join(', ');
-  const diagnosticBody = result.body.replace(/\\s+/g, ' ').slice(0, 240);
+  const diagnosticBody = result.body.replace(/\s+/g, ' ').slice(0, 240);
   assert.equal(
     result.response.status,
     expectedStatus,
