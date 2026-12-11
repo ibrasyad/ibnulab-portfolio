@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleTOC from '../../components/ArticleTOC.astro';
 import ArticleLightbox from '../../components/ArticleLightbox.astro';
 import PostCard from '../../components/PostCard.astro';
-import {getPublishedPosts,sortPosts,getPostSlug,getPostUrl,getRelatedPosts,getReadingTime} from '../../lib/content.mjs';
+import {getPublishedPosts,sortPosts,getPostSlug,getPostUrl,getRelatedPosts,getReadingTime,normalizeTaxonomy} from '../../lib/content.mjs';
 import {getCoverMedia} from '../../lib/media.mjs';
 export async function getStaticPaths(){
  const posts=sortPosts(getPublishedPosts(await getCollection('posts')));
@@ -18,12 +18,12 @@ const newer=posts[index-1], older=posts[index+1];
 const related=getRelatedPosts(posts,post,3), cover=getCoverMedia(post);
 const published=new Date(post.data.publishedAt), updated=post.data.updatedAt?new Date(post.data.updatedAt):null;
 const minutes=getReadingTime(post.body??'');
-const taxonomySlug=value=>value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
 ---
 <BaseLayout title={post.data.title} description={post.data.description} currentPath={getPostUrl(post)} type="article" image={cover?.src} publishedAt={published} updatedAt={updated ?? published}>
 <article class="article">
 <header class="article-header">
-<a class="category" href={`/writing/category/${taxonomySlug(post.data.category)}/`}>{post.data.category}</a>
+<a class="category" href={`/writing/category/${normalizeTaxonomy(post.data.category)}/`}>{post.data.category}</a>
 <h1>{post.data.title}</h1><p class="description">{post.data.description}</p>
 <p class="meta"><time datetime={published.toISOString()}>{published.toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'})}</time><span>·</span>{minutes} min read</p>
 {updated&&updated>published&&<p class="updated">Updated {updated.toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'})}</p>}
@@ -31,7 +31,7 @@ const taxonomySlug=value=>value.normalize('NFKD').toLowerCase().replace(/[^a-z0-
 {cover&&<figure class="cover"><img src={cover.src} alt={cover.alt} fetchpriority="high"/></figure>}
 <div class="body"><ArticleTOC headings={headings}/><Content/></div>
 <ArticleLightbox />
-{post.data.tags?.length>0&&<ul class="tags" aria-label="Tags">{post.data.tags.map(tag=><li><a href={`/writing/tag/${taxonomySlug(tag)}/`}>#{tag}</a></li>)}</ul>}
+{post.data.tags?.length>0&&<ul class="tags" aria-label="Tags">{post.data.tags.map(tag=><li><a href={`/writing/tag/${normalizeTaxonomy(tag)}/`}>#{tag}</a></li>)}</ul>}
 <a class="back" href="/writing/">← Back to writing</a>
 {(newer||older)&&<nav class="neighbors" aria-label="Post navigation">{newer?<a href={getPostUrl(newer)}><span>Newer</span><strong>{newer.data.title}</strong></a>:<span/>}{older?<a class="older" href={getPostUrl(older)}><span>Older</span><strong>{older.data.title}</strong></a>:<span/>}</nav>}
 {related.length>0&&<section class="related"><p>Keep exploring</p><h2>Related writing</h2><div>{related.map(item=><PostCard post={item}/>)}</div></section>}
