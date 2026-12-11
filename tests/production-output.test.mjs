@@ -219,6 +219,27 @@ test('published MDX posts generate routes and appear in production discovery sur
 });
 
 
+test('every rendered image exposes an alt attribute', async () => {
+  const htmlFiles = (await walk(dist)).filter((file) => path.extname(file) === '.html');
+  let imageCount = 0;
+
+  for (const file of htmlFiles) {
+    const html = await readFile(file, 'utf8');
+    const images = html.match(/<img\b[^>]*>/gi) ?? [];
+    imageCount += images.length;
+
+    for (const image of images) {
+      assert.match(
+        image,
+        /\balt=(?:"[^"]*"|'[^']*')/i,
+        `Expected every rendered image in ${path.relative(dist, file)} to include an alt attribute: ${image}`,
+      );
+    }
+  }
+
+  assert.ok(imageCount > 0, 'Expected generated pages to contain rendered images');
+});
+
 test('every rendered local image reference resolves to a production asset', async () => {
   const htmlFiles = (await walk(dist)).filter((file) => path.extname(file) === '.html');
   const imageReferences = [];
