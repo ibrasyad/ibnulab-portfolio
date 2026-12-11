@@ -29,16 +29,37 @@ async function expectStatus(path, expectedStatus = 200) {
   return result;
 }
 
-const [home, archive, robots, sitemap, rss, searchIndex] = await Promise.all([
-  expectStatus('/'),
-  expectStatus('/writing/'),
-  expectStatus('/robots.txt'),
-  expectStatus('/sitemap.xml'),
-  expectStatus('/rss.xml'),
-  expectStatus('/search-index.json'),
-]);
+function getNextPagePath(html) {
+  for (const match of html.matchAll(/<a\\b([^>]*)>/gi)) {
+    const attributes = match[1];
+    const rel = attributes.match(/\\brel=["']([^"']+)["']/i)?.[1]?.split(/\\s+/) ?? [];
+    if (!rel.includes('next')) continue;
 
-assert.match(home.body, /<link[^>]+rel=["']canonical["'][^>]+href=["']https:\/\/ibnulab\.com\//i);
+    const href = attributes.match(/\\bhref=["']([^"']+)["']/i)?.[1];
+    assert.ok(href, 'Writing archive next-page link must include an href.');
+    const url = new URL(href, base.origin);
+    assert.equal(url.origin, base.origin, 'Writing archive pagination must stay on the production origin.');
+    assert.match(url.pathname, /^\\/writing\\/page\\/\\d+\\/$/, 'Writing archive next-page link must use the canonical page route.');
+    return url.pathname;
+  }
+  return null;
+}
+
+const [home, archive, robconst archivePages = [archive.body];
+const visitedArchivePaths = new Set(['/writing/']);
+let nextPagePath = getNextPagePath(archive.body);
+
+while (nextPagePath) {
+  assert.ok(!visitedArchivePaths.has(nextPagePath), `Writing archive pagination loop detected at ${nextPagePath}.`);
+  assert.ok(visitedArchivePaths.size < 100, 'Writing archive pagination exceeded the 100-page safety limit.');
+  visitedArchivePaths.add(nextPagePath);
+  const result = await expectStatus(nextPagePath);
+  archivePages.push(result.body);
+  nextPagePath = getNextPagePath(result.body);
+}
+
+const archiveHtml = archivePages.join('\\n');
+][^>]+href=["']https:\/\/ibnulab\.com\//i);
 assert.match(robots.body, /User-agent:\s*\*/i);
 assert.match(robots.body, /Sitemap:\s*https:\/\//i);
 assert.match(sitemap.body, /https:\/\/ibnulab\.com\//);
@@ -76,4 +97,4 @@ assert.ok(
 
 await expectStatus('/__ibnulab_production_smoke_missing_route__', 404);
 
-console.log(`All production smoke checks passed for ${posts.length} published posts across ${pageCount} archive page(s).`);
+console.log(`All production smoke checks passed for ${posts.length} published posts across ${archivePages.length} archive page(s).`);
