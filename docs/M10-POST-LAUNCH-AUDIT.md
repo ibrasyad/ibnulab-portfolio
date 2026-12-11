@@ -255,3 +255,9 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 ### Studio frontmatter compatibility
 
 - Studio PR #91 is merged with CI passed. The API post-list parser now recognizes UTF-8 BOM-prefixed YAML frontmatter, and the Portfolio adapter preserves the BOM when saving. Regression tests cover both list metadata extraction and save normalization.
+
+
+### Production smoke sitemap scope
+
+- Portfolio PR #62 corrects the read-only production smoke checker to compare only `/writing/<post>/` sitemap entries with the published search index. The sitemap also intentionally contains the homepage, About, Contact, and Writing archive; these static routes must not be treated as post entries.
+- Extractor regression tests cover a realistic mixed sitemap and reject URLs outside the production origin. CI validation is pending.
