@@ -64,7 +64,7 @@ test('clamps grid columns and rejects unsafe aspect and fit values', () => {
   ])[0];
 
   assert.ok(result.data.hProperties.className.includes('markdown-grid--columns-4'));
-  assert.ok(result.data.hProperties.className.includes('markdown-grid--fit-cover'));
+  assert.ok(result.data.hProperties.className.includes('markdown-grid--fit-contain'));
   assert.equal(result.data.hProperties.dataAspect, '16/9');
 });
 
