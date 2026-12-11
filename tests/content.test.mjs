@@ -20,8 +20,8 @@ test('post slugs and URLs come from filenames, not frontmatter', () => {
   assert.equal(getPostSlug('writing/hello-world.md'), 'writing/hello-world');
   assert.equal(getPostSlug('hello-world.mdx'), 'hello-world');
   assert.equal(getPostSlug('learning/index.md'), 'learning');
+  assert.equal(getPostSlug('projects/quiet-project/index.mdx'), 'projects/quiet-project');
   assert.equal(getPostSlug(['projects', 'quiet-project', 'index.md'].join(String.fromCharCode(92))), 'projects/quiet-project');
-  assert.equal(getPostSlug('projects\\\\quiet-project\\\\index.md'), 'projects/quiet-project');
   assert.equal(getPostSlug('index.md'), 'index');
   assert.equal(getPostUrl({ id: 'learning/index.md' }), '/writing/learning/');
   assert.equal(getPostUrl({ id: 'index.md' }), '/writing/index/');
