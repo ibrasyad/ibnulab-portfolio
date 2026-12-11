@@ -78,8 +78,11 @@ test('every published post is represented in the archive, search, RSS, sitemap, 
     read('sitemap.xml'),
   ]);
   const posts = JSON.parse(searchIndex);
-  const archiveFiles = (await walk(path.join(dist, 'writing')))
-    .filter((file) => path.extname(file) === '.html');
+  const archiveFiles = [
+    path.join(dist, 'writing', 'index.html'),
+    ...(await walk(path.join(dist, 'writing', 'page')))
+      .filter((file) => /^\\d+\\/index\\.html$/.test(path.relative(path.join(dist, 'writing', 'page'), file).split(path.sep).join('/'))),
+  ];
   const archiveHtml = (await Promise.all(archiveFiles.map((file) => readFile(file, 'utf8')))).join('\n');
 
   assert.ok(posts.length > 0, 'Expected at least one published post in the search index');
@@ -88,9 +91,11 @@ test('every published post is represented in the archive, search, RSS, sitemap, 
   for (const post of posts) {
     const url = new URL(post.url, 'https://ibnulab.com').href;
     const route = post.url.split('/').filter(Boolean).join('/');
+    const archiveLink = `href="${post.url}"`;
+    const archiveLinkCount = archiveHtml.split(archiveLink).length - 1;
 
     assert.equal(await exists(`${route}/index.html`), true, `Expected a generated route for ${post.title}`);
-    assert.ok(archiveHtml.includes(`href="${post.url}"`), `Expected a Writing archive page to link to ${post.title}`);
+    assert.equal(archiveLinkCount, 1, `Expected exactly one Writing archive link to ${post.title}; found ${archiveLinkCount}`);
     assert.ok(feed.includes(url), `Expected RSS to include ${post.title}`);
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Expected sitemap to include ${post.title}`);
   }
