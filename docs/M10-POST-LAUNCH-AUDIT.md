@@ -108,6 +108,8 @@ The following are existing accepted requirements, not new feature proposals:
 - Studio PR #82 (retired Series/Moments API) and PR #83 (retired UI/modules) are merged; their CI checks passed.
 - Portfolio PR #20 is merged; it aligns adapter metadata warnings and the integration guide with the actual schema. Content/schema tests and the production build passed.
 - Portfolio PR #21 is merged; it enables the official Astro MDX integration and adds production assertions for the published MDX post. CI passed, including the MDX route/discovery checks.
+- Portfolio PR #24 is merged; production output now explicitly verifies that the published MDX post appears in the Writing archive as well as its route, search index, RSS, and sitemap. CI passed.
+- Portfolio PR #25 is merged; production output verifies that the first Writing archive page links to page 2 and that page 2 renders its page indicator and previous-page navigation. CI passed.
 - Portfolio PR #22 is merged; a new production-output regression test scans generated HTML for local `/images/` and `/uploads/` image references and confirms each referenced file exists in `dist/`. The test also handles URL-encoded filenames. CI passed.
 - A source-level audit of all 13 post files found eight local Markdown image references; all eight map to existing files in `public/images/`. This includes the MDX-enabled content and the currently published Studio verification post. This is repository evidence, not a live CDN/browser load check.
 - Portfolio production-output tests enumerate the eight migrated post routes, their canonical URLs, twelve migrated media files, and eight legacy 301 redirects.
