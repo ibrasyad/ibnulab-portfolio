@@ -258,7 +258,7 @@ test('all generated same-site links and asset references resolve in production o
 
     while ((match = attribute.exec(html))) {
       const value = match[2] ?? match[3];
-      if (match[0].startsWith('<link') && /\\brel=["']canonical["']/i.test(match[0])) continue;
+      if (match[0].startsWith('<link') && /\brel=["']canonical["']/i.test(match[0])) continue;
       if (!value || value.startsWith('#') || /^(?:data:|mailto:|tel:|javascript:)/i.test(value)) continue;
 
       let url;
