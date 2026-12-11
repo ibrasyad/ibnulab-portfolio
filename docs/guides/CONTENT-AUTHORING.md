@@ -4,7 +4,7 @@ Posts are the primary content type. Articles, notes, and project write-ups all l
 
 ## Create a post
 
-Create a Markdown file in `src/content/posts/`. The filename determines the public URL; for example, `my-first-note.md` becomes `/writing/my-first-note/`. Do not add a frontmatter slug.
+Create a Markdown or MDX post under `src/content/posts/`. A standalone file such as `my-first-note.md` or a page bundle such as `my-first-note/index.md` determines the public URL `/writing/my-first-note/`. Do not add a frontmatter slug. Studio creates page bundles by default so post-local media can be managed alongside the post; standalone files remain supported when explicitly selected.
 
 Markdown (`.md`) is the default. Use `.mdx` only when a post genuinely needs an imported component or JSX expression.
 
@@ -80,7 +80,7 @@ Unsupported or unclosed directives are left as authored rather than silently del
 
 ## Media
 
-Place public media in `public/images/` and reference it relative to that directory, such as `coverImage: "writing/example.jpg"`. Use `getCoverMedia` to resolve a safe source and its alt text. Unsafe traversal and remote/data URLs are rejected; posts without a valid cover use the shared designed fallback illustration.
+Place public media in `public/images/` and reference it relative to that directory, such as `coverImage: "writing/example.jpg"`. Studio's page-bundle workflow stores post-local media under `public/images/<post-slug>/` and inserts root-relative paths such as `/images/<post-slug>/cover.webp`. Use `getCoverMedia` to resolve a safe source and its alt text. Unsafe traversal and remote/data URLs are rejected; posts without a valid cover use the shared designed fallback illustration.
 
 ## Tests
 

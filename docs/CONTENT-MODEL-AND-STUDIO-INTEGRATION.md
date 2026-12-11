@@ -19,7 +19,7 @@ Projects, case studies, technical write-ups, notes, and articles share one post 
 
 `/writing/<filename-derived-slug>/`
 
-Posts live under `src/content/posts/` as Markdown (`.md`) by default. MDX (`.mdx`) is supported where a post genuinely needs it. Studio may use a page-bundle path such as `src/content/posts/<slug>/index.md`; the filename/path still determines identity.
+Posts live under `src/content/posts/` as Markdown (`.md`) by default. MDX (`.mdx`) is supported where a post genuinely needs it. Studio creates page bundles by default at `src/content/posts/<slug>/index.md` (or `index.mdx` when MDX is selected) so post-local media is available; standalone files such as `src/content/posts/<slug>.md` remain an explicit option. The filename/path still determines identity.
 
 The current Astro schema in `src/content/schema.mjs` is authoritative:
 
