@@ -174,3 +174,34 @@ test('published MDX posts generate routes and appear in production discovery sur
   assert.ok(feed.includes('/writing/a-small-note/'));
   assert.ok(sitemap.includes('/writing/a-small-note/'));
 });
+
+
+test('every rendered local image reference resolves to a production asset', async () => {
+  const htmlFiles = (await walk(dist)).filter((file) => path.extname(file) === '.html');
+  const imageReferences = [];
+
+  for (const file of htmlFiles) {
+    const html = await readFile(file, 'utf8');
+    const imageTag = /<img\\b[^>]*\\bsrc=(?:"([^"]+)"|'([^']+)')/gi;
+    let match;
+
+    while ((match = imageTag.exec(html))) {
+      const source = match[1] ?? match[2];
+      const pathname = new URL(source, 'https://ibnulab.com').pathname;
+      if (!pathname.startsWith('/images/') && !pathname.startsWith('/uploads/')) continue;
+
+      const assetPath = decodeURIComponent(pathname).replace(/^\\/+/, '');
+      imageReferences.push({ file, source, assetPath });
+    }
+  }
+
+  assert.ok(imageReferences.length > 0, 'Expected generated pages to contain local image references');
+
+  for (const reference of imageReferences) {
+    assert.equal(
+      await exists(reference.assetPath),
+      true,
+      `Expected ${reference.source} in ${path.relative(dist, reference.file)} to resolve to dist/${reference.assetPath}`,
+    );
+  }
+});
