@@ -91,6 +91,15 @@ test('every published post is represented in search, RSS, sitemap, and its route
   }
 });
 
+test('migrated MelonEats article image has descriptive alternative text', async () => {
+  const html = await read('writing/2025-10-06-meloneats-recipe-finder/index.html');
+  assert.match(
+    html,
+    /<img\b[^>]*alt="MelonEats - Recipe Finder"[^>]*>/,
+    'Expected the MelonEats image to expose its descriptive alt text',
+  );
+});
+
 test('representative post routes are generated', async () => {
   for (const slug of ['learning-in-public', 'quiet-project']) {
     assert.equal(await exists(`writing/${slug}/index.html`), true, `Expected route for ${slug}`);
