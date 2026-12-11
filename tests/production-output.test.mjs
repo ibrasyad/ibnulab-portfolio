@@ -225,13 +225,13 @@ test('every rendered image exposes an alt attribute', async () => {
 
   for (const file of htmlFiles) {
     const html = await readFile(file, 'utf8');
-    const images = html.match(/<img\\b[^>]*>/gi) ?? [];
+    const images = html.match(/<img\b[^>]*>/gi) ?? [];
     imageCount += images.length;
 
     for (const image of images) {
       assert.match(
         image,
-        /\\balt=(?:"[^"]*"|'[^']*')/i,
+        /\balt=(?:"[^"]*"|'[^']*')/i,
         `Expected every rendered image in ${path.relative(dist, file)} to include an alt attribute: ${image}`,
       );
     }
