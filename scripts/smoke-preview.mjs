@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertPreviewResponseOrigin } from './preview-smoke-utils.mjs';
 
 const rawBaseUrl = process.env.PREVIEW_BASE_URL?.trim();
 assert.ok(rawBaseUrl, 'Set PREVIEW_BASE_URL to the Cloudflare preview URL.');
@@ -17,6 +18,7 @@ async function request(path) {
     signal: AbortSignal.timeout(timeoutMs),
     headers: { 'user-agent': userAgent, accept: 'text/html,application/json,application/xml,text/plain,*/*' },
   });
+  assertPreviewResponseOrigin(response.url, base.origin);
   const body = await response.text();
   return { response, body, url: response.url };
 }
