@@ -13,8 +13,9 @@ function gridProperties(attributes = {}) {
     ? Math.max(1, Math.min(4, parsedColumns))
     : 2;
   const aspectValue = attributes.aspect ?? '';
-  const aspect = /^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/.test(aspectValue)
-    ? aspectValue.replace(/\s+/g, '')
+  const aspectMatch = aspectValue.match(/^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/);
+  const aspect = aspectMatch && Number(aspectMatch[1]) > 0 && Number(aspectMatch[2]) > 0
+    ? aspectMatch[1] + '/' + aspectMatch[2]
     : '16/9';
   const fit = GRID_FITS.has(attributes.fit) ? attributes.fit : 'contain';
 
