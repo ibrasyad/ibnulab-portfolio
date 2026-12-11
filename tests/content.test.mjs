@@ -12,7 +12,7 @@ import {
   getRelatedPosts,
 } from '../src/lib/content.mjs';
 import { getCoverMedia, resolvePublicMediaPath } from '../src/lib/media.mjs';
-import { postSchema } from '../src/content/schema.mjs';
+import { pageSchema, postSchema } from '../src/content/schema.mjs';
 
 const post = (id, data) => ({ id, data: { publishedAt: new Date('2026-12-01'), tags: [], category: 'Notes', ...data } });
 
@@ -94,10 +94,23 @@ test('schema rejects inconsistent dates and missing cover alt text', () => {
     category: 'Learning',
   };
   assert.equal(postSchema.safeParse(base).success, true);
+  assert.equal(postSchema.safeParse({ ...base, publishedAt: undefined }).success, false);
+  assert.equal(postSchema.safeParse({ ...base, draft: true, publishedAt: undefined }).success, true);
+  assert.equal(postSchema.safeParse({ ...base, updatedAt: '2026-12-10' }).success, true);
   assert.equal(postSchema.safeParse({ ...base, updatedAt: '2026-12-09' }).success, false);
   assert.equal(postSchema.safeParse({ ...base, coverImage: 'cover.jpg' }).success, false);
   assert.equal(postSchema.safeParse({ ...base, title: '' }).success, false);
   assert.equal(postSchema.safeParse({ ...base, slug: 'manual-slug' }).success, false);
   assert.equal(postSchema.safeParse({ ...base, legacyStudioField: { retained: true } }).success, true);
   assert.equal(postSchema.safeParse({ ...base, publishedAt: 'not-a-date' }).success, false);
+});
+
+
+test('page schema defaults published pages and rejects unsupported metadata', () => {
+  const base = { title: 'About', description: 'A little about the person behind the site.' };
+  assert.deepEqual(pageSchema.parse(base), { ...base, draft: false });
+  assert.equal(pageSchema.safeParse({ ...base, draft: true }).success, true);
+  assert.equal(pageSchema.safeParse({ ...base, title: '' }).success, false);
+  assert.equal(pageSchema.safeParse({ ...base, updatedAt: 'not-a-date' }).success, false);
+  assert.equal(pageSchema.safeParse({ ...base, legacyField: true }).success, false);
 });
