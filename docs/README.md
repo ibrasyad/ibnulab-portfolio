@@ -12,6 +12,8 @@ This folder is the source of truth for the Ibnulab Website Portfolio's product d
 - [Implementation plan](IMPLEMENTATION-PLAN.md) — milestones, technical baseline, quality gates, and release strategy.
 - [Content model and Studio integration](CONTENT-MODEL-AND-STUDIO-INTEGRATION.md) — portable content contract and optional adapter boundary.
 
+- [M10 post-launch audit](M10-POST-LAUNCH-AUDIT.md) — post-launch findings, accepted design reference, and prioritized milestone boundaries.
+
 ## Feature specifications
 
 - [Homepage](specs/HOMEPAGE-COMPONENT-SPEC.md)
