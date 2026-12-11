@@ -98,7 +98,7 @@ test('article category and tag links resolve to their generated archive routes',
   for (const post of searchIndex) {
     const route = post.url.split('/').filter(Boolean).join('/');
     const html = await read(`${route}/index.html`);
-    for (const match of html.matchAll(/href="(\\/writing\\/(?:category|tag)\\/[^"]+\\/)"/g)) {
+    for (const match of html.matchAll(/href="(\/writing\/(?:category|tag)\/[^"]+\/)"/g)) {
       taxonomyLinks.add(match[1]);
     }
   }
