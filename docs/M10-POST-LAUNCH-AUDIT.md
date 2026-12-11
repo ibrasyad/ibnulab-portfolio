@@ -242,7 +242,7 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 ### Encoded media-path traversal hardening
 
 - Portfolio PR #59 rejects encoded and repeatedly encoded dot-segment traversal, encoded path separators, and malformed percent-encoding in media paths. Ordinary `../` validation alone was insufficient because URL parsing normalizes `%2e%2e` segments.
-- Regression coverage includes mixed-case and partially encoded dot segments, double encoding, encoded slash/backslash, and malformed escapes. CI validation is pending.
+- Regression coverage includes mixed-case and partially encoded dot segments, double encoding, encoded slash/backslash, and malformed escapes. CI passed.
 
 
 ### Cross-project media-path security checks
@@ -260,4 +260,4 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 ### Production smoke sitemap scope
 
 - Portfolio PR #62 corrects the read-only production smoke checker to compare only `/writing/<post>/` sitemap entries with the published search index. The sitemap also intentionally contains the homepage, About, Contact, and Writing archive; these static routes must not be treated as post entries.
-- Extractor regression tests cover a realistic mixed sitemap and reject URLs outside the production origin. CI validation is pending.
+- Extractor regression tests cover a realistic mixed sitemap and reject URLs outside the production origin. PR #62 is merged with CI green; this follow-up adds the test file to the standard `npm test` command so it is actually executed on every CI run.
