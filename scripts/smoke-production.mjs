@@ -69,7 +69,7 @@ const visitedArchivePaths = new Set(['/writing/']);
 let nextPagePath = getNextPagePath(archive.body);
 
 while (nextPagePath) {
-  assert.ok(!visitedArchivePaths.has(nextPagePath), \`Writing archive pagination loop detected at \${nextPagePath}.\`);
+  assert.ok(!visitedArchivePaths.has(nextPagePath), 'Writing archive pagination loop detected at ' + nextPagePath + '.');
   assert.ok(visitedArchivePaths.size < 100, 'Writing archive pagination exceeded the 100-page safety limit.');
   visitedArchivePaths.add(nextPagePath);
   const result = await expectStatus(nextPagePath);
