@@ -443,3 +443,9 @@ test('search index, RSS, and sitemap expose the same published post URL set', as
   assert.deepEqual([...rssUrls].sort(), expected, 'RSS must contain exactly the published search-index posts');
   assert.deepEqual([...sitemapUrls].sort(), expected, 'Sitemap must contain exactly the published search-index posts');
 });
+
+
+test('legacy Projects category URL redirects permanently to the canonical Project archive', async () => {
+  const redirects = await read('_redirects');
+  assert.ok(redirects.includes('/writing/category/projects/ /writing/category/project/ 301'));
+});
