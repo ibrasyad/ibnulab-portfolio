@@ -12,6 +12,8 @@ This folder is the source of truth for the Ibnulab Website Portfolio's product d
 - [Implementation plan](IMPLEMENTATION-PLAN.md) — milestones, technical baseline, quality gates, and release strategy.
 - [Content model and Studio integration](CONTENT-MODEL-AND-STUDIO-INTEGRATION.md) — portable content contract and optional adapter boundary.
 
+- [M10 post-launch audit](M10-POST-LAUNCH-AUDIT.md) — post-launch findings, accepted design reference, and prioritized milestone boundaries.
+
 ## Feature specifications
 
 - [Homepage](specs/HOMEPAGE-COMPONENT-SPEC.md)
@@ -33,4 +35,4 @@ This folder is the source of truth for the Ibnulab Website Portfolio's product d
 - Treat accepted specifications and the decision log as the implementation baseline.
 - Resolve routine implementation details without reopening settled product decisions.
 - Bring meaningful scope, architecture, or user-experience trade-offs back for review.
-- Keep Shirone and Ibnulab Studio as separate projects.
+- Portfolio replaces the legacy Shirone website; do not preserve a dual-site workflow or Shirone-only behavior. Ibnulab Studio remains a separate, optional authoring application.

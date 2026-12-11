@@ -50,7 +50,7 @@ Ibnulab is a content-focused personal website: a warm, editorial home for writin
 
 ## Project boundaries
 
-- **Shirone** remains a separate existing project and is a reference for migration/compatibility only.
+- **Shirone** is the legacy site being replaced by Portfolio. It is a historical source for migration/content verification only, not an active deployment or compatibility target.
 - **Ibnulab Studio** remains a separate authoring/publishing application. Website integration is optional and must use an explicit adapter.
 - The website must remain usable and buildable without Studio.
 
