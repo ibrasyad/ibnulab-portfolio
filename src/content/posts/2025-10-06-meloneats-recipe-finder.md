@@ -34,7 +34,7 @@ I’m excited to share my latest project: a Recipe Finder Tool that helps users 
 
 [You can check them out here!](https://meloneats.streamlit.app/)
 
-![](/images/2025-10-06-meloneats-recipe-finder/cover%20meloneats.png)
+![MelonEats - Recipe Finder](/images/2025-10-06-meloneats-recipe-finder/cover%20meloneats.png)
 
 ## Key Features
 
