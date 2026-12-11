@@ -361,17 +361,17 @@ For future decisions, use:
 ### D-068 — Canonical Project category label
 - **Date:** 2026-12-12
 - **Status:** Accepted
-- **Context:** The migrated writing archive exposed separate \`Project\` and \`Projects\` category filters for otherwise equivalent project-style posts.
-- **Decision:** Use **\`Project\`** as the single canonical category label. Normalize existing \`Projects\` category entries to \`Project\`; do not change post slugs, canonical post URLs, or content as part of this taxonomy cleanup.
+- **Context:** The migrated writing archive exposed separate `Project` and `Projects` category filters for otherwise equivalent project-style posts.
+- **Decision:** Use **`Project`** as the single canonical category label. Normalize existing `Projects` category entries to `Project`; do not change post slugs, canonical post URLs, or content as part of this taxonomy cleanup.
 - **Alternatives:** Preserve both labels as separate categories.
-- **Consequences:** Project-style writing appears under one category archive, and the redundant \`/writing/category/projects/\` route is no longer generated. Production-output tests protect this behavior.
+- **Consequences:** Project-style writing appears under one category archive, and the redundant `/writing/category/projects/` route is no longer generated. Production-output tests protect this behavior.
 - **Revisit when:** The owner explicitly chooses a different taxonomy.
 
 ### D-069 — Keep the published Studio testbench
 - **Date:** 2026-12-12
 - **Status:** Accepted
-- **Context:** The public \`testing-new-post\` entry is a Studio publishing verification post rather than accidental placeholder content.
-- **Decision:** Keep \`testing-new-post\` published as the owner's public testbench. Do not delete it, convert it to a draft, or otherwise hide it without a new owner decision.
+- **Context:** The public `testing-new-post` entry is a Studio publishing verification post rather than accidental placeholder content.
+- **Decision:** Keep `testing-new-post` published as the owner's public testbench. Do not delete it, convert it to a draft, or otherwise hide it without a new owner decision.
 - **Alternatives:** Remove the verification entry or mark it as a draft after testing.
 - **Consequences:** The post remains part of the public Writing collection and discovery surfaces. Production-output tests explicitly protect its route and search-index presence.
 - **Revisit when:** The owner decides the testbench is no longer needed.
