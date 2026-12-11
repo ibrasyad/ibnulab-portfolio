@@ -158,6 +158,10 @@ test('real Astro output renders legacy callouts and every image in a grid', asyn
 
 
 test('published MDX posts generate routes and appear in production discovery surfaces', async () => {
+  const archive = await read('writing/index.html');
+  assert.ok(archive.includes('A small note about curiosity'));
+  assert.ok(archive.includes('/writing/a-small-note/'));
+
   const route = 'writing/a-small-note/index.html';
   assert.equal(await exists(route), true, 'Expected the published MDX post route to exist');
   const html = await read(route);
