@@ -99,4 +99,4 @@ assert.ok(
 
 await expectStatus('/__ibnulab_production_smoke_missing_route__', 404);
 
-console.log(`All production smoke checks passed for ${posts.length} published posts across ${pageCount} archive page(s).`);
+console.log(`All production smoke checks passed for ${posts.length} published posts across ${archivePages.length} archive page(s).`);
