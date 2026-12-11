@@ -243,3 +243,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 
 - Portfolio PR #59 rejects encoded and repeatedly encoded dot-segment traversal, encoded path separators, and malformed percent-encoding in media paths. Ordinary `../` validation alone was insufficient because URL parsing normalizes `%2e%2e` segments.
 - Regression coverage includes mixed-case and partially encoded dot segments, double encoding, encoded slash/backslash, and malformed escapes. CI validation is pending.
+
+
+### Cross-project media-path security checks
+
+- Portfolio PR #59 is merged with CI passed. The public media resolver rejects percent-encoded and multiply encoded dot traversal, encoded slash/backslash separators, and malformed escapes before emitting local asset paths.
+- Studio PR #89 is merged with CI passed. The metadata editor consistently reads and writes canonical Portfolio `coverImage` / `coverAlt` fields when legacy aliases coexist.
+- Studio PR #90 is merged with CI passed; its publishing adapter now rejects the same encoded traversal and separator cases before writing cover metadata.
