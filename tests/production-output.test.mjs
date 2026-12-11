@@ -55,8 +55,13 @@ test('production discovery surfaces exclude drafts and future-dated content', as
   assert.ok(Array.isArray(indexedPosts));
   assert.ok(indexedPosts.length > 0);
   assert.equal(indexedPosts.some((post) => post.title === 'A future draft'), false);
+  assert.equal(indexedPosts.some((post) => post.title === 'A scheduled post'), false);
   assert.equal(feed.includes('A future draft'), false);
+  assert.equal(feed.includes('A scheduled post'), false);
   assert.equal(sitemap.includes('/writing/future-draft/'), false);
+  assert.equal(sitemap.includes('/writing/scheduled-post/'), false);
+  assert.equal((await read('writing/index.html')).includes('A scheduled post'), false);
+  assert.equal(await exists('writing/scheduled-post/index.html'), false);
   assert.ok(robots.includes('User-agent: *'));
   assert.ok(robots.includes('Sitemap: https://'));
 });
