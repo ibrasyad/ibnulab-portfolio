@@ -58,12 +58,12 @@ function transformChildren(nodes = []) {
         ? attributes.aspect.replace(/\s+/g, '')
         : '16/9';
       const fit = GRID_FITS.has(attributes.fit) ? attributes.fit : 'contain';
-      properties.className = ['markdown-grid', \`markdown-grid--columns-\${columns}\`, \`markdown-grid--fit-\${fit}\`];
+      properties.className = ['markdown-grid', 'markdown-grid--columns-' + columns, 'markdown-grid--fit-' + fit];
       properties.dataAspect = aspect;
-      properties.style = \`--grid-aspect: \${aspect}\`;
+      properties.style = '--grid-aspect: ' + aspect;
       properties.dataColumns = String(columns);
     } else {
-      properties.className = ['markdown-callout', \`markdown-callout--\${kind}\`];
+      properties.className = ['markdown-callout', 'markdown-callout--' + kind];
       properties.role = 'note';
     }
 
