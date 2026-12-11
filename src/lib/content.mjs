@@ -22,7 +22,7 @@ export function getPostSlug(id) {
   return String(id ?? '')
     .replaceAll('\\', '/')
     .replace(EXTENSION, '')
-    .replace(/(^|\/)index$/i, '')
+    .replace(/\/index$/i, '')
     .replace(/^\/+|\/+$/g, '');
 }
 
