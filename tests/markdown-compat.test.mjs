@@ -32,17 +32,19 @@ test('converts a legacy image-grid directive into a responsive HTML container', 
   assert.equal(result[0].children.length, 1);
 });
 
-test('converts supported callouts and preserves their Markdown children', () => {
+test('converts tip and danger callouts and preserves their Markdown children', () => {
   const content = paragraph('A useful note.');
-  const result = transform([paragraph(':::warning'), content, paragraph(':::')]);
-
-  assert.equal(result[0].data.hName, 'div');
-  assert.deepEqual(result[0].data.hProperties.className, [
-    'markdown-callout',
-    'markdown-callout--warning',
+  const result = transform([
+    paragraph(':::tip'), content, paragraph(':::'),
+    paragraph(':::danger'), content, paragraph(':::'),
   ]);
+
+  assert.equal(result.length, 2);
+  assert.deepEqual(result[0].data.hProperties.className, ['markdown-callout', 'markdown-callout--tip']);
+  assert.deepEqual(result[1].data.hProperties.className, ['markdown-callout', 'markdown-callout--danger']);
   assert.equal(result[0].data.hProperties.role, 'note');
   assert.equal(result[0].children[0], content);
+  assert.equal(result[1].children[0], content);
 });
 
 test('leaves an unclosed directive untouched instead of dropping content', () => {
@@ -64,4 +66,23 @@ test('clamps grid columns and rejects unsafe aspect and fit values', () => {
   assert.ok(result.data.hProperties.className.includes('markdown-grid--columns-4'));
   assert.ok(result.data.hProperties.className.includes('markdown-grid--fit-cover'));
   assert.equal(result.data.hProperties.dataAspect, '16/9');
+});
+
+
+test('supports every documented image fit mode and defaults to contain', () => {
+  for (const fit of ['contain', 'cover', 'fill', 'none', 'scale-down']) {
+    const result = transform([
+      paragraph(`:::grid{columns="2" fit="${fit}"}`),
+      paragraph('Image'),
+      paragraph(':::'),
+    ])[0];
+    assert.ok(result.data.hProperties.className.includes(`markdown-grid--fit-${fit}`));
+  }
+
+  const defaultResult = transform([
+    paragraph(':::grid{columns="2"}'),
+    paragraph('Image'),
+    paragraph(':::'),
+  ])[0];
+  assert.ok(defaultResult.data.hProperties.className.includes('markdown-grid--fit-contain'));
 });
