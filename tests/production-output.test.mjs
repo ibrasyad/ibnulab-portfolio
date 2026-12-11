@@ -373,8 +373,8 @@ test('search index, RSS, and sitemap expose the same published post URL set', as
     read('sitemap.xml'),
   ]);
   const indexedUrls = JSON.parse(searchIndex).map((post) => post.url);
-  const rssUrls = [...feed.matchAll(/<guid\\s+isPermaLink="true">([^<]+)<\\/guid>/g)].map((match) => new URL(match[1]).pathname);
-  const sitemapUrls = [...sitemap.matchAll(/<loc>(https:\\/\\/ibnulab\\.com\\/writing\\/[^<]*)<\\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  const rssUrls = [...feed.matchAll(/<guid\s+isPermaLink="true">([^<]+)<\/guid>/g)].map((match) => new URL(match[1]).pathname);
+  const sitemapUrls = [...sitemap.matchAll(/<loc>(https:\/\/ibnulab\.com\/writing\/[^<]*)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
 
   for (const [name, urls] of [['search index', indexedUrls], ['RSS', rssUrls], ['sitemap', sitemapUrls]]) {
     assert.equal(new Set(urls).size, urls.length, `Expected ${name} to contain no duplicate post URLs`);
