@@ -83,7 +83,7 @@ test('every published post is represented in search, RSS, sitemap, and its route
 
   for (const post of posts) {
     const url = new URL(post.url, 'https://ibnulab.com').href;
-    const route = post.url.replace(/^\\/+|\\/+$/g, '');
+    const route = post.url.split('/').filter(Boolean).join('/');
 
     assert.equal(await exists(`${route}/index.html`), true, `Expected a generated route for ${post.title}`);
     assert.ok(feed.includes(url), `Expected RSS to include ${post.title}`);
