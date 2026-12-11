@@ -24,7 +24,7 @@ npm --version
 From the repository root:
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -42,8 +42,6 @@ Preview the production build locally with:
 npm run preview
 ```
 
-Once `package-lock.json` is committed, use `npm ci` for clean, reproducible installs (including in CI).
-
 ## 3. Understand the repository
 
 - `src/` — Astro application source.
@@ -59,7 +57,8 @@ Start with the [documentation index](../README.md), then read the project plan, 
 ## 4. Working agreements
 
 - Keep the website implementation and its documentation in this repository.
-- Keep Shirone and Ibnulab Studio as separate projects.
+- Treat Portfolio as the only website and publishing destination; Shirone is retired.
+- Keep Ibnulab Studio optional and independent. Portfolio must build and run without Studio.
 - Treat accepted specifications and the decision log as the implementation baseline.
 - Prefer small, coherent commits grouped by meaningful milestones.
 - Resolve routine implementation details within the accepted direction; raise substantial product, scope, or architecture trade-offs for review.
@@ -67,6 +66,6 @@ Start with the [documentation index](../README.md), then read the project plan, 
 
 ## 5. Current implementation status
 
-M0–M5 are complete and merged. The Astro site includes the shared shell, core page experiences, content contract, site-wide essentials, and optional Studio publishing adapter. M6 is validating the production output, responsive/accessibility behavior, Cloudflare deployment, documentation, and migration/rollback readiness.
+The Shirone-to-Portfolio content migration (M8) is complete. M9 content verification is active, including a live deployment discrepancy where the production archive appears to omit a published MDX post. M10 post-launch review and improvement discovery is also in progress. M11–M13 remain planned; do not implement their scope ahead of the roadmap. Studio is an optional authoring tool that publishes to Portfolio, not a runtime dependency.
 
 For a full release candidate check, follow the [release-readiness guide](RELEASE-READINESS.md). See the [implementation plan](../IMPLEMENTATION-PLAN.md) for milestone scope and exit criteria.
