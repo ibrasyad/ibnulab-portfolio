@@ -12,7 +12,7 @@ Record the post-launch findings and preserve the accepted product/design baselin
 
 The user confirmed that the following image is the visual design direction previously presented and accepted:
 
-- [Accepted Ibnulab visual design reference](https://cdn.discordapp.com/attachments/464981985341997090/1580795346752118934/fac15f35-d680-4291-99bd-c3f40904752f.png?ex=6b1cc5e4&is=6b1b7464&hm=ab0f571da8f6431b933e0311d31c079713d611f19da681965b9d90345d0873e5)
+- [Accepted Ibnulab visual design reference](https://cdn.discordapp.com/attachments/464981985341997090/1580795346752118934/fac15f35-d680-4291-99bd-c3f40904752f.png?ex=6b1cc5e4&is=6b1b7464&hm=ab0f571da8f6431b933e1e0311d31c079713d611f19da681965b9d90345d0873e)
 
 Treat this as an approved reference, not as a prompt to invent a new visual direction. The live site has been reported to look substantially different from the accepted preview. A precise side-by-side comparison remains open until the image can be retrieved reliably.
 
@@ -95,7 +95,7 @@ The following are existing accepted requirements, not new feature proposals:
 - [ ] Record each requirement as implemented and verified, outstanding, or deliberately deferred.
 - [ ] Browser-verify Featured/Pinned independent load, edit, save, and reload in Studio; confirm unrelated legacy frontmatter is preserved.
 - [x] Merge Studio PRs #82 and #83; browser-verify Posts, Media, and Publishing still work against Portfolio.
-- [x] Add CI coverage for Featured/Pinned mapping and independent defaults; verify the migrated-post route, asset, canonical, and legacy-redirect production assertions.
+- [x] Add CI coverage for Featured/Pinned mapping and independent defaults; verify migrated-post routes, assets, canonical URLs, legacy redirects, and all rendered local image references in production output.
 - [ ] Verify migrated posts, assets, redirects, canonical URLs, sitemap, RSS, and search index.
 - [ ] After PR #21 deploys, verify `A small note about curiosity` appears in the Writing archive, its own route, search index, RSS, and sitemap.
 - [ ] Confirm whether `Project` and `Projects` should remain separate archive categories.
@@ -108,6 +108,8 @@ The following are existing accepted requirements, not new feature proposals:
 - Studio PR #82 (retired Series/Moments API) and PR #83 (retired UI/modules) are merged; their CI checks passed.
 - Portfolio PR #20 is merged; it aligns adapter metadata warnings and the integration guide with the actual schema. Content/schema tests and the production build passed.
 - Portfolio PR #21 is merged; it enables the official Astro MDX integration and adds production assertions for the published MDX post. CI passed, including the MDX route/discovery checks.
+- Portfolio PR #22 is merged; a new production-output regression test scans generated HTML for local `/images/` and `/uploads/` image references and confirms each referenced file exists in `dist/`. The test also handles URL-encoded filenames. CI passed.
+- A source-level audit of all 13 post files found eight local Markdown image references; all eight map to existing files in `public/images/`. This includes the MDX-enabled content and the currently published Studio verification post. This is repository evidence, not a live CDN/browser load check.
 - Portfolio production-output tests enumerate the eight migrated post routes, their canonical URLs, twelve migrated media files, and eight legacy 301 redirects.
 - Live spot checks: the homepage exposes the approved headline/supporting line and expected Featured / Recent / About section order; the Writing archive renders 11 published entries across two pages. `Welcome to my world!`, `MelonEats - Recipe Finder`, `Gold Price Tracker`, `Comment System`, `Guest Speaker`, `Customer Growth`, and `Passenger Satisfaction Analysis` load with their expected article structure and navigation. The Passenger Satisfaction article exposes all three analysis images in its grid. The legacy `/posts/2025-10-06-welcome-to-my-world/` URL redirects to the canonical `/writing/` route. These crawler checks do not replace hands-on browser checks for image loading, lightbox interaction, or responsive layout.
 - About content and the Gold Price Tracker Looker Studio embed remain M12 work, not M9/M10 implementation scope.
