@@ -147,10 +147,10 @@ test('real Astro output renders legacy callouts and every image in a grid', asyn
   assert.match(html, /class="[^"]*markdown-callout[^"]*markdown-callout--danger/);
   assert.ok(html.includes('Lorem ipsum dolor sit amet, consectetur adipiscing elit'));
 
-  const grid = html.match(/<div class="[^"]*markdown-grid[^"]*"[^>]*>([\\s\\S]*?)<\\/div>/);
+  const grid = html.match(/<div class="[^"]*markdown-grid[^"]*"[^>]*>([\s\S]*?)<\/div>/);
   assert.ok(grid, 'Expected the real rendered page to contain a Markdown grid');
   assert.equal(
-    (grid[1].match(/<img\\b/g) ?? []).length,
+    (grid[1].match(/<img\b/g) ?? []).length,
     2,
     'Expected both Markdown images to be rendered inside the grid',
   );
