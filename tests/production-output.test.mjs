@@ -95,7 +95,7 @@ test('migrated MelonEats article image has descriptive alternative text', async 
   const html = await read('writing/2025-10-06-meloneats-recipe-finder/index.html');
   assert.match(
     html,
-    /<img\\b[^>]*alt="MelonEats - Recipe Finder"[^>]*>/,
+    /<img\b[^>]*alt="MelonEats - Recipe Finder"[^>]*>/,
     'Expected the MelonEats image to expose its descriptive alt text',
   );
 });
