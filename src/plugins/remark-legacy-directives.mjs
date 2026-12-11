@@ -8,8 +8,8 @@ const CALLOUT_TYPES = new Set(['tip', 'note', 'warning', 'danger']);
 const GRID_FITS = new Set(['contain', 'cover', 'fill', 'none', 'scale-down']);
 
 function gridProperties(attributes = {}) {
-  const parsedColumns = Number.parseInt(attributes.columns ?? '2', 10);
-  const columns = Number.isFinite(parsedColumns)
+  const parsedColumns = Number(attributes.columns ?? '2');
+  const columns = Number.isInteger(parsedColumns)
     ? Math.max(1, Math.min(4, parsedColumns))
     : 2;
   const aspectValue = attributes.aspect ?? '';
