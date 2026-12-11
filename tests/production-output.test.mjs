@@ -71,21 +71,26 @@ test('writing archive pagination generates and links every page', async () => {
   assert.ok(secondPage.includes('rel="prev"'), 'Expected the second archive page to expose a previous-page link');
 });
 
-test('every published post is represented in search, RSS, sitemap, and its route', async () => {
+test('every published post is represented in the archive, search, RSS, sitemap, and its route', async () => {
   const [searchIndex, feed, sitemap] = await Promise.all([
     read('search-index.json'),
     read('rss.xml'),
     read('sitemap.xml'),
   ]);
   const posts = JSON.parse(searchIndex);
+  const archiveFiles = (await walk(path.join(dist, 'writing')))
+    .filter((file) => path.extname(file) === '.html');
+  const archiveHtml = (await Promise.all(archiveFiles.map((file) => readFile(file, 'utf8')))).join('\\n');
 
   assert.ok(posts.length > 0, 'Expected at least one published post in the search index');
+  assert.ok(archiveFiles.length > 0, 'Expected generated Writing archive pages');
 
   for (const post of posts) {
     const url = new URL(post.url, 'https://ibnulab.com').href;
     const route = post.url.split('/').filter(Boolean).join('/');
 
     assert.equal(await exists(`${route}/index.html`), true, `Expected a generated route for ${post.title}`);
+    assert.ok(archiveHtml.includes(`href="${post.url}"`), `Expected a Writing archive page to link to ${post.title}`);
     assert.ok(feed.includes(url), `Expected RSS to include ${post.title}`);
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Expected sitemap to include ${post.title}`);
   }
