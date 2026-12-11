@@ -6,7 +6,7 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 |---|---|---|
 | M8 | Content migration — Shirone → Portfolio | Complete |
 | M9 | Content verification — posts, assets, URLs, Studio compatibility | In progress |
-| M10 | Post-launch review and improvement discovery | Planned |
+| M10 | Post-launch review and improvement discovery | In progress |
 | M11 | High-impact UX and design improvements | Planned |
 | M12 | Content, case studies, and portfolio refinement | Planned |
 | M13 | Performance, SEO, and discoverability | Planned |
@@ -37,6 +37,8 @@ Identify actual defects first, then fix them within M9. This milestone is verifi
 **Exit criteria:** Migrated posts render correctly; all referenced assets resolve; legacy URLs and discovery surfaces behave correctly; representative Studio publishing succeeds; automated and browser regression checks pass.
 
 ## M10 — Post-launch review and improvement discovery
+
+See [M10 post-launch audit](M10-POST-LAUNCH-AUDIT.md) for the reconciled findings, accepted design reference, open checklist, and milestone dispositions.
 
 **Outcome:** Gather evidence from the live site and identify the most valuable next improvements.
 
