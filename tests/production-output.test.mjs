@@ -223,6 +223,7 @@ test('draft-only source text does not leak into generated public files', async (
   }))).join('\n');
 
   assert.equal(publicText.includes('This content is intentionally not public.'), false);
+  assert.equal(publicText.includes('SCHEDULED_POST_PRIVATE_SENTINEL'), false);
 });
 
 test('real Astro output renders legacy callouts and every image in a grid', async () => {
