@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { extractPostSitemapPaths } from './production-smoke-utils.mjs';
 
 const base = new URL('https://ibnulab.com');
 const userAgent = 'IbnulabPortfolioProductionSmoke/1.0';
@@ -133,9 +134,7 @@ const archiveUrls = archiveRows.map((match) => {
 });
 const rssUrls = [...rss.body.matchAll(/<guid\s+isPermaLink=["']true["']>([^<]+)<\/guid>/gi)]
   .map((match) => getProductionPathname(match[1], 'RSS URL'));
-const sitemapUrls = [...sitemap.body.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/gi)]
-  .map((match) => getProductionPathname(match[1], 'Sitemap URL'))
-  .filter((pathname) => pathname !== '/writing/');
+const sitemapUrls = extractPostSitemapPaths(sitemap.body, base.origin);
 
 assertExactUrlSet('Writing archive', archiveUrls, searchUrls);
 assertExactUrlSet('RSS', rssUrls, searchUrls);
