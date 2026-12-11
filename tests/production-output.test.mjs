@@ -253,7 +253,7 @@ test('all generated same-site links and asset references resolve in production o
         ? `/${relativeFile.slice(0, -'index.html'.length)}`
         : `/${relativeFile}`;
     const html = await readFile(file, 'utf8');
-    const attribute = /<(?:a|link|script|img|source)\\b[^>]*?\\b(href|src)=(?:"([^"]+)"|'([^']+)')[^>]*>/gi;
+    const attribute = /<(?:a|link|script|img|source)\b[^>]*?\b(href|src)=(?:"([^"]+)"|'([^']+)')[^>]*>/gi;
     let match;
 
     while ((match = attribute.exec(html))) {
@@ -274,7 +274,7 @@ test('all generated same-site links and asset references resolve in production o
       } catch {
         assert.fail(`Invalid URL encoding in "${value}" in dist/${relativeFile}`);
       }
-      let target = pathname.replace(/^\\/+/, '');
+      let target = pathname.replace(/^\/+/, '');
       if (!target || target.endsWith('/')) target += 'index.html';
       else if (!path.posix.extname(target)) target += '/index.html';
 
