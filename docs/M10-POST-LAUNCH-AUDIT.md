@@ -209,7 +209,7 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 
 ### Milestone exit snapshot
 
-- **M9:** Automated source/build verification is substantially covered, including exact discovery-set consistency and independent draft/scheduled-content exclusion, but live verification has found a published-MDX discrepancy (11 live archive entries versus 12 published source posts). Studio browser verification and the accepted category normalization is now covered by production-output tests. M9 is not closed.
+- **M9:** Automated source/build verification is substantially covered, including exact discovery-set consistency and independent draft/scheduled-content exclusion, but live verification has found a published-MDX discrepancy (11 live archive entries versus 12 published source posts). Studio browser verification remains open; the accepted category normalization is covered by production-output tests. M9 is not closed.
 - **M10:** Source-level specification comparison and a prioritized draft backlog are recorded. The accepted-reference visual comparison and hands-on review remain open, so M10 is not closed.
 - **M11–M13:** Findings are assigned and prioritized only. No implementation from these milestones is authorized by this audit update.
 
