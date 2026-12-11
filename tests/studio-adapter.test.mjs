@@ -94,6 +94,25 @@ test('reports but does not mutate or discard unknown frontmatter fields', () => 
   assert.match(result.warnings.join(' '), /preserved in source/);
 });
 
+test('reports unsupported metadata without mutating the source frontmatter', () => {
+  const frontmatter = {
+    title: 'Legacy metadata',
+    published: '2026-12-01',
+    category: 'Notes',
+    lang: 'en',
+    toc: true,
+    relatedPosts: [],
+    series: 'old-series',
+    seriesOrder: 2,
+  };
+  const result = adaptStudioPost({ frontmatter, body: 'Body' });
+  assert.equal(result.success, true);
+  assert.deepEqual(result.unknownFields, ['lang', 'toc', 'relatedPosts', 'series', 'seriesOrder']);
+  assert.match(result.warnings.join(' '), /preserved in source but not consumed/);
+  assert.equal(frontmatter.series, 'old-series');
+  assert.equal(frontmatter.toc, true);
+});
+
 test('rejects unsafe or unsupported source paths', () => {
   const result = adaptStudioPost({
     sourcePath: 'src/content/posts/../private.md',
