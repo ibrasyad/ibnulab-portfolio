@@ -146,6 +146,18 @@ test('migrated MelonEats article image has descriptive alternative text', async 
   );
 });
 
+test('About and Contact routes render their editable Pages collection content', async () => {
+  const [about, contact] = await Promise.all([
+    read('about/index.html'),
+    read('contact/index.html'),
+  ]);
+
+  assert.ok(about.includes('I have always been the kind of person who learns by following curiosity.'));
+  assert.ok(contact.includes('happy to hear from you'));
+  assert.ok(contact.includes('a question, an idea to exchange'));
+  assert.ok(!contact.includes('Have a question, an idea to share, or just want to say hello?'));
+});
+
 test('representative post routes are generated', async () => {
   for (const slug of ['learning-in-public', 'quiet-project']) {
     assert.equal(await exists(`writing/${slug}/index.html`), true, `Expected route for ${slug}`);

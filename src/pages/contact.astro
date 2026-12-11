@@ -1,10 +1,13 @@
 ---
+import {getCollection,render} from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {siteConfig} from '../config/site';
+const page=(await getCollection('pages')).find(item=>item.id==='contact'&&!item.data.draft);
+const {Content}=await render(page);
 const contact=siteConfig.contact;
 ---
-<BaseLayout title="Contact" description="Get in touch." currentPath="/contact/">
-<section class="contact"><p>Say hello</p><h1>Contact</h1><div class="intro">Have a question, an idea to share, or just want to say hello? I'd be glad to hear from you.</div>
+<BaseLayout title="Contact" description={page.data.description} currentPath="/contact/">
+<section class="contact"><p>Say hello</p><h1>Contact</h1><div class="intro"><Content/></div>
 {contact.email&&<a class="email" href={`mailto:${contact.email}`}>{contact.email} ↗</a>}
 {contact.links.length>0&&<nav aria-label="Other ways to connect">{contact.links.map(link=><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</nav>}
 {!contact.email&&!contact.links.length&&<div class="note">Public contact details haven't been added yet. Please check back later.</div>}
