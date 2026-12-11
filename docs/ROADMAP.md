@@ -24,6 +24,8 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 
 ## M9 — Content verification
 
+**Current checkpoint (2026-12-11):** Production CI now covers the migrated content/discovery contract, local image and same-site references, and Studio metadata/image-grid compatibility. The remaining exit dependencies are hands-on Studio browser verification and the two owner content decisions listed in the M10 audit. Do not mark M9 complete yet.
+
 **Outcome:** Establish that migrated content and existing publishing workflows work correctly on the Portfolio.
 
 1. **Posts and metadata:** Verify all migrated articles, titles, descriptions, publication/update dates, slugs, categories, tags, and rendering.
@@ -37,6 +39,8 @@ Identify actual defects first, then fix them within M9. This milestone is verifi
 **Exit criteria:** Migrated posts render correctly; all referenced assets resolve; legacy URLs and discovery surfaces behave correctly; representative Studio publishing succeeds; automated and browser regression checks pass.
 
 ## M10 — Post-launch review and improvement discovery
+
+**Current checkpoint (2026-12-11):** The source-level comparison against the accepted specifications and a prioritized draft backlog are recorded in `M10-POST-LAUNCH-AUDIT.md`. The accepted screenshot comparison and hands-on responsive/accessibility review remain open; M10 is still in progress.
 
 See [M10 post-launch audit](M10-POST-LAUNCH-AUDIT.md) for the reconciled findings, accepted design reference, open checklist, and milestone dispositions.
 
