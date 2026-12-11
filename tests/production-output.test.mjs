@@ -239,6 +239,61 @@ test('published MDX posts generate routes and appear in production discovery sur
 });
 
 
+test('all generated same-site links and asset references resolve in production output', async () => {
+  const files = await walk(dist);
+  const filePaths = new Set(files.map((file) => path.relative(dist, file).split(path.sep).join('/')));
+  const htmlFiles = files.filter((file) => path.extname(file) === '.html');
+  const references = [];
+
+  for (const file of htmlFiles) {
+    const relativeFile = path.relative(dist, file).split(path.sep).join('/');
+    const pagePath = relativeFile === 'index.html'
+      ? '/'
+      : relativeFile.endsWith('/index.html')
+        ? `/${relativeFile.slice(0, -'index.html'.length)}`
+        : `/${relativeFile}`;
+    const html = await readFile(file, 'utf8');
+    const attribute = /<(?:a|link|script|img|source)\b[^>]*?\b(href|src)=(?:"([^"]+)"|'([^']+)')[^>]*>/gi;
+    let match;
+
+    while ((match = attribute.exec(html))) {
+      const value = match[2] ?? match[3];
+      if (match[0].startsWith('<link') && /\brel=["']canonical["']/i.test(match[0])) continue;
+      if (!value || value.startsWith('#') || /^(?:data:|mailto:|tel:|javascript:)/i.test(value)) continue;
+
+      let url;
+      try {
+        url = new URL(value, `https://ibnulab.com${pagePath}`);
+      } catch {
+        assert.fail(`Invalid URL "${value}" in dist/${relativeFile}`);
+      }
+      if (url.origin !== 'https://ibnulab.com') continue;
+
+      let pathname;
+      try {
+        pathname = decodeURIComponent(url.pathname);
+      } catch {
+        assert.fail(`Invalid URL encoding in "${value}" in dist/${relativeFile}`);
+      }
+      let target = pathname.replace(/^\/+/, '');
+      if (!target || target.endsWith('/')) target += 'index.html';
+      else if (!path.posix.extname(target)) target += '/index.html';
+
+      references.push({ source: value, page: relativeFile, target });
+    }
+  }
+
+  assert.ok(references.length > 0, 'Expected generated HTML to contain same-site links or asset references');
+
+  for (const reference of references) {
+    assert.equal(
+      filePaths.has(reference.target),
+      true,
+      `Expected "${reference.source}" in dist/${reference.page} to resolve to dist/${reference.target}`,
+    );
+  }
+});
+
 test('every rendered image exposes an alt attribute', async () => {
   const htmlFiles = (await walk(dist)).filter((file) => path.extname(file) === '.html');
   let imageCount = 0;
