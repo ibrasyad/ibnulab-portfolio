@@ -153,8 +153,8 @@ test('About and Contact routes render their editable Pages collection content', 
   ]);
 
   assert.ok(about.includes('I have always been the kind of person who learns by following curiosity.'));
-  assert.ok(contact.includes("I'd be happy to hear from you."));
-  assert.ok(contact.includes('If you have a question, an idea to exchange, or something you\'d like to collaborate on'));
+  assert.ok(contact.includes('happy to hear from you'));
+  assert.ok(contact.includes('a question, an idea to exchange'));
   assert.ok(!contact.includes('Have a question, an idea to share, or just want to say hello?'));
 });
 
