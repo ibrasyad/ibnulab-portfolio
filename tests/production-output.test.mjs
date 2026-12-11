@@ -381,7 +381,7 @@ test('Writing archive pages expose exactly the published search-index post URL s
       .map((file) => path.relative(dist, file).split(path.sep).join('/')),
   ];
   const archiveHtml = (await Promise.all(archiveFiles.map(read))).join('\n');
-  const archiveRows = [...archiveHtml.matchAll(/<article class="post-row">([\s\S]*?)<\/article>/g)];
+  const archiveRows = [...archiveHtml.matchAll(/<article\b[^>]*class="[^"]*post-row[^"]*"[^>]*>([\s\S]*?)<\/article>/g)];
   const archiveUrls = archiveRows.map((match) => {
     const link = match[1].match(/href="(\/writing\/[^"]+\/)"/);
     assert.ok(link, 'Every Writing archive row must link to a post');
