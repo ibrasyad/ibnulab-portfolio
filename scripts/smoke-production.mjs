@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { extractPostSitemapPaths } from './production-smoke-utils.mjs';
+import { assertResponseOrigin } from './production-smoke-origin-utils.mjs';
 
 const base = new URL('https://ibnulab.com');
 const userAgent = 'IbnulabPortfolioProductionSmoke/1.0';
@@ -15,6 +16,7 @@ async function request(path) {
       accept: 'text/html,application/json,application/xml,text/plain,*/*',
     },
   });
+  assertResponseOrigin(response.url, base.origin);
   const body = await response.text();
   return { response, body, url: response.url };
 }
