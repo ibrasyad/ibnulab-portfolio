@@ -91,6 +91,26 @@ test('every published post is represented in search, RSS, sitemap, and its route
   }
 });
 
+test('article category and tag links resolve to their generated archive routes', async () => {
+  const searchIndex = JSON.parse(await read('search-index.json'));
+  const taxonomyLinks = new Set();
+
+  for (const post of searchIndex) {
+    const route = post.url.split('/').filter(Boolean).join('/');
+    const html = await read(`${route}/index.html`);
+    for (const match of html.matchAll(/href="(\\/writing\\/(?:category|tag)\\/[^"]+\\/)"/g)) {
+      taxonomyLinks.add(match[1]);
+    }
+  }
+
+  assert.ok(taxonomyLinks.size > 0, 'Expected published articles to link to taxonomy archives');
+
+  for (const url of taxonomyLinks) {
+    const route = url.split('/').filter(Boolean).join('/');
+    assert.equal(await exists(`${route}/index.html`), true, `Expected taxonomy link ${url} to resolve`);
+  }
+});
+
 test('migrated MelonEats article image has descriptive alternative text', async () => {
   const html = await read('writing/2025-10-06-meloneats-recipe-finder/index.html');
   assert.match(
