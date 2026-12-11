@@ -372,6 +372,27 @@ test('every rendered local image reference resolves to a production asset', asyn
   }
 });
 
+test('Writing archive pages expose exactly the published search-index post URL set', async () => {
+  const indexedUrls = JSON.parse(await read('search-index.json')).map((post) => post.url);
+  const archiveFiles = [
+    'writing/index.html',
+    ...(await walk(path.join(dist, 'writing', 'page')))
+      .filter((file) => /^\\d+\\/index\\.html$/.test(path.relative(path.join(dist, 'writing', 'page'), file).split(path.sep).join('/')))
+      .map((file) => path.relative(dist, file).split(path.sep).join('/')),
+  ];
+  const archiveHtml = (await Promise.all(archiveFiles.map(read))).join('\\n');
+  const archiveUrls = [...archiveHtml.matchAll(/href="(\\/writing\\/[^"]+\\/)"/g)]
+    .map((match) => match[1])
+    .filter((url) => !/^\\/writing\\/(?:category|tag|page)\\//.test(url));
+
+  assert.equal(new Set(archiveUrls).size, archiveUrls.length, 'Writing archive pages must not duplicate post links');
+  assert.deepEqual(
+    [...archiveUrls].sort(),
+    [...indexedUrls].sort(),
+    'Writing archive pages must contain exactly the published search-index posts',
+  );
+});
+
 test('search index, RSS, and sitemap expose the same published post URL set', async () => {
   const [searchIndex, feed, sitemap] = await Promise.all([
     read('search-index.json'),
