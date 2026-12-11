@@ -231,3 +231,9 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 
 - Portfolio PR #55 is merged; the Contact route now renders its Markdown source from the Pages collection, matching the existing About route and the accepted static-page specification. The route description also comes from page metadata; configured email/profile links remain in site configuration. CI passed.
 - A production-output regression test verifies that both About and Contact render their editable Pages content.
+
+
+### Page-bundle URL edge cases
+
+- Portfolio PR #57 corrects filename-derived slug handling so only a nested `index.md`/`index.mdx` is treated as a page-bundle entry point. A root-level `index.md` now maps to `/writing/index/` instead of colliding with the Writing archive root.
+- Regression tests cover nested bundles, MDX bundles, Windows-style separators, and the root-level `index.md` edge case. CI validation is pending.
