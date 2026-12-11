@@ -71,6 +71,26 @@ test('writing archive pagination generates and links every page', async () => {
   assert.ok(secondPage.includes('rel="prev"'), 'Expected the second archive page to expose a previous-page link');
 });
 
+test('every published post is represented in search, RSS, sitemap, and its route', async () => {
+  const [searchIndex, feed, sitemap] = await Promise.all([
+    read('search-index.json'),
+    read('rss.xml'),
+    read('sitemap.xml'),
+  ]);
+  const posts = JSON.parse(searchIndex);
+
+  assert.ok(posts.length > 0, 'Expected at least one published post in the search index');
+
+  for (const post of posts) {
+    const url = new URL(post.url, 'https://ibnulab.com').href;
+    const route = post.url.replace(/^\\/+|\\/+$/g, '');
+
+    assert.equal(await exists(`${route}/index.html`), true, `Expected a generated route for ${post.title}`);
+    assert.ok(feed.includes(url), `Expected RSS to include ${post.title}`);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Expected sitemap to include ${post.title}`);
+  }
+});
+
 test('representative post routes are generated', async () => {
   for (const slug of ['learning-in-public', 'quiet-project']) {
     assert.equal(await exists(`writing/${slug}/index.html`), true, `Expected route for ${slug}`);
