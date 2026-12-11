@@ -39,8 +39,8 @@ The current About page content is a short generic introduction and does not yet 
 | Branding | The header currently uses a Unicode `✳` glyph as its symbol; the shared base layout does not declare a favicon/touch icon. No finalized logo artwork is present. The wordmark direction is recorded; the organic hand-drawn symbol is a preference, not finalized artwork. | M11: finalize symbol, horizontal wordmark, favicon, and required formats against the accepted visual reference. |
 | About page | The migrated site is missing the previous About content. The source biography exists in the legacy Shirone repository, but its old formatting should not be copied wholesale. | M12: rewrite/adapt into the accepted first-person, conversational About structure in `STATIC-PAGES-SPEC.md`; preserve factual experience and measurable outcomes. |
 | Gold Price Tracker dashboard | The legacy `/dashboard/` route was a Looker Studio embed associated with [Gold Price Tracker](https://ibnulab.com/writing/2025-11-20-gold-price-tracker/). | M12: place the responsive embed in the article rather than recreate a standalone dashboard route. Include an accessible title, direct-open link, and graceful fallback. |
-| Studio frontmatter | Studio's frontmatter editor does not currently expose `featured`. Portfolio also supports `pinned`; these are separate Boolean fields with different behavior. | M9: expose both fields in Studio and verify load/edit/save/frontmatter round-trip. |
-| Studio scope drift | Studio's living project plan still documents Series and Moments management and Shirone-specific syntax milestones, while Portfolio's current Astro content collections are only `posts` and `pages`. Studio's repository-level instructions also still tell agents to preserve Sveltia CMS in Shirone, contradicting its Portfolio-only README and project plan. | M9: audit Studio UI/API against the Portfolio schema; remove or retire unsupported Shirone/Series/Moments workflows and stale instructions rather than carrying them forward. Preserve only authoring features Portfolio actually supports. |
+| Studio frontmatter | Studio now exposes `featured` and `pinned` as separate editable Boolean fields. PR #80 is merged; unit/API coverage verifies independent values and defaults. Browser save/reload verification remains outstanding. | M9: complete the browser round-trip check for both fields, including preservation of unrelated legacy frontmatter. |
+| Studio scope drift | Studio's current product instructions target Portfolio only. Retired Series/Moments API cleanup is in PR #82 and UI/module cleanup is in PR #83; both CI runs passed, but both PRs remain open. | M9: merge the cleanup PRs, then browser-check Posts, Media, Publishing, and the Portfolio metadata workflow. Preserve only authoring features Portfolio actually supports. |
 | Social preview | The Discord share test for [Welcome to My World](https://ibnulab.com/writing/2025-10-06-welcome-to-my-world/) displayed the correct preview. | Verified by user report. Retain representative social-preview checks in regression QA. |
 | Live visual fidelity | The live website has been reported to differ significantly from the accepted preview. | M10 audit / M11 implementation: compare header, hero, typography, colors, spacing, content widths, archive, article, and responsive behavior against the accepted reference and written specs. Do not guess at the screenshot details while the image is inaccessible. |
 | Shirone dependency | Shirone is no longer an active implementation target; Portfolio replaces the old site. | Do not preserve Shirone-only behavior or maintain a dual-site compatibility requirement. Use Shirone only as a historical source for migration/content verification when needed. |
@@ -90,9 +90,19 @@ The following are existing accepted requirements, not new feature proposals:
 - [ ] Retrieve/inspect the accepted design image and complete a side-by-side comparison with the live site.
 - [ ] Audit homepage, writing archive, post detail, About, Contact, navigation, footer, and 404 against their accepted specs.
 - [ ] Record each requirement as implemented and verified, outstanding, or deliberately deferred.
-- [ ] Confirm remaining M9 Studio frontmatter and publishing workflow gaps are fixed and tested.
+- [ ] Browser-verify Featured/Pinned independent load, edit, save, and reload in Studio; confirm unrelated legacy frontmatter is preserved.
+- [ ] Merge Studio PRs #82 and #83, then verify Posts, Media, and Publishing still work against Portfolio.
+- [x] Add CI coverage for Featured/Pinned mapping and independent defaults; verify the migrated-post route, asset, canonical, and legacy-redirect production assertions.
 - [ ] Verify migrated posts, assets, redirects, canonical URLs, sitemap, RSS, and search index.
 - [ ] Produce a prioritized M11–M13 backlog with evidence, impact, and milestone assignment.
+
+## Verification evidence added 2026-12-11
+
+- Studio PR #80 (Featured/Pinned metadata) is merged; Worker API and frontmatter tests cover independent values.
+- Studio PR #82 (retired Series/Moments API) and PR #83 (retired UI/modules) have passing CI and remain open pending merge.
+- Portfolio production-output tests enumerate the eight migrated post routes, their canonical URLs, twelve migrated media files, and eight legacy 301 redirects.
+- Live spot check: `https://ibnulab.com/writing/2025-10-06-welcome-to-my-world/` renders; its legacy `/posts/` URL redirects to the canonical `/writing/` route. This is a representative spot check, not a complete browser audit.
+- About content and the Gold Price Tracker Looker Studio embed remain M12 work, not M9/M10 implementation scope.
 
 ## Sources of truth
 
