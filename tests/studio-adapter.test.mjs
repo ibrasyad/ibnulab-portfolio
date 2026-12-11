@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { adaptStudioPost } from '../src/lib/studio-adapter.mjs';
 import { postSchema } from '../src/content/schema.mjs';
 
-test('maps Shirone and Studio fields to the portfolio post schema', () => {
+test('maps legacy source aliases and Studio fields to the Portfolio post schema', () => {
   const result = adaptStudioPost({
     sourcePath: 'src/content/posts/learning/index.md',
     frontmatter: {
