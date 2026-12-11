@@ -235,5 +235,5 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 
 ### Page-bundle URL edge cases
 
-- Portfolio PR #57 corrects filename-derived slug handling so only a nested `index.md`/`index.mdx` is treated as a page-bundle entry point. A root-level `index.md` now maps to `/writing/index/` instead of colliding with the Writing archive root.
-- Regression tests cover nested bundles, MDX bundles, Windows-style separators, and the root-level `index.md` edge case. CI validation is pending.
+- Portfolio PR #57 is merged; filename-derived slug handling now treats only a nested `index.md`/`index.mdx` as a page-bundle entry point. A root-level `index.md` maps to `/writing/index/` instead of colliding with the Writing archive root.
+- Regression tests cover nested bundles, MDX bundles, Windows-style separators, and the root-level `index.md` edge case. CI passed.
