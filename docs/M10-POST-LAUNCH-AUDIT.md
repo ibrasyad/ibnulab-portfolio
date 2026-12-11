@@ -105,7 +105,7 @@ The following are existing accepted requirements, not new feature proposals:
 - Studio PR #80 (Featured/Pinned metadata) is merged; Worker API and frontmatter tests cover independent values.
 - Studio PR #82 (retired Series/Moments API) and PR #83 (retired UI/modules) have passing CI and remain open pending merge.
 - Portfolio production-output tests enumerate the eight migrated post routes, their canonical URLs, twelve migrated media files, and eight legacy 301 redirects.
-- Live spot check: `https://ibnulab.com/writing/2025-10-06-welcome-to-my-world/` renders; its legacy `/posts/` URL redirects to the canonical `/writing/` route. This is a representative spot check, not a complete browser audit.
+- Live spot checks: the Writing archive renders 11 published entries across two pages; `Welcome to my world!`, `MelonEats - Recipe Finder`, `Gold Price Tracker`, `Comment System`, `Guest Speaker`, `Customer Growth`, and `Passenger Satisfaction Analysis` load with their expected article structure and navigation. The Passenger Satisfaction article exposes all three analysis images in its grid. The legacy `/posts/2025-10-06-welcome-to-my-world/` URL redirects to the canonical `/writing/` route. These crawler checks do not replace hands-on browser checks for image loading, lightbox interaction, or responsive layout.
 - About content and the Gold Price Tracker Looker Studio embed remain M12 work, not M9/M10 implementation scope.
 
 ## Sources of truth
