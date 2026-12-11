@@ -21,10 +21,19 @@ async function request(path) {
 
 async function expectStatus(path, expectedStatus = 200) {
   const result = await request(path);
+  const diagnosticHeaders = ['server', 'cf-ray', 'cf-mitigated', 'content-type']
+    .map((name) => {
+      const value = result.response.headers.get(name);
+      return value ? name + '=' + value : null;
+    })
+    .filter(Boolean)
+    .join(', ');
+  const diagnosticBody = result.body.replace(/\\s+/g, ' ').slice(0, 240);
   assert.equal(
     result.response.status,
     expectedStatus,
-    `${path}: expected HTTP ${expectedStatus}, received ${result.response.status} (${result.url})`,
+    path + ': expected HTTP ' + expectedStatus + ', received ' + result.response.status + ' (' + result.url + '). '
+      + 'Response headers: ' + (diagnosticHeaders || 'none') + '. Body excerpt: ' + (diagnosticBody || '[empty]'),
   );
   console.log(`PASS ${expectedStatus} ${path}`);
   return result;
@@ -91,14 +100,13 @@ function assertExactUrlSet(name, actualUrls, expectedUrls) {
   );
 }
 
-const [home, archive, robots, sitemap, rss, searchIndex] = await Promise.all([
-  expectStatus('/'),
-  expectStatus('/writing/'),
-  expectStatus('/robots.txt'),
-  expectStatus('/sitemap.xml'),
-  expectStatus('/rss.xml'),
-  expectStatus('/search-index.json'),
-]);
+// Keep the initial requests sequential to avoid burst-triggered edge controls.
+const home = await expectStatus('/');
+const archive = await expectStatus('/writing/');
+const robots = await expectStatus('/robots.txt');
+const sitemap = await expectStatus('/sitemap.xml');
+const rss = await expectStatus('/rss.xml');
+const searchIndex = await expectStatus('/search-index.json');
 
 assert.match(home.body, /<link[^>]+rel=["']canonical["'][^>]+href=["']https:\/\/ibnulab\.com\//i);
 assert.match(robots.body, /User-agent:\s*\*/i);
