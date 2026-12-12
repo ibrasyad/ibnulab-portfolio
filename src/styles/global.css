@@ -69,6 +69,7 @@ button,input{font:inherit}a{color:inherit}button{color:inherit}
   .site-footer__meta{gap:12px 18px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media(forced-colors:active){:focus-visible{outline:2px solid CanvasText;outline-offset:3px;box-shadow:none}.skip-link:focus{outline:2px solid CanvasText;outline-offset:3px}}
 
 /* Keep the page behind the fullscreen mobile navigation from scrolling. */
 html.mobile-menu-open{overflow:hidden}
