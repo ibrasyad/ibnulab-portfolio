@@ -246,8 +246,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     }
     if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') closeMenu();
 
-    // Keep keyboard focus within the open mobile menu and its trigger.
-    // The trigger is the final focus stop so Tab/Shift+Tab wrap predictably.
+    // Keep keyboard focus within every visible control participating in the open menu.
     if (event.key === 'Tab' && menuButton?.getAttribute('aria-expanded') === 'true' && mobileNav) {
       // Include the search trigger in DOM order: it remains visible while
       // the mobile menu is open and otherwise sits between the menu button
