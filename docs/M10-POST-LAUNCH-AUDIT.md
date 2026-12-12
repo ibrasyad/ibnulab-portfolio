@@ -408,3 +408,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 
 - The archive pagination links were compact text-only targets. Increased the Previous/Next controls to a 44px minimum height with padded, pill-shaped hit areas that retain the quiet editorial treatment.
 - Added regression coverage to the standard CI test command. Pagination destinations, labels, page ordering, and crawlable links are unchanged.
+
+
+### M11 article table-of-contents touch target refinement — 2026-12-12
+
+- The in-article table-of-contents disclosure and section links had compact text-sized hit areas, making them difficult to activate accurately on touch screens.
+- Increased the disclosure summary and each section link to a 44px minimum target, with comfortable horizontal padding while retaining the existing restrained in-flow layout and nested-heading indentation.
+- Added regression coverage to the standard CI test command. Heading destinations, disclosure behavior, and article content are unchanged.
