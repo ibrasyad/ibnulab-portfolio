@@ -8,5 +8,5 @@ const hrefFor = (page) => page === 1 ? basePath : `${basePath}page/${page}/`;
   {currentPage < totalPages ? <a href={hrefFor(currentPage + 1)} rel="next">Older →</a> : <span aria-hidden="true"></span>}
 </nav>}
 <style>
-.pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:30px;color:var(--color-muted);font:13px/1.5 var(--font-ui)}.pagination a{color:var(--color-ink);text-decoration:none}.pagination a:hover{color:var(--color-sage)}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:30px;color:var(--color-muted);font:13px/1.5 var(--font-ui)}.pagination a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;margin-inline:-12px;border-radius:99px;color:var(--color-ink);text-decoration:none}.pagination a:hover{color:var(--color-sage);background:var(--color-surface)}
 </style>
