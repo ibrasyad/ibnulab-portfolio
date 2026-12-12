@@ -6,6 +6,7 @@ import {
   getPostUrl,
   getPublishedPosts,
   getPostsByTaxonomy,
+  paginatePosts,
   getReadingTime,
   normalizeTaxonomy,
   normalizeTaxonomyList,
@@ -171,4 +172,52 @@ test('archive filters expose the active destination as the current page', async 
   assert.ok(source.includes("aria-current={!activeCategory && !activeTag ? 'page' : undefined}"));
   assert.ok(source.includes("aria-current={activeCategory === slug ? 'page' : undefined}"));
   assert.ok(source.includes("aria-current={activeTag === normalizeTaxonomy(tag) ? 'page' : undefined}"));
+});
+
+
+test('taxonomy pagination preserves incoming pinned-first chronological order across pages', () => {
+  const posts = Array.from({ length: 12 }, (_, index) => post(`post-${index}.md`, {
+    category: 'Learning',
+    tags: ['Notes'],
+    pinned: index === 10,
+    publishedAt: new Date(Date.UTC(2026, 11, 12 - index)),
+  }));
+  const ordered = sortPosts(posts);
+  const first = paginatePosts(ordered, 1, 10);
+  const second = paginatePosts(ordered, 2, 10);
+
+  assert.equal(first.totalPages, 2);
+  assert.equal(first.currentPage, 1);
+  assert.equal(first.items.length, 10);
+  assert.equal(second.items.length, 2);
+  assert.deepEqual([...first.items, ...second.items].map(({ id }) => id), ordered.map(({ id }) => id));
+  assert.equal(first.items[0].id, 'post-10.md', 'Pinned items retain their priority before pagination');
+});
+
+test('pagination handles empty collections and rejects invalid page inputs', () => {
+  assert.deepEqual(paginatePosts([], 1, 10), { items: [], currentPage: 1, totalPages: 1 });
+  assert.throws(() => paginatePosts([], 0, 10), /currentPage/);
+  assert.throws(() => paginatePosts([], 2, 10), /currentPage/);
+  assert.throws(() => paginatePosts([], 1, 0), /pageSize/);
+});
+
+test('category and tag archives share the crawlable pagination component and route shape', async () => {
+  const paths = [
+    '../src/pages/writing/category/[slug].astro',
+    '../src/pages/writing/category/[slug]/page/[page].astro',
+    '../src/pages/writing/tag/[slug].astro',
+    '../src/pages/writing/tag/[slug]/page/[page].astro',
+  ];
+  const sources = await Promise.all(paths.map(path => readFile(new URL(path, import.meta.url), 'utf8')));
+
+  for (const source of sources) {
+    assert.ok(source.includes('paginatePosts('), 'Every taxonomy page must use the shared pagination helper');
+    assert.ok(source.includes('Pagination'), 'Every taxonomy page must render ordinary pagination links');
+    assert.ok(source.includes('getPostsByTaxonomy('), 'Every taxonomy page must filter the shared published collection');
+    assert.ok(source.includes('sortPosts('), 'Every taxonomy page must preserve archive sorting');
+  }
+  assert.ok(sources[0].includes('basePath={`/writing/category/${slug}/`}'));
+  assert.ok(sources[1].includes('params:{slug,page:String(index+2)}'));
+  assert.ok(sources[2].includes('basePath={`/writing/tag/${slug}/`}'));
+  assert.ok(sources[3].includes('params:{slug,page:String(index+2)}'));
 });
