@@ -333,3 +333,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - The shared header now defaults to the reference's text-only presentation and lowercase wordmark. The existing configurable symbol-and-text option remains available for a future approved mark, but the Unicode star is no longer shown by default.
 - This follows the uploaded accepted reference rather than inventing final logo artwork. It does not alter navigation destinations, search, or site identity metadata.
 - Added regression coverage for the default presentation and rendered wordmark text. Visual browser comparison remains part of the open M10 review.
+
+
+### M11 homepage About and footer refinement — 2026-12-12
+
+- Reworked the homepage About preview into a compact Warm Cream editorial band, using the reference handwritten-style heading and a concise link to the full About page. The existing introduction copy is retained; no portrait or personal imagery was fabricated.
+- Added a small accessible RSS feed link to the footer, using the existing `/rss.xml` endpoint. No social/contact destinations were invented; configured footer links continue to render as before.
+- Added production-output regression coverage for the About preview and RSS link. This is a presentation/discoverability change only; published content, routes, and feed contents are unchanged.
