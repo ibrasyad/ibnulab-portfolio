@@ -54,6 +54,7 @@
       viewerImage.alt = source.alt || '';
       caption.textContent = source.alt || '';
       count.textContent = `${activeIndex + 1} / ${images.length}`;
+      const restoreThumbnailFocus = thumbnails.contains(document.activeElement);
       thumbnails.replaceChildren();
       images.forEach((image, index) => {
         const thumbnail = document.createElement('button');
@@ -69,7 +70,9 @@
         thumbnail.addEventListener('click', () => showImage(index));
         thumbnails.append(thumbnail);
       });
-      thumbnails.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const activeThumbnail = thumbnails.querySelector('[aria-current="true"]');
+      activeThumbnail?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (restoreThumbnailFocus) activeThumbnail?.focus();
       previousButton.disabled = images.length < 2;
       nextButton.disabled = images.length < 2;
     };
