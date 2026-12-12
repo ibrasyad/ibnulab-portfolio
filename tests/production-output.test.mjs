@@ -66,14 +66,16 @@ test('production discovery surfaces exclude drafts and future-dated content', as
   assert.ok(robots.includes('Sitemap: https://'));
 });
 
-test('writing archive pagination generates and links every page', async () => {
+test('writing archive renders the full collection and exposes enhanced pagination controls', async () => {
   const firstPage = await read('writing/index.html');
   const secondPage = await read('writing/page/2/index.html');
 
-  assert.ok(firstPage.includes('/writing/page/2/'), 'Expected the first archive page to link to page 2');
-  assert.ok(secondPage.includes('Page 2 of'), 'Expected the second archive page to identify its page number');
-  assert.ok(secondPage.includes('/writing/'), 'Expected the second archive page to link back to the archive');
-  assert.ok(secondPage.includes('rel="prev"'), 'Expected the second archive page to expose a previous-page link');
+  assert.ok(firstPage.includes('data-archive-list'), 'Expected the complete archive list in static HTML');
+  assert.ok(firstPage.includes('data-filter-pagination'), 'Expected client-side pagination controls');
+  assert.ok(firstPage.includes('data-filter-category'), 'Expected the category filter control');
+  assert.ok(firstPage.includes('data-filter-tags'), 'Expected the multi-tag filter control');
+  assert.ok(secondPage.includes('Page 2 of'), 'Expected the retained static page-two route to identify its page number');
+  assert.ok(secondPage.includes('rel="prev"'), 'Expected the static page-two route to expose a previous-page link');
 });
 
 test('every published post is represented in the archive, search, RSS, sitemap, and its route', async () => {
@@ -408,15 +410,9 @@ test('every rendered local image reference resolves to a production asset', asyn
   }
 });
 
-test('Writing archive pages expose exactly the published search-index post URL set', async () => {
+test('main Writing archive exposes exactly the published search-index post URL set', async () => {
   const indexedUrls = JSON.parse(await read('search-index.json')).map((post) => post.url);
-  const archiveFiles = [
-    'writing/index.html',
-    ...(await walk(path.join(dist, 'writing', 'page')))
-      .filter((file) => /^\d+\/index\.html$/.test(path.relative(path.join(dist, 'writing', 'page'), file).split(path.sep).join('/')))
-      .map((file) => path.relative(dist, file).split(path.sep).join('/')),
-  ];
-  const archiveHtml = (await Promise.all(archiveFiles.map(read))).join('\n');
+  const archiveHtml = await read('writing/index.html');
   const archiveRows = [...archiveHtml.matchAll(/<article\b[^>]*class="[^"]*post-row[^"]*"[^>]*>([\s\S]*?)<\/article>/g)];
   const archiveUrls = archiveRows.map((match) => {
     const link = match[1].match(/href="(\/writing\/[^"]+\/)"/);
@@ -424,11 +420,11 @@ test('Writing archive pages expose exactly the published search-index post URL s
     return link[1];
   });
 
-  assert.equal(new Set(archiveUrls).size, archiveUrls.length, 'Writing archive pages must not duplicate post entries');
+  assert.equal(new Set(archiveUrls).size, archiveUrls.length, 'The main Writing archive must not duplicate post entries');
   assert.deepEqual(
     [...archiveUrls].sort(),
     [...indexedUrls].sort(),
-    'Writing archive pages must contain exactly the published search-index posts',
+    'The main Writing archive must contain exactly the published search-index posts',
   );
 });
 

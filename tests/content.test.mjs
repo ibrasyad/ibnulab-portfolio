@@ -221,3 +221,31 @@ test('category and tag archives share the crawlable pagination component and rou
   assert.ok(sources[2].includes('basePath={`/writing/tag/${slug}/`}'));
   assert.ok(sources[3].includes('params:{slug,page:String(index+2)}'));
 });
+
+test('combined archive filter state normalizes URL values, deduplicates tags, and defaults invalid pages', async () => {
+  const { parseArchiveFilterState, buildArchiveSearch, filterArchivePosts } = await import('../src/lib/archive-filter-state.mjs');
+  const params = new URLSearchParams('category=learning&tag=notes&tag=NOTES&tag=figuring-it-out&page=-2');
+  const state = parseArchiveFilterState(params, ['Learning', 'Project'], ['Notes', 'Figuring It Out']);
+  assert.deepEqual(state, { category: 'learning', tags: ['notes', 'figuring-it-out'], page: 1 });
+  const posts = [
+    { id: 'a', category: 'learning', tags: ['notes', 'figuring-it-out'] },
+    { id: 'b', category: 'learning', tags: ['notes'] },
+    { id: 'c', category: 'project', tags: ['notes', 'figuring-it-out'] },
+  ];
+  assert.deepEqual(filterArchivePosts(posts, state).map(({ id }) => id), ['a']);
+  assert.equal(buildArchiveSearch(state), 'category=learning&tag=notes&tag=figuring-it-out');
+});
+
+test('combined archive filters render every published post progressively and support browser history', async () => {
+  const [page, script] = await Promise.all([
+    readFile(new URL('../src/pages/writing/index.astro', import.meta.url), 'utf8'),
+    readFile(new URL('../src/scripts/archive-filters.js', import.meta.url), 'utf8'),
+  ]);
+  assert.ok(page.includes('posts.map(post=>'));
+  assert.ok(page.includes('data-archive-row'));
+  assert.ok(page.includes('data-filter-tags'));
+  assert.ok(script.includes('history.pushState'));
+  assert.ok(script.includes("window.addEventListener('popstate'"));
+  assert.ok(script.includes('state.tags.every'));
+  assert.ok(script.includes('pageSize = 10'));
+});
