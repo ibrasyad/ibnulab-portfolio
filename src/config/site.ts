@@ -2,6 +2,8 @@ export type NavigationItem = { label: string; href: string };
 export type HeaderScrollMode = 'smart' | 'always' | 'static';
 export type HeaderBackgroundMode = 'scroll' | 'solid' | 'translucent';
 export type MobileMenuMode = 'fullscreen' | 'drawer' | 'dropdown';
+export type HeroComposition = 'split' | 'centered' | 'full-visual' | 'asymmetric';
+export type HeroTextAlignment = 'left' | 'center';
 export type ExternalLink = { label: string; href: string };
 
 export const siteConfig = {
@@ -41,6 +43,22 @@ export const siteConfig = {
       gap: '28px',
     },
     searchIconSize: '20px',
+  },
+  homepage: {
+    hero: {
+      eyebrow: 'A personal corner of the internet',
+      headline: {
+        lead: 'Exploring ideas, making things, and ',
+        accent: 'figuring it out',
+        script: 'along the way.',
+      },
+      supportingText: 'Learning as I go.',
+      ctaLabel: 'Explore my writing',
+      ctaHref: '/writing/',
+      composition: 'split' as HeroComposition,
+      textAlignment: 'left' as HeroTextAlignment,
+      showImageOnMobile: true,
+    },
   },
   footer: {
     signoff: 'Made with curiosity, one step at a time.',
