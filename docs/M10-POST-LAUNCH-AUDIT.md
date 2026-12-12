@@ -415,3 +415,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - The in-article table-of-contents disclosure and section links had compact text-sized hit areas, making them difficult to activate accurately on touch screens.
 - Increased the disclosure summary and each section link to a 44px minimum target, with comfortable horizontal padding while retaining the existing restrained in-flow layout and nested-heading indentation.
 - Added regression coverage to the standard CI test command. Heading destinations, disclosure behavior, and article content are unchanged.
+
+
+### M11 site navigation and footer touch target refinement — 2026-12-12
+
+- A source review found several remaining compact navigation controls: header icon buttons were 42px square, the RSS footer control was 28px square, and footer/mobile navigation links relied on text-sized hit areas.
+- Standardized header icon buttons, desktop and mobile navigation links, footer links, and the RSS control to 44px minimum touch targets while preserving their existing typography, spacing, destinations, and quiet visual treatment.
+- Added regression coverage to the standard CI test command. This does not change navigation behavior or destinations.
