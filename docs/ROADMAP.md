@@ -55,7 +55,7 @@ See [M10 post-launch audit](M10-POST-LAUNCH-AUDIT.md) for the reconciled finding
 
 ## M11 — High-impact UX and design improvements
 
-**Current checkpoint (2026-12-12):** The owner approved starting M11 while M9/M10 browser and production verification remains outstanding. The first implementation pass addresses a confirmed homepage ordering mismatch: the homepage's Recent writing section must be chronological and independent of the archive's separate pinned priority. The Featured section continues to use the independent `featured` field. See the M10 audit's M11 implementation log.
+**Current checkpoint (2026-12-12):** The owner approved starting M11 while M9/M10 browser and production verification remains outstanding. The first implementation pass corrected homepage Featured/Recent ordering and wired the existing header typography/color settings. The next pass implements the already-documented fullscreen, drawer, and dropdown mobile-menu modes. See the M10 audit's M11 implementation log.
 
 **Outcome:** Address the highest-value experience improvements identified in M10.
 
