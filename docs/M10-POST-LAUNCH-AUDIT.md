@@ -304,3 +304,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - The same M11 pass wires already-documented header settings into the shared header: wordmark color, desktop navigation font family/size/weight, and search icon size now follow `siteConfig` instead of being partially hard-coded in the component styles.
 - This is an M11 presentation correction only. It does not change frontmatter, post URLs, archive ordering, RSS ordering, public content, production configuration, or deployment state.
 - The existing M13 RSS pinned-first ordering note remains a separate backlog item; this change deliberately does not alter the feed.
+
+
+### M11 navigation follow-through — 2026-12-12
+
+- The homepage ordering and shared-header configuration work was merged in Portfolio PR #79. Main CI #372 passed, including the production-output suite; the Cloudflare PR preview for that change also completed successfully.
+- A second confirmed M11 gap is that `siteConfig.header.mobileMenuMode` already declared `fullscreen`, `drawer`, and `dropdown`, but the header always rendered the fullscreen treatment. The implementation now applies the configured mode, adds a dismissible backdrop for the drawer, and preserves focus-on-open, focus trapping, Escape-to-close, and expanded-state announcements.
+- Added standard-CI regression checks for the documented mode options, their styling hooks, and keyboard/backdrop dismissal behavior. This remains a source-level check; hands-on mobile and assistive-technology verification is still required under M9/M10.
