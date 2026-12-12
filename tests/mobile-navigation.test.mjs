@@ -68,3 +68,11 @@ test('mobile menu keeps keyboard focus within its links and trigger', () => {
   assert.match(header, /last\?\.focus\(\)/);
   assert.match(header, /first\?\.focus\(\)/);
 });
+
+
+test('search dialog restores focus to the element that opened it', () => {
+  assert.match(header, /let searchReturnFocus = null/);
+  assert.match(header, /searchReturnFocus = activeElement instanceof HTMLElement[\s\S]*!mobileNav\?\.contains\(activeElement\)[\s\S]*\? activeElement[\s\S]*: searchButton/);
+  assert.match(header, /const returnFocus = searchReturnFocus;[\s\S]*searchReturnFocus = null;[\s\S]*returnFocus\?\.isConnected[\s\S]*!returnFocus\.closest\('\[hidden\]'\)[\s\S]*returnFocus\.focus\(\)/);
+  assert.match(header, /else searchButton\?\.focus\(\)/);
+});
