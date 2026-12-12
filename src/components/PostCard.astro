@@ -7,9 +7,7 @@ const date = new Date(post.data.publishedAt);
 ---
 <article class="post-card">
   <a class="post-card__link" href={getPostUrl(post)}>
-    {cover
-      ? <img class="post-card__image" src={cover.src} alt={cover.alt} loading="lazy" />
-      : <div class="post-card__placeholder" aria-hidden="true"><span>{post.data.category}</span></div>}
+    {cover && <img class="post-card__image" src={cover.src} alt={cover.alt} loading="lazy" />}
     <div class="post-card__body">
       {eyebrow && <p class="post-card__meta">{post.data.category} <span aria-hidden="true">·</span> <time datetime={date.toISOString()}>{date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}</time></p>}
       <h3>{post.data.title}</h3>
@@ -20,13 +18,7 @@ const date = new Date(post.data.publishedAt);
 <style>
 .post-card{min-width:0}
 .post-card__link{display:block;height:100%;color:inherit;text-decoration:none}
-.post-card__image,.post-card__placeholder{display:block;width:100%;aspect-ratio:16/10;border-radius:var(--radius-card)}
-.post-card__image{object-fit:cover;background:var(--color-surface)}
-.post-card__placeholder{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#F5EFE6 0%,#EEE5D8 52%,#E7EBDD 100%);color:var(--color-earth)}
-.post-card__placeholder::before,.post-card__placeholder::after{position:absolute;z-index:-1;content:"";width:58%;aspect-ratio:1;border:1px solid rgb(139 111 78 / 18%);border-radius:50%}
-.post-card__placeholder::before{transform:translate(-17%,8%)}
-.post-card__placeholder::after{transform:translate(17%,-8%)}
-.post-card__placeholder span{padding:8px 13px;border:1px solid rgb(139 111 78 / 24%);border-radius:999px;background:rgb(248 245 237 / 72%);font:600 10px/1.2 var(--font-ui);letter-spacing:.14em;text-transform:uppercase}
+.post-card__image{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius-card);background:var(--color-surface)}
 .post-card__body{padding:16px 2px 0}
 .post-card__meta{margin:0 0 10px;color:var(--color-muted);font:12px/1.5 var(--font-ui)}
 .post-card h3{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin:0;font:500 clamp(20px,2vw,25px)/1.3 var(--font-display);letter-spacing:-.02em}
