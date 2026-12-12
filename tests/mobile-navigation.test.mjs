@@ -45,3 +45,10 @@ test('search dialog provides useful guidance before a query is entered', () => {
   assert.match(header, /if \(!terms\.length\) \{[\s\S]*prompt\.className = 'search-empty';[\s\S]*Search published writing by title, topic, or keyword\./);
   assert.match(header, /renderResults\(searchInput\?\.value \?\? ''\)/);
 });
+
+
+test('global search provides an explicit clear-query control', () => {
+  assert.match(header, /id="search-clear"[^>]*hidden/);
+  assert.match(header, /if \(searchClear\) searchClear\.hidden = !query\.trim\(\)/);
+  assert.match(header, /searchClear\?\.addEventListener\('click'[\s\S]*searchInput\.value = ''[\s\S]*renderResults\(''\)[\s\S]*searchInput\.focus\(\)/);
+});
