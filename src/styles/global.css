@@ -83,7 +83,7 @@ html.mobile-menu-open{overflow:hidden}
 .search-results__list span:last-child{font:13px/1.6 var(--font-body)}
 .search-empty{margin:0;padding:16px 4px;color:var(--color-muted);font:13px/1.6 var(--font-ui)}
 
-.search-clear{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 2px;margin-top:8px;border:0;color:var(--color-sage);background:transparent;font:600 13px/1.4 var(--font-ui);cursor:pointer}
+.search-clear{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 2px;margin-top:8px;border:0;color:var(--color-sage);background:transparent;font:600 13px/1.4 var(--font-ui);cursor:pointer}
 .search-clear:hover{text-decoration:underline}
 .search-clear[hidden]{display:none}
 
