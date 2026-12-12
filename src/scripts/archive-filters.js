@@ -30,6 +30,8 @@ if (root && root.querySelector('[data-archive-list]')) {
       state.tags.every((tag) => itemTags.includes(tag)),
     );
     const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+    const rawPage = new URLSearchParams(location.search).get('page');
+    const requestedPage = rawPage === null ? 1 : Number(rawPage);
     state.page = Math.min(state.page, pages);
     const start = (state.page - 1) * pageSize;
     const visible = new Set(matches.slice(start, start + pageSize).map(({ element }) => element));
@@ -46,6 +48,10 @@ if (root && root.querySelector('[data-archive-list]')) {
     if (updateUrl) {
       const query = buildArchiveSearch(state);
       history.pushState({}, '', query ? `/writing/?${query}` : '/writing/');
+    } else if (rawPage !== null && state.page !== requestedPage) {
+      // Keep invalid or out-of-range page URLs aligned with the visible results.
+      const query = buildArchiveSearch(state);
+      history.replaceState({}, '', query ? `/writing/?${query}` : '/writing/');
     }
   }
 
