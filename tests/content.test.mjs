@@ -249,6 +249,11 @@ test('combined archive filters render every published post progressively and sup
   assert.ok(script.includes("const rawPage = new URLSearchParams(location.search).get('page')"));
   assert.ok(script.includes("window.addEventListener('popstate'"));
   assert.ok(script.includes('state.tags.every'));
+  assert.ok(page.includes('fieldset class="filter-field tag-filter-field" data-filter-tags'));
+  assert.ok(page.includes('type="checkbox"'));
+  assert.ok(page.includes('<legend>Tags</legend>'));
+  assert.ok(script.includes("tags.querySelectorAll('input[type=\"checkbox\"]')"));
+  assert.ok(script.includes('tagInputs.filter((input) => input.checked)'));
   assert.ok(script.includes('pageSize = 10'));
 });
 
