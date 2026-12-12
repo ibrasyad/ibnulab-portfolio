@@ -41,13 +41,18 @@ export function getPublishedPosts(posts, { now = new Date(), includeDrafts = fal
   });
 }
 
+/** Sort posts newest-first without applying the archive's independent pinned priority. */
+export function sortPostsByDate(posts) {
+  return [...posts].sort((a, b) =>
+    new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime(),
+  );
+}
+
 /** Pinned posts lead the archive; all remaining ordering is newest publication first. */
 export function sortPosts(posts) {
-  return [...posts].sort((a, b) => {
-    const pinDifference = Number(Boolean(b.data.pinned)) - Number(Boolean(a.data.pinned));
-    if (pinDifference) return pinDifference;
-    return new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime();
-  });
+  return sortPostsByDate(posts).sort((a, b) =>
+    Number(Boolean(b.data.pinned)) - Number(Boolean(a.data.pinned)),
+  );
 }
 
 export function getPostsByTaxonomy(posts, field, value) {

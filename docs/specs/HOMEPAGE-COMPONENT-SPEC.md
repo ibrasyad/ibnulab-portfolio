@@ -117,6 +117,8 @@ A multi-card featured presentation remains a supported alternative, selected by 
 
 **Default count:** three posts.
 
+- Order Recent writing by publication date, newest first, independently of the archive's pinned-first ordering. The separate `featured` field selects the Featured post; `pinned` must not silently promote a post into the homepage's recent list.
+
 - Use a three-column grid on wide desktop layouts (starting around 1,024px and above), two columns at medium widths (around 640–1,023px), and one column on narrow mobile layouts.
 - Use a consistent gap of approximately 20–24px on desktop and 16px on mobile.
 - Place the section heading on the left and a “View all writing” link on the right; allow these to wrap cleanly on small screens.

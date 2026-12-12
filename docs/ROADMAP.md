@@ -1,13 +1,13 @@
 # Roadmap
 
-This is the active delivery roadmap for the Ibnulab Website Portfolio. It supersedes the original M0–M6 implementation sequence documented in `IMPLEMENTATION-PLAN.md`. Keep milestone boundaries intact: complete verification before starting post-launch improvements.
+This is the active delivery roadmap for the Ibnulab Website Portfolio. It supersedes the original M0–M6 implementation sequence documented in `IMPLEMENTATION-PLAN.md`. M9/M10 verification remains open. M11 may proceed in parallel after explicit owner approval; do not mark earlier milestones complete or discard their outstanding checks.
 
 | Milestone | Focus | Status |
 |---|---|---|
 | M8 | Content migration — Shirone → Portfolio | Complete |
 | M9 | Content verification — posts, assets, URLs, Studio compatibility | In progress |
 | M10 | Post-launch review and improvement discovery | In progress |
-| M11 | High-impact UX and design improvements | Planned |
+| M11 | High-impact UX and design improvements | In progress |
 | M12 | Content, case studies, and portfolio refinement | Planned |
 | M13 | Performance, SEO, and discoverability | Planned |
 
@@ -49,17 +49,20 @@ See [M10 post-launch audit](M10-POST-LAUNCH-AUDIT.md) for the reconciled finding
 - Review real usage and feedback.
 - Inspect friction points and content gaps.
 - Separate confirmed problems from speculative enhancements.
-- Prioritize opportunities without implementing the M11–M13 scope early.
+- Maintain a prioritized backlog; M11 implementation is separately approved while M12/M13 remain deferred.
 
 **Exit criteria:** A reviewed, prioritized improvement backlog with clear rationale.
 
 ## M11 — High-impact UX and design improvements
 
+**Current checkpoint (2026-12-12):** The owner approved starting M11 while M9/M10 browser and production verification remains outstanding. The first implementation pass addresses a confirmed homepage ordering mismatch: the homepage's Recent writing section must be chronological and independent of the archive's separate pinned priority. The Featured section continues to use the independent `featured` field. See the M10 audit's M11 implementation log.
+
 **Outcome:** Address the highest-value experience improvements identified in M10.
 
-- Improve navigation and content discovery where evidence supports it.
-- Refine important page layouts and interaction patterns.
-- Improve accessibility and responsive usability where needed.
+- Align homepage and archive content ordering with their distinct editorial roles.
+- Finalize the approved wordmark symbol and required browser icon assets against the accepted visual direction.
+- Close verified navigation, responsive, and accessibility gaps without adding unnecessary configuration.
+- Refine important page layouts and interaction patterns while preserving the warm editorial design.
 - Keep changes focused on measurable user experience gains.
 
 **Exit criteria:** Approved high-impact improvements are implemented and verified.

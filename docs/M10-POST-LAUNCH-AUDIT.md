@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-11  
 **Status:** In progress  
-**Scope:** Evidence gathering, specification reconciliation, and backlog preparation. This document does not authorize implementation of M11–M13 work.
+**Scope:** Evidence gathering, specification reconciliation, backlog preparation, and a record of approved follow-through. The owner approved starting M11 on 2026-12-12 while M9/M10 verification remains open; this does not close or waive any M9/M10 checklist item.
 
 ## Purpose
 
@@ -83,7 +83,7 @@ The following are existing accepted requirements, not new feature proposals:
 ## Milestone boundaries
 
 - **M9 — Content verification:** finish migrated content/assets/URL checks, Studio adapter compatibility (including `featured` and `pinned` round-trip), and regression tests. Do not redesign here.
-- **M10 — Post-launch review:** complete evidence-based live-site/spec comparison and produce a prioritized backlog. Do not implement M11–M13 improvements early.
+- **M10 — Post-launch review:** complete evidence-based live-site/spec comparison and maintain a prioritized backlog. M11 implementation is separately approved; M12 and M13 remain deferred.
 - **M11 — High-impact UX/design:** bring the live site into alignment with the accepted visual reference and specifications; finalize logo/favicon and address verified responsive/accessibility issues.
 - **M12 — Content refinement:** adapt and publish the About content, integrate the Looker Studio dashboard into the Gold Price Tracker article, and refine priority case studies/content.
 - **M13 — Performance/SEO/discoverability:** measure first, then improve image delivery, metadata, structured data, indexing, feeds, sitemap, and production performance where evidence supports it.
@@ -103,7 +103,7 @@ The following are existing accepted requirements, not new feature proposals:
 - [x] Verify the published MDX note is represented in the production build's archive, route, search index, RSS, and sitemap (automated coverage; live browser verification remains open).
 - [x] Consolidate `Project` and `Projects` under the canonical `Project` category in content, Studio, and the Portfolio adapter; retain a 301 redirect from the former category URL (Portfolio PRs #74–#76; Studio PR #92).
 - [x] Preserve the published `testing-new-post` entry as the owner's intentional public testbench.
-- [ ] Produce a prioritized M11–M13 backlog with evidence, impact, and milestone assignment, without implementing those milestones ahead of approval.
+- [x] Produce a prioritized M11–M13 backlog with evidence, impact, and milestone assignment. The owner has now approved M11; M12 and M13 remain deferred.
 
 ## Verification evidence added 2026-12-11
 
@@ -293,3 +293,14 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - A source-level recheck of the Portfolio discovery surfaces confirmed that archive pages, search index, RSS, sitemap, and post detail routes all use the shared published-post filter. Existing production-output and smoke tests compare their post URL sets and verify the published MDX note. This is source/build evidence, not a substitute for the blocked live production smoke run.
 - The RSS generator currently reuses archive sorting, which places pinned posts before newer unpinned posts. This is a known M13 backlog item and was deliberately left unchanged during the M9/M10 work.
 - No production deployment, public content edit, or Cloudflare configuration change was made.
+
+
+### M11 implementation authorization and first finding — 2026-12-12
+
+- The owner explicitly approved opening M11 while the outstanding M9/M10 live-production, Studio browser, visual, responsive, and accessibility verification items remain open. Keep M9 and M10 marked in progress until their own exit criteria are met.
+- The first source-confirmed M11 issue is a mismatch between the homepage's editorial roles and its ordering implementation. The homepage previously consumed the archive's pinned-first ordering for both its Featured fallback and Recent writing list. The homepage specification instead calls for a separately selected Featured post and the three newest eligible published posts in Recent writing.
+- The implementation now sorts homepage candidates by publication date, selects an explicitly `featured` post when present (otherwise the newest post), and fills Recent writing with the newest remaining posts. Archive pinned-first ordering remains unchanged.
+- Added a regression test proving date ordering ignores pinned priority while the existing archive test continues to prove that pinned posts lead the archive.
+- The same M11 pass wires already-documented header settings into the shared header: wordmark color, desktop navigation font family/size/weight, and search icon size now follow `siteConfig` instead of being partially hard-coded in the component styles.
+- This is an M11 presentation correction only. It does not change frontmatter, post URLs, archive ordering, RSS ordering, public content, production configuration, or deployment state.
+- The existing M13 RSS pinned-first ordering note remains a separate backlog item; this change deliberately does not alter the feed.

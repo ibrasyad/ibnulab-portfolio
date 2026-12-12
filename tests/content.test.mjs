@@ -9,6 +9,7 @@ import {
   normalizeTaxonomy,
   normalizeTaxonomyList,
   sortPosts,
+  sortPostsByDate,
   getRelatedPosts,
 } from '../src/lib/content.mjs';
 import { getCoverMedia, resolvePublicMediaPath } from '../src/lib/media.mjs';
@@ -51,6 +52,19 @@ test('archive sorting places pinned posts first, then newest first', () => {
     post('new.md', { publishedAt: new Date('2026-12-01') }),
   ];
   assert.deepEqual(sortPosts(posts).map(({ id }) => id), ['pinned.md', 'new.md', 'old.md']);
+});
+
+test('homepage date ordering ignores pinned priority so recent writing stays chronological', () => {
+  const posts = [
+    post('older-pinned.md', { pinned: true, publishedAt: new Date('2026-10-01') }),
+    post('newest.md', { publishedAt: new Date('2026-12-10') }),
+    post('middle.md', { publishedAt: new Date('2026-11-01') }),
+  ];
+  assert.deepEqual(sortPostsByDate(posts).map(({ id }) => id), [
+    'newest.md',
+    'middle.md',
+    'older-pinned.md',
+  ]);
 });
 
 test('category and tag filtering uses normalized taxonomy values', () => {

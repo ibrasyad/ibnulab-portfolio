@@ -18,9 +18,14 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     '--wordmark-font': wordmarkFont,
     '--wordmark-size': header.wordmark.size,
     '--wordmark-weight': String(header.wordmark.weight),
+    '--wordmark-color': header.wordmark.color,
     '--wordmark-symbol-size': header.wordmark.symbolSize,
     '--wordmark-gap': header.wordmark.symbolGap,
     '--nav-gap': header.navigation.gap,
+    '--nav-font-family': header.navigation.fontFamily,
+    '--nav-font-size': header.navigation.fontSize,
+    '--nav-font-weight': String(header.navigation.fontWeight),
+    '--search-icon-size': header.searchIconSize,
   }}>
   <div class="site-header__inner">
     <a class="wordmark" href="/" aria-label="Ibnulab home">
@@ -32,7 +37,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     </nav>
     <div class="header-actions">
       <button class="icon-button search-trigger" type="button" aria-label="Open search" aria-haspopup="dialog" aria-controls="site-search-dialog">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 4.1 4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" width={header.searchIconSize} height={header.searchIconSize} fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 4.1 4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
       <button class="icon-button menu-trigger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
         <svg class="menu-open-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
