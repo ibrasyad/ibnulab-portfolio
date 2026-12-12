@@ -374,3 +374,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Pagination URLs retain the active taxonomy path, so category and tag context is not lost when moving between pages. No client-side filtering or JavaScript is required.
 - Added unit coverage for empty collections, invalid page inputs, pinned ordering across page boundaries, and route/component wiring. Current content does not yet have a taxonomy with more than ten entries, so production build coverage validates the existing first-page routes while the helper tests exercise the second-page boundary with representative data.
 - Combined category/tag filtering is implemented on the main Writing archive: one category and multiple tags can be selected together (all selected tags must match), state is shareable through query parameters, browser back/forward restores it, and results paginate ten at a time. The static HTML contains the complete published archive; filtering is progressively enhanced, so without JavaScript the full archive remains readable. Category/tag taxonomy pages retain their crawlable path-based navigation.
+
+
+### M11 combined archive filter empty state — 2026-12-12
+
+- Added a clear no-results message when a category/tag combination matches no published writing. It appears only for an empty filtered result set and is hidden again when results return.
+- The live result count continues to announce the number of matches.
+- Added standard-CI regression coverage. No content, URLs, or discovery output changed.
