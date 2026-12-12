@@ -134,7 +134,13 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     if (!searchResults) return;
     searchResults.replaceChildren();
     const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
-    if (!terms.length) return;
+    if (!terms.length) {
+      const prompt = document.createElement('p');
+      prompt.className = 'search-empty';
+      prompt.textContent = 'Search published writing by title, topic, or keyword.';
+      searchResults.append(prompt);
+      return;
+    }
     if (!searchIndex) {
       searchResults.textContent = 'Loading search index…';
       return;
