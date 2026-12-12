@@ -1,0 +1,26 @@
+---
+import {getCollection} from 'astro:content';
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import PostListItem from '../../../../../components/PostListItem.astro';
+import ArchiveFilters from '../../../../../components/ArchiveFilters.astro';
+import Pagination from '../../../../../components/Pagination.astro';
+import {getPublishedPosts,sortPosts,normalizeTaxonomy,getPostsByTaxonomy,paginatePosts} from '../../../../../lib/content.mjs';
+const pageSize=10;
+export async function getStaticPaths(){
+  const entries=sortPosts(getPublishedPosts(await getCollection('posts')));
+  const categories=[...new Set(entries.map(post=>normalizeTaxonomy(post.data.category)))];
+  return categories.flatMap(slug=>{
+    const posts=getPostsByTaxonomy(entries,'category',slug);
+    const totalPages=Math.ceil(posts.length/pageSize);
+    return Array.from({length:Math.max(0,totalPages-1)},(_,index)=>({params:{slug,page:String(index+2)}}));
+  });
+}
+const all=sortPosts(getPublishedPosts(await getCollection('posts')));
+const slug=Astro.params.slug,current=Number(Astro.params.page);
+const posts=getPostsByTaxonomy(all,'category',slug),label=posts[0]?.data.category??slug;
+const {items,totalPages}=paginatePosts(posts,current,pageSize);
+---
+<BaseLayout title={`${label} — Writing — Page ${current}`} currentPath="/writing/"><div class="archive"><header><p>Category</p><h1>{label}</h1><div>Writing filed under {label}.</div></header><ArchiveFilters posts={all} activeCategory={slug}/><p class="count">{posts.length} {posts.length===1?'piece':'pieces'} · Page {current} of {totalPages}</p>{items.map(post=><PostListItem post={post}/>)}<Pagination currentPage={current} totalPages={totalPages} basePath={`/writing/category/${slug}/`}/><a class="back" href="/writing/">← All writing</a></div></BaseLayout>
+<style>
+.archive{width:min(calc(100% - 48px),820px);margin:auto;padding:62px 0 12px}.archive header>p,.count{color:var(--color-sage);font:600 11px var(--font-ui);letter-spacing:.14em}.archive h1{margin:8px 0;font:500 clamp(38px,6vw,54px)/1.1 var(--font-display)}.archive header>div{color:var(--color-muted)}.back{display:inline-block;margin-top:28px;color:var(--color-muted);font:13px var(--font-ui);text-decoration:none}@media(max-width:600px){.archive{padding-top:42px}}
+</style>
