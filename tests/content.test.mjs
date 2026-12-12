@@ -156,3 +156,11 @@ test('recent-writing grid follows the documented desktop, tablet, and mobile bre
   assert.ok(homepage.includes('@media(max-width:560px)'));
   assert.ok(homepage.includes('.grid{grid-template-columns:1fr'));
 });
+
+test('archive filters expose the active destination as the current page', async () => {
+  const source = await readFile(new URL('../src/components/ArchiveFilters.astro', import.meta.url), 'utf8');
+
+  assert.ok(source.includes("aria-current={!activeCategory && !activeTag ? 'page' : undefined}"));
+  assert.ok(source.includes("aria-current={activeCategory === slug ? 'page' : undefined}"));
+  assert.ok(source.includes("aria-current={activeTag === normalizeTaxonomy(tag) ? 'page' : undefined}"));
+});
