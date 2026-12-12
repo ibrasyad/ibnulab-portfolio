@@ -49,7 +49,7 @@ See [M10 post-launch audit](M10-POST-LAUNCH-AUDIT.md) for the reconciled finding
 - Review real usage and feedback.
 - Inspect friction points and content gaps.
 - Separate confirmed problems from speculative enhancements.
-- Prioritize opportunities without implementing the M11–M13 scope early.
+- Maintain a prioritized backlog; M11 implementation is separately approved while M12/M13 remain deferred.
 
 **Exit criteria:** A reviewed, prioritized improvement backlog with clear rationale.
 
