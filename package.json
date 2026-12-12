@@ -11,8 +11,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test tests/content.test.mjs tests/mobile-navigation.test.mjs tests/studio-adapter.test.mjs tests/markdown-compat.test.mjs tests/production-smoke-utils.test.mjs tests/preview-smoke-utils.test.mjs tests/production-smoke-origin-utils.test.mjs",
-    "test:production": "node --test tests/production-output.test.mjs"
+    "test": "node --test tests/content.test.mjs tests/mobile-navigation.test.mjs tests/studio-adapter.test.mjs tests/markdown-compat.test.mjs tests/production-smoke-utils.test.mjs tests/preview-smoke-utils.test.mjs tests/production-smoke-origin-utils.test.mjs tests/post-card.test.mjs",
+    "test:production": "node --test tests/production-output.test.mjs tests/post-card.test.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
