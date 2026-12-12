@@ -84,6 +84,29 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     if (restore) menuButton.focus();
   };
 
+  // If a responsive resize hides the mobile controls, release the scroll lock
+  // and move focus to the equivalent desktop navigation context.
+  const mobileBreakpoint = window.matchMedia('(max-width: 760px)');
+  mobileBreakpoint.addEventListener('change', (event) => {
+    if (event.matches || menuButton?.getAttribute('aria-expanded') !== 'true') return;
+    const focusWasInMobileNav = mobileNav?.contains(document.activeElement);
+    closeMenu(false);
+    if (focusWasInMobileNav) {
+      header?.querySelector('.desktop-nav a[aria-current="page"]')?.focus();
+    }
+  });
+
+  // Dropdown menus have no backdrop, so dismiss them when interaction moves
+  // outside both the menu and its trigger. Drawer mode uses its visible backdrop.
+  document.addEventListener('pointerdown', (event) => {
+    if (header?.dataset.mobileMenuMode !== 'dropdown'
+      || menuButton?.getAttribute('aria-expanded') !== 'true') return;
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (mobileNav?.contains(target) || menuButton?.contains(target)) return;
+    closeMenu(false);
+  });
+
   menuButton?.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') === 'true';
     if (open) return closeMenu();

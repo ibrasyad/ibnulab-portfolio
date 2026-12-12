@@ -21,3 +21,18 @@ test('drawer navigation has a dismissible backdrop while all modes retain keyboa
   assert.match(header, /event\.key === 'Escape'.*closeMenu\(\)/);
   assert.match(header, /mobileNav\.querySelector\('a'\)\?\.focus\(\)/);
 });
+
+test('dropdown navigation dismisses on outside interaction without stealing focus', () => {
+  assert.match(header, /header\?\.dataset\.mobileMenuMode !== 'dropdown'/);
+  assert.match(header, /document\.addEventListener\('pointerdown'/);
+  assert.match(header, /mobileNav\?\.contains\(target\) \|\| menuButton\?\.contains\(target\)/);
+  assert.match(header, /closeMenu\(false\)/);
+});
+
+test('mobile navigation closes when the viewport crosses into desktop layout', () => {
+  assert.match(header, /matchMedia\('\(max-width: 760px\)'\)/);
+  assert.match(header, /mobileBreakpoint\.addEventListener\('change'/);
+  assert.match(header, /if \(event\.matches \|\| menuButton\?\.getAttribute\('aria-expanded'\) !== 'true'\) return/);
+  assert.match(styles, /html\.mobile-menu-open/);
+  assert.match(header, /desktop-nav a\[aria-current="page"\]/);
+});
