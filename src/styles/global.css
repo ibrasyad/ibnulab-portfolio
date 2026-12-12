@@ -68,7 +68,9 @@ button,input{font:inherit}a{color:inherit}button{color:inherit}
   .site-footer__inner{padding-bottom:calc(26px + env(safe-area-inset-bottom, 0px));align-items:flex-start;flex-direction:column;justify-content:center;width:calc(100% - 40px);min-height:120px;padding-block:26px}
   .site-footer__meta{gap:12px 18px}
 }
-@supports(height:100dvh){.search-dialog{max-height:calc(100dvh - 24px)}@media(max-width:760px){.mobile-nav{max-height:calc(100dvh - var(--header-height-mobile,60px))}}}\n\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@supports(height:100dvh){.search-dialog{max-height:calc(100dvh - 24px)}@media(max-width:760px){.mobile-nav{max-height:calc(100dvh - var(--header-height-mobile,60px))}}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media(forced-colors:active){:focus-visible{outline:2px solid CanvasText;outline-offset:3px;box-shadow:none}.skip-link:focus{outline:2px solid CanvasText;outline-offset:3px}}
 
 /* Keep the page behind the fullscreen mobile navigation from scrolling. */
