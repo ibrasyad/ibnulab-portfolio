@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-11  
 **Status:** In progress  
-**Scope:** Evidence gathering, specification reconciliation, and backlog preparation. This document does not authorize implementation of M11–M13 work.
+**Scope:** Evidence gathering, specification reconciliation, backlog preparation, and a record of approved follow-through. The owner approved starting M11 on 2026-12-12 while M9/M10 verification remains open; this does not close or waive any M9/M10 checklist item.
 
 ## Purpose
 
@@ -293,3 +293,13 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - A source-level recheck of the Portfolio discovery surfaces confirmed that archive pages, search index, RSS, sitemap, and post detail routes all use the shared published-post filter. Existing production-output and smoke tests compare their post URL sets and verify the published MDX note. This is source/build evidence, not a substitute for the blocked live production smoke run.
 - The RSS generator currently reuses archive sorting, which places pinned posts before newer unpinned posts. This is a known M13 backlog item and was deliberately left unchanged during the M9/M10 work.
 - No production deployment, public content edit, or Cloudflare configuration change was made.
+
+
+### M11 implementation authorization and first finding — 2026-12-12
+
+- The owner explicitly approved opening M11 while the outstanding M9/M10 live-production, Studio browser, visual, responsive, and accessibility verification items remain open. Keep M9 and M10 marked in progress until their own exit criteria are met.
+- The first source-confirmed M11 issue is a mismatch between the homepage's editorial roles and its ordering implementation. The homepage previously consumed the archive's pinned-first ordering for both its Featured fallback and Recent writing list. The homepage specification instead calls for a separately selected Featured post and the three newest eligible published posts in Recent writing.
+- The implementation now sorts homepage candidates by publication date, selects an explicitly `featured` post when present (otherwise the newest post), and fills Recent writing with the newest remaining posts. Archive pinned-first ordering remains unchanged.
+- Added a regression test proving date ordering ignores pinned priority while the existing archive test continues to prove that pinned posts lead the archive.
+- This is an M11 presentation correction only. It does not change frontmatter, post URLs, archive ordering, RSS ordering, public content, production configuration, or deployment state.
+- The existing M13 RSS pinned-first ordering note remains a separate backlog item; this change deliberately does not alter the feed.
