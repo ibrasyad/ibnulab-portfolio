@@ -15,7 +15,8 @@ if (root && root.querySelector('[data-archive-list]')) {
   const empty = root.querySelector('[data-filter-empty]');
   const pageSize = 10;
   const categories = [...category.options].map((option) => option.value).filter(Boolean);
-  const availableTags = [...tags.options].map((option) => option.value).filter(Boolean);
+  const tagInputs = [...tags.querySelectorAll('input[type="checkbox"]')];
+  const availableTags = tagInputs.map((input) => input.value).filter(Boolean);
   const records = rows.map((element) => ({
     element,
     category: element.dataset.category,
@@ -37,7 +38,7 @@ if (root && root.querySelector('[data-archive-list]')) {
     const visible = new Set(matches.slice(start, start + pageSize).map(({ element }) => element));
     for (const { element } of records) element.hidden = !visible.has(element);
     category.value = state.category;
-    for (const option of tags.options) option.selected = state.tags.includes(option.value);
+    for (const input of tagInputs) input.checked = state.tags.includes(input.value);
     pageLabel.textContent = `Page ${state.page} of ${pages}`;
     previous.disabled = state.page <= 1;
     next.disabled = state.page >= pages;
@@ -58,7 +59,7 @@ if (root && root.querySelector('[data-archive-list]')) {
   function updateFromControls() {
     state = {
       category: category.value,
-      tags: [...tags.selectedOptions].map((option) => option.value),
+      tags: tagInputs.filter((input) => input.checked).map((input) => input.value),
       page: 1,
     };
     render({ updateUrl: true });
