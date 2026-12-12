@@ -20,10 +20,10 @@ export function normalizeTaxonomyList(values = []) {
 /** Derive a public slug from the content filename; frontmatter cannot override it. */
 export function getPostSlug(id) {
   return String(id ?? '')
-    .replaceAll('\\', '/')
+    .replaceAll('\\\\', '/')
     .replace(EXTENSION, '')
-    .replace(/\/index$/i, '')
-    .replace(/^\/+|\/+$/g, '');
+    .replace(/\\/index$/i, '')
+    .replace(/^\\/+|\\/+$/g, '');
 }
 
 /** Build a stable post URL from the filename-derived slug. */
@@ -41,13 +41,18 @@ export function getPublishedPosts(posts, { now = new Date(), includeDrafts = fal
   });
 }
 
+/** Sort posts newest-first without applying the archive's independent pinned priority. */
+export function sortPostsByDate(posts) {
+  return [...posts].sort((a, b) =>
+    new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime(),
+  );
+}
+
 /** Pinned posts lead the archive; all remaining ordering is newest publication first. */
 export function sortPosts(posts) {
-  return [...posts].sort((a, b) => {
-    const pinDifference = Number(Boolean(b.data.pinned)) - Number(Boolean(a.data.pinned));
-    if (pinDifference) return pinDifference;
-    return new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime();
-  });
+  return sortPostsByDate(posts).sort((a, b) =>
+    Number(Boolean(b.data.pinned)) - Number(Boolean(a.data.pinned)),
+  );
 }
 
 export function getPostsByTaxonomy(posts, field, value) {
@@ -60,7 +65,7 @@ export function getPostsByTaxonomy(posts, field, value) {
 }
 
 export function getReadingTime(content, wordsPerMinute = 220) {
-  const words = String(content ?? '').trim().split(/\s+/).filter(Boolean).length;
+  const words = String(content ?? '').trim().split(/\\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / wordsPerMinute));
 }
 
