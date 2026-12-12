@@ -12,6 +12,7 @@ if (root && root.querySelector('[data-archive-list]')) {
   const previous = root.querySelector('[data-filter-previous]');
   const next = root.querySelector('[data-filter-next]');
   const clear = root.querySelector('[data-filter-clear]');
+  const empty = root.querySelector('[data-filter-empty]');
   const pageSize = 10;
   const categories = [...category.options].map((option) => option.value).filter(Boolean);
   const availableTags = [...tags.options].map((option) => option.value).filter(Boolean);
@@ -39,6 +40,7 @@ if (root && root.querySelector('[data-archive-list]')) {
     previous.disabled = state.page <= 1;
     next.disabled = state.page >= pages;
     pagination.hidden = matches.length === 0;
+    empty.hidden = matches.length !== 0;
     clear.hidden = !state.category && state.tags.length === 0;
     if (announce) status.textContent = `${matches.length} ${matches.length === 1 ? 'piece' : 'pieces'} found.`;
     if (updateUrl) {
