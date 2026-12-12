@@ -36,4 +36,5 @@ test('homepage hero becomes text-led when no featured cover is available', () =>
   assert.match(homepage, /'hero--without-image': !cover/);
   assert.match(homepage, /\.hero--without-image\{grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(homepage, /\.hero--without-image \.hero__copy\{max-width:760px\}/);
+  assert.match(homepage, /\.hero--full-visual\.hero--without-image \.hero__copy\{grid-row:auto\}/);
 });
