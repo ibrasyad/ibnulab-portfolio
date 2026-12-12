@@ -356,3 +356,12 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - When a featured post has no cover, the text spans the available feature width rather than leaving an empty media column.
 - Added production-output regression coverage for image-before-text order and the desktop column proportions.
 - The hero continues to reuse the featured post's original cover as specified; no duplicate asset or new content was introduced.
+
+
+### M11 homepage hero configuration — 2026-12-12
+
+- Portfolio PR #96 moves the accepted homepage hero eyebrow, headline segments, supporting line, and writing action into typed `siteConfig.homepage.hero` settings. The default copy and split/left-aligned composition remain unchanged.
+- Adds site-owner options for the documented `split`, `centered`, `full-visual`, and `asymmetric` compositions, left/center text alignment, and mobile image visibility. The default keeps the existing featured-post cover visible on mobile.
+- Fixes the no-cover edge case: when the featured post has no cover, the hero becomes a balanced text-led single-column layout rather than retaining an empty second grid column.
+- Adds regression coverage and includes the lightbox and homepage-hero tests in the standard `npm test` command so those checks run in CI.
+- This does not create or alter logo artwork, add imagery, or change public post content.
