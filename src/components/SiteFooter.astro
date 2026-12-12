@@ -7,6 +7,7 @@ const year = new Date().getFullYear();
     <p>{siteConfig.footer.signoff}</p>
     <div class="site-footer__meta">
       {siteConfig.footer.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      <a class="site-footer__rss" href="/rss.xml" aria-label="RSS feed" title="RSS feed"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 19a1 1 0 1 0 0 .01M5 11a8 8 0 0 1 8 8M5 4a15 15 0 0 1 15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
       <span>© {year} {siteConfig.name}</span>
     </div>
   </div>

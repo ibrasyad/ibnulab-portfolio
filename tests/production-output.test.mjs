@@ -158,6 +158,15 @@ test('About and Contact routes render their editable Pages collection content', 
   assert.ok(!contact.includes('Have a question, an idea to share, or just want to say hello?'));
 });
 
+test('homepage About preview and footer RSS link follow the editorial layout', async () => {
+  const html = await read('index.html');
+  assert.ok(html.includes('A little more about me.'));
+  assert.ok(html.includes('Learn more about me'));
+  assert.ok(html.includes('class="about"'));
+  assert.ok(html.includes('href="/rss.xml"'));
+  assert.ok(html.includes('aria-label="RSS feed"'));
+});
+
 test('representative post routes are generated', async () => {
   for (const slug of ['learning-in-public', 'quiet-project']) {
     assert.equal(await exists(`writing/${slug}/index.html`), true, `Expected route for ${slug}`);

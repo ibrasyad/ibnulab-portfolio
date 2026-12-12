@@ -85,3 +85,7 @@ html.mobile-menu-open{overflow:hidden}
 .search-clear{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 2px;margin-top:8px;border:0;color:var(--color-sage);background:transparent;font:600 13px/1.4 var(--font-ui);cursor:pointer}
 .search-clear:hover{text-decoration:underline}
 .search-clear[hidden]{display:none}
+
+.site-footer__rss{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%}
+.site-footer__rss:hover{background:var(--color-surface)}
+.site-footer__rss:focus-visible{outline:none;box-shadow:var(--focus-ring)}
