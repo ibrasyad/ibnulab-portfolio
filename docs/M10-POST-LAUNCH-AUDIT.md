@@ -395,3 +395,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Replaced the main Writing archive's native multi-select tag control with a labelled checkbox group inside a semantic fieldset. Each tag is independently labelled and operable with keyboard, touch, and pointer input; checked states remain visible without relying on color alone.
 - The control continues to support multiple simultaneous tags with the existing AND matching semantics, URL query serialization, browser-history restoration, and clear action.
 - Added standard-CI source regression coverage. The full archive remains available without JavaScript; the interactive filters are still progressively revealed only when the enhancement initializes.
+
+
+### M11 archive filter touch target refinement — 2026-12-12
+
+- The taxonomy filter pills and the Browse tags disclosure used compact text-sized hit areas, making them unnecessarily difficult to activate accurately on touch screens.
+- Increased the category links, disclosure summary, and individual tag links to a minimum 44px height while retaining the existing restrained pill styling and layout.
+- Added a regression test to the standard CI test command. Filtering destinations, active states, taxonomy behavior, and page content are unchanged.
