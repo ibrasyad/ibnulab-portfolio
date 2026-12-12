@@ -2,9 +2,9 @@
 import {getCollection} from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import {getPublishedPosts,sortPosts,getPostUrl} from '../lib/content.mjs';
+import {getPublishedPosts,sortPostsByDate,getPostUrl} from '../lib/content.mjs';
 import {getCoverMedia} from '../lib/media.mjs';
-const posts=sortPosts(getPublishedPosts(await getCollection('posts')));
+const posts=sortPostsByDate(getPublishedPosts(await getCollection('posts')));
 const featured=posts.find(post=>post.data.featured)??posts[0];
 const recent=posts.filter(post=>post.id!==featured?.id).slice(0,3);
 const cover=featured?getCoverMedia(featured):null;
