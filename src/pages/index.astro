@@ -42,6 +42,9 @@ const hero=siteConfig.homepage.hero;
 .hero--full-visual .hero__copy{grid-row:2}
 .hero--asymmetric{grid-template-columns:1.3fr .7fr}
 .hero--asymmetric .hero-image img{aspect-ratio: .9}
+.hero--without-image{grid-template-columns:minmax(0,1fr)}
+.hero--without-image .hero__copy{max-width:760px}
+.hero--full-visual.hero--without-image .hero__copy{grid-row:auto}
 .hero--align-center{text-align:center}
 .hero--align-center .hero__copy{margin-inline:auto}
 .hero--align-center h1{margin-inline:auto}
