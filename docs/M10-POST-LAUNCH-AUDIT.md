@@ -83,7 +83,7 @@ The following are existing accepted requirements, not new feature proposals:
 ## Milestone boundaries
 
 - **M9 — Content verification:** finish migrated content/assets/URL checks, Studio adapter compatibility (including `featured` and `pinned` round-trip), and regression tests. Do not redesign here.
-- **M10 — Post-launch review:** complete evidence-based live-site/spec comparison and produce a prioritized backlog. Do not implement M11–M13 improvements early.
+- **M10 — Post-launch review:** complete evidence-based live-site/spec comparison and maintain a prioritized backlog. M11 implementation is separately approved; M12 and M13 remain deferred.
 - **M11 — High-impact UX/design:** bring the live site into alignment with the accepted visual reference and specifications; finalize logo/favicon and address verified responsive/accessibility issues.
 - **M12 — Content refinement:** adapt and publish the About content, integrate the Looker Studio dashboard into the Gold Price Tracker article, and refine priority case studies/content.
 - **M13 — Performance/SEO/discoverability:** measure first, then improve image delivery, metadata, structured data, indexing, feeds, sitemap, and production performance where evidence supports it.
@@ -103,7 +103,7 @@ The following are existing accepted requirements, not new feature proposals:
 - [x] Verify the published MDX note is represented in the production build's archive, route, search index, RSS, and sitemap (automated coverage; live browser verification remains open).
 - [x] Consolidate `Project` and `Projects` under the canonical `Project` category in content, Studio, and the Portfolio adapter; retain a 301 redirect from the former category URL (Portfolio PRs #74–#76; Studio PR #92).
 - [x] Preserve the published `testing-new-post` entry as the owner's intentional public testbench.
-- [ ] Produce a prioritized M11–M13 backlog with evidence, impact, and milestone assignment, without implementing those milestones ahead of approval.
+- [x] Produce a prioritized M11–M13 backlog with evidence, impact, and milestone assignment. The owner has now approved M11; M12 and M13 remain deferred.
 
 ## Verification evidence added 2026-12-11
 
