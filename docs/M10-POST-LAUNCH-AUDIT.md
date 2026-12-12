@@ -444,3 +444,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Kept the existing text treatments, colors, borders, and editorial layouts; the larger hit areas are achieved through minimum heights and inline-flex alignment.
 - Added source regression tests and wired previously added Article TOC, site navigation, and forced-colors focus tests into the standard `npm test` command. This closes a test-runner coverage gap so those existing accessibility regressions are exercised in CI.
 - No destinations, page copy, content metadata, or public routes changed.
+
+
+### M11 mobile navigation focus-order correction — 2026-12-13
+
+- A deeper keyboard-order review found that the mobile menu's focus loop skipped the still-visible Search button. Because Search sits between the menu trigger and the mobile navigation in DOM order, pressing Tab from the menu trigger could move focus outside the intended loop.
+- Added the Search trigger to the loop in its actual DOM order and filter out unavailable/hidden controls. Tab and Shift+Tab now wrap across the menu trigger, Search, and mobile navigation links without skipping an interactive control.
+- Updated the shared-header regression test to assert the complete visible focus sequence. Automated source coverage does not replace hands-on keyboard and assistive-technology QA, which remains open.
