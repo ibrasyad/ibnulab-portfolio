@@ -7,6 +7,7 @@ import Pagination from '../../../../../components/Pagination.astro';
 import {getPublishedPosts,sortPosts,normalizeTaxonomy,getPostsByTaxonomy,paginatePosts} from '../../../../../lib/content.mjs';
 const pageSize=10;
 export async function getStaticPaths(){
+  const pageSize=10;
   const entries=sortPosts(getPublishedPosts(await getCollection('posts')));
   const categories=[...new Set(entries.map(post=>normalizeTaxonomy(post.data.category)))];
   return categories.flatMap(slug=>{
