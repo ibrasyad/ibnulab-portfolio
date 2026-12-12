@@ -52,3 +52,10 @@ test('global search provides an explicit clear-query control', () => {
   assert.match(header, /if \(searchClear\) searchClear\.hidden = !query\.trim\(\)/);
   assert.match(header, /searchClear\?\.addEventListener\('click'[\s\S]*searchInput\.value = ''[\s\S]*renderResults\(''\)[\s\S]*searchInput\.focus\(\)/);
 });
+
+
+test('header wordmark matches the accepted text-only lowercase reference', () => {
+  assert.match(config, /presentation: 'text-only'/);
+  assert.match(header, /<span class="wordmark__text">ibnulab\.<\/span>/);
+  assert.match(header, /header\.wordmark\.presentation === 'symbol-and-text' && <span class="wordmark__symbol"/);
+});

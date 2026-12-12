@@ -25,7 +25,7 @@ export const siteConfig = {
     backgroundMode: 'scroll' as HeaderBackgroundMode,
     mobileMenuMode: 'fullscreen' as MobileMenuMode,
     wordmark: {
-      presentation: 'symbol-and-text' as 'symbol-and-text' | 'text-only',
+      presentation: 'text-only' as 'symbol-and-text' | 'text-only',
       font: 'playfair' as 'playfair' | 'lora' | 'custom',
       customFontFamily: 'Georgia, serif',
       size: '24px',

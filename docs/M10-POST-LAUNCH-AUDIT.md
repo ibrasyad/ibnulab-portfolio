@@ -325,3 +325,11 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Portfolio PR #83 adds a helpful initial prompt when the global search dialog opens before a query is entered; the no-results state remains distinct.
 - The same search follow-through adds an explicit, keyboard-operable **Clear search** control while a query is present. Activating it empties the query, restores the initial prompt, and returns focus to the search input. This supplements the browser-native search-input clear affordance and makes the accepted requirement explicit across browsers.
 - Regression coverage protects the initial empty prompt, separate no-results message, and clear-query behavior. Search indexing, matching, URLs, and published content are unchanged.
+
+
+### M11 accepted-reference wordmark alignment — 2026-12-12
+
+- The owner re-uploaded and reconfirmed the original visual reference. Its header uses the simple lowercase **“ibnulab.”** wordmark in Playfair Display, without a separate symbol or placeholder glyph.
+- The shared header now defaults to the reference's text-only presentation and lowercase wordmark. The existing configurable symbol-and-text option remains available for a future approved mark, but the Unicode star is no longer shown by default.
+- This follows the uploaded accepted reference rather than inventing final logo artwork. It does not alter navigation destinations, search, or site identity metadata.
+- Added regression coverage for the default presentation and rendered wordmark text. Visual browser comparison remains part of the open M10 review.

@@ -30,7 +30,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   <div class="site-header__inner">
     <a class="wordmark" href="/" aria-label="Ibnulab home">
       {header.wordmark.presentation === 'symbol-and-text' && <span class="wordmark__symbol" aria-hidden="true">✳</span>}
-      <span class="wordmark__text">Ibnulab</span>
+      <span class="wordmark__text">ibnulab.</span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       {siteConfig.navigation.map((item) => <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class:list={{ 'is-active': isActive(item.href) }}>{item.label}</a>)}
