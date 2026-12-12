@@ -436,3 +436,11 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - A source review found the lightbox's previous/next controls were reduced to 36×42px on viewports up to 600px, below the 44px touch-target baseline.
 - Increased both mobile arrow controls to 44×44px and reserved matching grid columns so their hit areas are not clipped by the image stage.
 - Added regression coverage to the existing lightbox test suite. Image selection, keyboard navigation, captions, and desktop presentation are unchanged.
+
+
+### M11 page call-to-action touch target refinement — 2026-12-13
+
+- Extended the 44px touch-target baseline to the homepage hero and About actions, homepage section navigation links, Contact email/social actions, and 404 recovery links.
+- Kept the existing text treatments, colors, borders, and editorial layouts; the larger hit areas are achieved through minimum heights and inline-flex alignment.
+- Added source regression tests and wired previously added Article TOC, site navigation, and forced-colors focus tests into the standard `npm test` command. This closes a test-runner coverage gap so those existing accessibility regressions are exercised in CI.
+- No destinations, page copy, content metadata, or public routes changed.
