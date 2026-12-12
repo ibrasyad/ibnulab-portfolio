@@ -1,6 +1,7 @@
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import {
   getPostSlug,
   getPostUrl,
@@ -155,4 +156,11 @@ test('recent-writing grid follows the documented desktop, tablet, and mobile bre
   assert.ok(homepage.includes('.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}@media(max-width:1023px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}'));
   assert.ok(homepage.includes('@media(max-width:560px)'));
   assert.ok(homepage.includes('.grid{grid-template-columns:1fr'));
+});
+
+test('article image grids reduce dense three- and four-column layouts on narrow screens', async () => {
+  const source = await readFile(new URL('../src/pages/writing/[...slug].astro', import.meta.url), 'utf8');
+
+  assert.ok(source.includes('.markdown-grid--columns-3),.body :global(.markdown-grid--columns-4){grid-template-columns:repeat(2,minmax(0,1fr))'));
+  assert.ok(source.includes('@media(max-width:700px)'));
 });
