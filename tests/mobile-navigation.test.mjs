@@ -36,3 +36,7 @@ test('mobile navigation closes when the viewport crosses into desktop layout', (
   assert.match(styles, /html\.mobile-menu-open/);
   assert.match(header, /desktop-nav a\[aria-current="page"\]/);
 });
+
+test('scroll-aware header initializes its background from a restored scroll position', () => {
+  assert.match(header, /let lastY = window\.scrollY;[\s\S]*header\?\.classList\.toggle\('is-scrolled', lastY > 12\);/);
+});
