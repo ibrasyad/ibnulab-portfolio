@@ -189,9 +189,9 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 
 | Priority | Milestone | Work item | Impact | Effort | Dependency / acceptance evidence |
 |---|---|---|---|---|---|
-| P0 — resolve live discrepancy | M9 | Investigate why the live Writing archive shows 11 posts while source/CI verifies 12 published posts, including the missing MDX note. | High — a published article is absent from the live site's discovery surface. | Medium | Check the active Cloudflare Worker version/commit, then run the read-only Production HTTP smoke test after an approved deployment and verify archive, search index, RSS, sitemap, and `/writing/a-small-note/`. |
+| P0 — resolve live discrepancy | M9 | Reconcile the reported live Writing archive count (11) with the 12 published source posts, including the MDX note. | High — a published article may be absent from the live discovery surface. | Medium | Source/build tests now compare archive, search index, RSS, sitemap, and every post route. Live confirmation remains blocked because original Cloudflare Bot Fight Mode challenges the production smoke client's first request; do not change protection or deploy without owner approval. |
 | P0 — close verification | M9 | Complete Studio browser round-trip for Posts, Media, Publishing, Featured/Pinned, and both supported bundle modes. | High — validates the actual authoring-to-publishing workflow. | Medium | Requires an authenticated browser session; confirm save/reload and that unrelated frontmatter survives. |
-| P0 — close verification | M9 | Decide whether `testing-new-post` remains public and whether `Project` and `Projects` are intentionally separate categories. | High — determines final migrated/public content state. | Low | Owner decision; no automatic content edits. |
+
 | P0 — close audit | M10 | Compare the live homepage, archive, article, static pages, header, footer, and mobile layouts against the accepted design image and written specifications. | High — resolves the known visual-fidelity uncertainty. | Medium | Requires the accepted reference image and browser review; record differences before changing styles. |
 | P1 | M11 | Correct homepage selection semantics: explicit Featured first, otherwise newest published post; recent writing should be the three newest posts independent of archive pin priority. | High — makes homepage content chronology predictable. | Low | Add regression coverage with an older pinned post and a newer unpinned post. |
 | P1 | M11 | Reconcile header configuration with implementation: wire the accepted mobile-menu and wordmark/navigation settings, or remove unsupported settings after scope confirmation. | High — prevents misleading configuration and enables the agreed responsive behavior. | Medium | Use the accepted reference and browser QA to validate desktop/mobile behavior and focus management. |
@@ -209,7 +209,7 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 
 ### Milestone exit snapshot
 
-- **M9:** Automated source/build verification is substantially covered, including exact discovery-set consistency and independent draft/scheduled-content exclusion, but live verification has found a published-MDX discrepancy (11 live archive entries versus 12 published source posts). Studio browser verification remains open; the accepted category normalization is covered by production-output tests. M9 is not closed.
+- **M9:** Automated source/build verification covers exact discovery-set consistency across archive, search index, RSS, sitemap, and individual post routes, plus independent draft/scheduled-content exclusion. A reported live discrepancy (11 archive entries versus 12 published source posts) remains unresolved because original Cloudflare Bot Fight Mode challenges the production smoke client's first request. Studio browser round-trip verification remains open. The owner-approved `testing-new-post` and `Project` category consolidation are implemented and covered by tests. Studio now normalizes Project/Projects variants in both metadata editing and the actual Portfolio save boundary. M9 is not closed.
 - **M10:** Source-level specification comparison and a prioritized draft backlog are recorded. The accepted-reference visual comparison and hands-on review remain open, so M10 is not closed.
 - **M11–M13:** Findings are assigned and prioritized only. No implementation from these milestones is authorized by this audit update.
 
@@ -282,3 +282,14 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Portfolio PR #76's merge commit is `121fb9b2c68700908323fa62bb3ca11cdac79b05`; its main-branch CI run #48867365561 completed successfully.
 - The owner inspected Cloudflare Security Events for the production smoke challenge and confirmed `Service: Bot fight mode` with `Action taken: Managed Challenge`. This confirms original Bot Fight Mode as the blocker. Do not propose a custom WAF Skip rule or secret-header bypass for this event; keep production protection unchanged unless the owner explicitly approves a different security approach.
 - No production deployment or Cloudflare configuration change was made.
+
+
+### Studio integration follow-through — 2026-12-12
+
+- Studio PR #97 is merged. The metadata editor reads legacy `pubDate` values and updates the existing alias in place, while retaining canonical `publishedAt` / `published` precedence. Regression coverage passed.
+- Studio PR #98 is merged. The Portfolio-target save adapter now normalizes case- and whitespace-variant `Project` / `Projects` category values to canonical `Project`, while preserving unrelated categories. Regression coverage passed.
+- Studio PR #99 is merged. The Media Library guide now documents the implemented Portfolio-only, post-scoped media workflow for both page-bundle and standalone Markdown/MDX posts, including slug-scoped image storage, upload constraints, and publishing-branch behavior.
+- Studio main-branch verification run #854 passed for merge commit `3173e4148cc0b7d86a4d26e887e56885a8f7eb14`. Portfolio main-branch CI remains green at run #365.
+- A source-level recheck of the Portfolio discovery surfaces confirmed that archive pages, search index, RSS, sitemap, and post detail routes all use the shared published-post filter. Existing production-output and smoke tests compare their post URL sets and verify the published MDX note. This is source/build evidence, not a substitute for the blocked live production smoke run.
+- The RSS generator currently reuses archive sorting, which places pinned posts before newer unpinned posts. This is a known M13 backlog item and was deliberately left unchanged during the M9/M10 work.
+- No production deployment, public content edit, or Cloudflare configuration change was made.
