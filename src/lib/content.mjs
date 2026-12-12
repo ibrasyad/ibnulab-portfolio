@@ -55,6 +55,22 @@ export function sortPosts(posts) {
   );
 }
 
+/** Slice an already-filtered, already-sorted collection for a crawlable archive page. */
+export function paginatePosts(posts, currentPage = 1, pageSize = 10) {
+  if (!Number.isInteger(pageSize) || pageSize < 1) {
+    throw new RangeError('pageSize must be a positive integer');
+  }
+  const totalPages = Math.max(1, Math.ceil(posts.length / pageSize));
+  if (!Number.isInteger(currentPage) || currentPage < 1 || currentPage > totalPages) {
+    throw new RangeError(`currentPage must be between 1 and ${totalPages}`);
+  }
+  return {
+    items: posts.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+    currentPage,
+    totalPages,
+  };
+}
+
 export function getPostsByTaxonomy(posts, field, value) {
   const key = normalizeTaxonomy(value);
   if (!key || !['category', 'tags'].includes(field)) return [];
