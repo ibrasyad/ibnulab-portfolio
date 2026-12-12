@@ -458,3 +458,15 @@ test('legacy Projects category URL redirects permanently to the canonical Projec
   const redirects = await read('_redirects');
   assert.ok(redirects.includes('/writing/category/projects/ /writing/category/project/ 301'));
 });
+
+test('homepage featured writing places its cover before editorial text', async () => {
+  const html = await read('index.html');
+  const feature = html.match(/<a class="feature[^"]*"[^>]*>([\\s\\S]*?)<\\/a>/);
+  assert.ok(feature, 'Expected the homepage featured-writing link');
+  const imageIndex = feature[1].indexOf('<img');
+  const textIndex = feature[1].indexOf('feature-meta');
+  assert.ok(imageIndex >= 0, 'Expected the featured post cover image');
+  assert.ok(textIndex >= 0, 'Expected featured editorial metadata');
+  assert.ok(imageIndex < textIndex, 'Expected the featured cover to appear before the editorial text');
+  assert.match(html, /\.feature\\{display:grid;grid-template-columns:\\.9fr 1fr;/);
+});
