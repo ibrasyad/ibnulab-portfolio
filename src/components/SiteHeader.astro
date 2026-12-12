@@ -135,6 +135,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   const renderResults = (query) => {
     if (!searchResults) return;
     searchResults.replaceChildren();
+    if (searchClear) searchClear.hidden = !query.trim();
     const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
     if (!terms.length) {
       const prompt = document.createElement('p');
