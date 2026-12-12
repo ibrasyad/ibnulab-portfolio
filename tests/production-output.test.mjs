@@ -413,7 +413,7 @@ test('every rendered local image reference resolves to a production asset', asyn
 test('main Writing archive exposes exactly the published search-index post URL set', async () => {
   const indexedUrls = JSON.parse(await read('search-index.json')).map((post) => post.url);
   const archiveHtml = await read('writing/index.html');
-  const archiveRows = [...archiveHtml.matchAll(/<article\b[^>]*class="[^"]*post-row[^"]*"[^>]*>([\s\\S]*?)<\/article>/g)];
+  const archiveRows = [...archiveHtml.matchAll(/<article\b[^>]*class="[^"]*post-row[^"]*"[^>]*>([\s\S]*?)<\/article>/g)];
   const archiveUrls = archiveRows.map((match) => {
     const link = match[1].match(/href="(\/writing\/[^"]+\/)"/);
     assert.ok(link, 'Every Writing archive row must link to a post');
