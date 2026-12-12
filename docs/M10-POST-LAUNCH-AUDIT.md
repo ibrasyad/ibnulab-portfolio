@@ -381,3 +381,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Added a clear no-results message when a category/tag combination matches no published writing. It appears only for an empty filtered result set and is hidden again when results return.
 - The live result count continues to announce the number of matches.
 - Added standard-CI regression coverage. No content, URLs, or discovery output changed.
+
+
+### M11 archive pagination URL consistency — 2026-12-12
+
+- The combined Writing archive already clamped an invalid or out-of-range `page` query value to the available result pages, but left the original value in the address bar. This could make the visible page disagree with the shareable URL after opening a stale link or navigating browser history.
+- The filter now replaces the current history entry when the requested page is invalid or exceeds the filtered result count. Normal user-driven filter and pagination changes continue to create history entries with `pushState`.
+- Added standard-CI source regression coverage. No post content, route structure, or discovery output changed.
