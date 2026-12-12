@@ -28,7 +28,7 @@ The written design baseline remains:
 
 A source-level check of the current production implementation confirms that the homepage has the agreed section order (compact hero, featured writing, recent writing, short About introduction) and the written hero headline/supporting line. This does not establish visual fidelity to the accepted screenshot; that comparison remains open.
 
-The current header renders a Unicode `✳` character as the wordmark symbol. The shared base layout does not declare a favicon or touch icon. Treat the glyph as a temporary stand-in, not finalized logo artwork; complete the mark and browser icon set in M11.
+The current header uses the accepted lowercase text-only `ibnulab.` wordmark in Playfair Display. The owner reconfirmed this presentation against the accepted reference; no separate symbol or finalized logo artwork has been approved. A favicon/touch-icon asset remains deferred until an approved mark exists.
 
 The current About page content is a short generic introduction and does not yet contain the adapted legacy About biography/experience. This remains a content refinement task for M12.
 
@@ -36,7 +36,7 @@ The current About page content is a short generic introduction and does not yet 
 
 | Area | Finding | Classification / next step |
 |---|---|---|
-| Branding | The header currently uses a Unicode `✳` glyph as its symbol; the shared base layout does not declare a favicon/touch icon. No finalized logo artwork is present. The wordmark direction is recorded; the organic hand-drawn symbol is a preference, not finalized artwork. | M11: finalize symbol, horizontal wordmark, favicon, and required formats against the accepted visual reference. |
+| Branding | The header uses the accepted lowercase text-only `ibnulab.` wordmark in Playfair Display. No separate symbol or finalized logo artwork has been approved; the favicon/touch-icon asset therefore remains deferred. | M11: text-only wordmark aligned to the accepted reference. Defer symbol artwork and favicon/touch icons until the owner approves a concrete mark; do not invent branding assets. |
 | Contact page | The route renders its editable Markdown content from the Pages collection and keeps email/profile actions in site configuration (Portfolio PR #55). The current copy still says public contact details have not been added. | M12: refine the page copy and add only explicitly approved public contact/profile links; do not introduce a backend form or expose private details. |
 | About page | The migrated site is missing the previous About content. The source biography exists in the legacy Shirone repository, but its old formatting should not be copied wholesale. | M12: rewrite/adapt into the accepted first-person, conversational About structure in `STATIC-PAGES-SPEC.md`; preserve factual experience and measurable outcomes. |
 | Gold Price Tracker dashboard | The legacy `/dashboard/` route used this Looker Studio report: `https://datastudio.google.com/embed/reporting/a92f4650-168c-431c-ac80-37e4836eb526/page/p_ncx16zw10d`, associated with [Gold Price Tracker](https://ibnulab.com/writing/2025-11-20-gold-price-tracker/). | M12: place the responsive embed in the article rather than recreate a standalone dashboard route. Include an accessible title, direct-open link, and graceful fallback. |
@@ -84,7 +84,7 @@ The following are existing accepted requirements, not new feature proposals:
 
 - **M9 — Content verification:** finish migrated content/assets/URL checks, Studio adapter compatibility (including `featured` and `pinned` round-trip), and regression tests. Do not redesign here.
 - **M10 — Post-launch review:** complete evidence-based live-site/spec comparison and maintain a prioritized backlog. M11 implementation is separately approved; M12 and M13 remain deferred.
-- **M11 — High-impact UX/design:** bring the live site into alignment with the accepted visual reference and specifications; finalize logo/favicon and address verified responsive/accessibility issues.
+- **M11 — High-impact UX/design:** implement source-confirmed alignment and responsive/accessibility refinements against the accepted reference. The text-only wordmark is the approved current header; separate logo artwork and favicon/touch icons are deferred pending owner approval.
 - **M12 — Content refinement:** adapt and publish the About content, integrate the Looker Studio dashboard into the Gold Price Tracker article, and refine priority case studies/content.
 - **M13 — Performance/SEO/discoverability:** measure first, then improve image delivery, metadata, structured data, indexing, feeds, sitemap, and production performance where evidence supports it.
 
@@ -458,3 +458,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Hardened the global search dialog against short mobile viewports: it now has a viewport-relative maximum height, internal vertical scrolling, and contained scroll chaining, with a dynamic-viewport enhancement where supported.
 - Added a viewport-height fallback and bottom safe-area padding to mobile navigation, preventing long navigation lists from extending beneath device home indicators on compact screens. The mobile footer also accounts for the bottom safe area.
 - Added focused regression tests and included them in the standard CI suite. This is source-level responsive coverage; device/browser testing remains outstanding.
+
+
+### M11 final implementation consolidation — 2026-12-13
+
+- The third planned M11 batch reconciles the audit's branding notes with the owner's confirmed text-only `ibnulab.` wordmark direction. No symbol, favicon, or touch-icon artwork is fabricated; those assets remain deferred until an approved mark is supplied.
+- Added the responsive viewport/safe-area regression suite to the standard `npm test` command. This closes the final test-runner coverage gap identified during the M11 review.
+- M11 source-level implementation batches are complete. The open checklist below remains authoritative for hands-on browser/device/assistive-technology QA and the accepted-reference visual comparison; these have not been represented as completed by automated tests.
