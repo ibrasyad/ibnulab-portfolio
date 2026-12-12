@@ -59,3 +59,12 @@ test('header wordmark matches the accepted text-only lowercase reference', () =>
   assert.match(header, /<span class="wordmark__text">ibnulab\.<\/span>/);
   assert.match(header, /header\.wordmark\.presentation === 'symbol-and-text' && <span class="wordmark__symbol"/);
 });
+
+
+test('mobile menu keeps keyboard focus within its links and trigger', () => {
+  assert.match(header, /const focusable = \[menuButton, \.\.\.mobileNav\.querySelectorAll\('a\[href\]:not\(\[tabindex="-1"\]\)'\)\]/);
+  assert.match(header, /event\.shiftKey && document\.activeElement === first/);
+  assert.match(header, /!event\.shiftKey && document\.activeElement === last/);
+  assert.match(header, /last\?\.focus\(\)/);
+  assert.match(header, /first\?\.focus\(\)/);
+});
