@@ -73,6 +73,10 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   let lastY = window.scrollY;
   let searchIndex;
 
+  // A restored scroll position is already active before the first scroll event.
+  // Apply the matching background state immediately to avoid a transparent header.
+  header?.classList.toggle('is-scrolled', lastY > 12);
+
   const closeMenu = (restore = true) => {
     if (!menuButton || !mobileNav) return;
     mobileNav.hidden = true;
