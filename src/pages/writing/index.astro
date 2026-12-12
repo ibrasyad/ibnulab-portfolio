@@ -3,14 +3,29 @@ import {getCollection} from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostListItem from '../../components/PostListItem.astro';
 import ArchiveFilters from '../../components/ArchiveFilters.astro';
-import Pagination from '../../components/Pagination.astro';
-import {getPublishedPosts,sortPosts} from '../../lib/content.mjs';
+import {getPublishedPosts,sortPosts,normalizeTaxonomy,normalizeTaxonomyList} from '../../lib/content.mjs';
 const posts=sortPosts(getPublishedPosts(await getCollection('posts')));
-const size=10, pages=Math.max(1,Math.ceil(posts.length/size));
+const categories=[...new Map(posts.map(post=>[normalizeTaxonomy(post.data.category),post.data.category])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
+const tags=[...new Set(posts.flatMap(post=>post.data.tags??[]))].sort((a,b)=>a.localeCompare(b));
 ---
 <BaseLayout title="Writing" description="Articles, notes, projects, and things learned along the way." currentPath="/writing/">
-  <div class="archive"><header><p>The notebook</p><h1>Writing</h1><div>A collection of ideas explored, things made, and lessons picked up along the way.</div></header><ArchiveFilters posts={posts}/><p class="count">{posts.length} {posts.length===1?'piece':'pieces'} of writing</p>{posts.length?<div>{posts.slice(0,size).map(post=><PostListItem post={post}/>)}</div>:<p class="empty">Nothing here just yet. Check back soon.</p>}<Pagination currentPage={1} totalPages={pages}/></div>
+  <div class="archive" data-writing-archive>
+    <header><p>The notebook</p><h1>Writing</h1><div>A collection of ideas explored, things made, and lessons picked up along the way.</div></header>
+    <ArchiveFilters posts={posts}/>
+    <section class="filter-controls" data-filter-controls hidden aria-label="Combined writing filters">
+      <div class="filter-field"><label for="archive-category">Category</label><select id="archive-category" data-filter-category><option value="">All categories</option>{categories.map(([slug,label])=><option value={slug}>{label}</option>)}</select></div>
+      <div class="filter-field"><label for="archive-tags">Tags <span>(select multiple)</span></label><select id="archive-tags" data-filter-tags multiple size="4">{tags.map(tag=><option value={normalizeTaxonomy(tag)}>#{tag}</option>)}</select></div>
+      <button type="button" data-filter-clear hidden>Clear filters</button>
+    </section>
+    <p class="count" data-filter-status aria-live="polite">{posts.length} {posts.length===1?'piece':'pieces'} of writing</p>
+    {posts.length?<div data-archive-list>{posts.map(post=><div data-archive-row data-category={normalizeTaxonomy(post.data.category)} data-tags={normalizeTaxonomyList(post.data.tags).join(' ')}><PostListItem post={post}/></div>)}</div>:<p class="empty">Nothing here just yet. Check back soon.</p>}
+    <nav class="filter-pagination" data-filter-pagination aria-label="Filtered results pagination" hidden><button type="button" data-filter-previous>← Newer</button><span data-filter-page>Page 1 of 1</span><button type="button" data-filter-next>Older →</button></nav>
+    <noscript><p class="count">Showing the complete archive. Enable JavaScript to combine filters and paginate results.</p></noscript>
+  </div>
 </BaseLayout>
+<script>
+  import '../../scripts/archive-filters.js';
+</script>
 <style>
-.archive{width:min(calc(100% - 48px),820px);margin:auto;padding:62px 0 12px}.archive header>p{color:var(--color-sage);font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase}.archive h1{margin:8px 0;font:500 clamp(42px,6vw,58px)/1.1 var(--font-display)}.archive header>div{max-width:580px;color:var(--color-muted);font-size:15px;line-height:1.8}.count,.empty{color:var(--color-muted);font:12px/1.6 var(--font-ui)}@media(max-width:600px){.archive{padding-top:42px}}
+.archive{width:min(calc(100% - 48px),820px);margin:auto;padding:62px 0 12px}.archive header>p{color:var(--color-sage);font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase}.archive h1{margin:8px 0;font:500 clamp(42px,6vw,58px)/1.1 var(--font-display)}.archive header>div{max-width:580px;color:var(--color-muted);font-size:15px;line-height:1.8}.count,.empty{color:var(--color-muted);font:12px/1.6 var(--font-ui)}.filter-controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:0 0 22px}.filter-field{display:grid;gap:6px;color:var(--color-muted);font:12px var(--font-ui)}.filter-field label span{opacity:.75}.filter-field select{min-width:180px;max-width:100%;padding:9px 11px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-paper);color:var(--color-ink);font:13px var(--font-ui)}.filter-field select[multiple]{min-width:220px}.filter-controls button,.filter-pagination button{padding:9px 13px;border:1px solid var(--color-border);border-radius:99px;background:transparent;color:var(--color-ink);font:12px var(--font-ui);cursor:pointer}.filter-controls button:hover,.filter-pagination button:hover:not(:disabled){border-color:var(--color-sage);color:var(--color-sage)}.filter-pagination{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:26px;color:var(--color-muted);font:12px var(--font-ui)}.filter-pagination button:disabled{opacity:.4;cursor:not-allowed}@media(max-width:600px){.archive{padding-top:42px}.filter-controls{align-items:stretch;flex-direction:column}.filter-field select{width:100%}}
 </style>
