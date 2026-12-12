@@ -233,11 +233,12 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     }
     if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') closeMenu();
 
-    // Keep keyboard focus inside the open mobile navigation until it is dismissed.
+    // Keep keyboard focus within the open mobile menu and its trigger.
+    // The trigger is the final focus stop so Tab/Shift+Tab wrap predictably.
     if (event.key === 'Tab' && menuButton?.getAttribute('aria-expanded') === 'true' && mobileNav) {
-      const links = [...mobileNav.querySelectorAll('a[href]')];
-      const first = links[0];
-      const last = links[links.length - 1];
+      const focusable = [menuButton, ...mobileNav.querySelectorAll('a[href]:not([tabindex="-1"])')];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last?.focus();
