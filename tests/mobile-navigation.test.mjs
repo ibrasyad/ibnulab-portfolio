@@ -76,3 +76,8 @@ test('search dialog restores focus to the element that opened it', () => {
   assert.match(header, /const returnFocus = searchReturnFocus;[\s\S]*searchReturnFocus = null;[\s\S]*returnFocus\?\.isConnected[\s\S]*!returnFocus\.closest\('\[hidden\]'\)[\s\S]*returnFocus\.focus\(\)/);
   assert.match(header, /else searchButton\?\.focus\(\)/);
 });
+
+
+test('global search clear control has a 44px minimum touch target', () => {
+  assert.match(styles, /\.search-clear\{[^}]*min-height:44px/);
+});
