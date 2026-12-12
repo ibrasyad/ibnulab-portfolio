@@ -347,3 +347,12 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Fixed the mobile menu's keyboard loop so focus cycles between the menu trigger and visible navigation links, rather than only wrapping between the first and last links.
 - This prevents Tab/Shift+Tab from escaping through the trigger while the menu is open and preserves the existing Escape, outside-dismissal, and responsive-close behavior.
 - Added source-level regression coverage. Real-device keyboard and screen-reader verification remains part of the open M10/M9 browser QA.
+
+
+### M11 featured-writing composition — 2026-12-12
+
+- Reconciled the homepage Featured writing component with the accepted specification: landscape cover image on the left, editorial metadata/title/excerpt on the right, with the image occupying roughly 50% of the horizontal feature.
+- On narrow screens, the existing single-column layout now naturally places the cover above the editorial text.
+- When a featured post has no cover, the text spans the available feature width rather than leaving an empty media column.
+- Added production-output regression coverage for image-before-text order and the desktop column proportions.
+- The hero continues to reuse the featured post's original cover as specified; no duplicate asset or new content was introduced.
