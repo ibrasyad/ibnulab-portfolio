@@ -61,8 +61,9 @@ test('header wordmark matches the accepted text-only lowercase reference', () =>
 });
 
 
-test('mobile menu keeps keyboard focus within its links and trigger', () => {
-  assert.match(header, /const focusable = \[menuButton, \.\.\.mobileNav\.querySelectorAll\('a\[href\]:not\(\[tabindex="-1"\]\)'\)\]/);
+test('mobile menu keeps keyboard focus within every visible header and menu control', () => {
+  assert.match(header, /const focusable = \\[menuButton, searchButton, \\.\\.\\.mobileNav\\.querySelectorAll/);
+  assert.match(header, /\.filter\(\(element\) => element instanceof HTMLElement && !element\.hidden/);
   assert.match(header, /event\.shiftKey && document\.activeElement === first/);
   assert.match(header, /!event\.shiftKey && document\.activeElement === last/);
   assert.match(header, /last\?\.focus\(\)/);
