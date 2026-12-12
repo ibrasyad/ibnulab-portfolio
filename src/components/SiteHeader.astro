@@ -8,7 +8,7 @@ const isActive = (href: string) => href === '/'
   : currentPath === href || currentPath.startsWith(href.endsWith('/') ? href : `${href}/`);
 const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : header.wordmark.font === 'custom' ? header.wordmark.customFontFamily : 'var(--font-display)';
 ---
-<header class="site-header" data-scroll-mode={header.scrollMode} data-background-mode={header.backgroundMode}
+<header class="site-header" data-scroll-mode={header.scrollMode} data-background-mode={header.backgroundMode} data-mobile-menu-mode={header.mobileMenuMode}
   style={{
     '--header-height': header.desktopHeight,
     '--header-height-mobile': header.mobileHeight,
@@ -45,6 +45,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
       </button>
     </div>
   </div>
+  <div class="mobile-nav-backdrop" aria-hidden="true" hidden></div>
   <nav id="mobile-navigation" class="mobile-nav" aria-label="Mobile navigation" hidden>
     <div class="mobile-nav__inner">
       {siteConfig.navigation.map((item) => <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class:list={{ 'is-active': isActive(item.href) }}>{item.label}</a>)}
@@ -64,6 +65,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   const header = document.querySelector('.site-header');
   const menuButton = document.querySelector('.menu-trigger');
   const mobileNav = document.querySelector('#mobile-navigation');
+  const mobileNavBackdrop = document.querySelector('.mobile-nav-backdrop');
   const searchDialog = document.querySelector('#site-search-dialog');
   const searchButton = document.querySelector('.search-trigger');
   const searchInput = document.querySelector('#site-search-input');
@@ -74,6 +76,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   const closeMenu = (restore = true) => {
     if (!menuButton || !mobileNav) return;
     mobileNav.hidden = true;
+    if (mobileNavBackdrop) mobileNavBackdrop.hidden = true;
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Open navigation');
     header?.classList.remove('menu-open');
@@ -85,6 +88,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     const open = menuButton.getAttribute('aria-expanded') === 'true';
     if (open) return closeMenu();
     mobileNav.hidden = false;
+    if (mobileNavBackdrop) mobileNavBackdrop.hidden = header?.dataset.mobileMenuMode !== 'drawer';
     menuButton.setAttribute('aria-expanded', 'true');
     menuButton.setAttribute('aria-label', 'Close navigation');
     header?.classList.add('menu-open');
@@ -95,6 +99,8 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   mobileNav?.addEventListener('click', (event) => {
     if (event.target instanceof HTMLAnchorElement) closeMenu(false);
   });
+
+  mobileNavBackdrop?.addEventListener('click', () => closeMenu());
 
   const normalize = (value) => value.toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
   const renderResults = (query) => {
