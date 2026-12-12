@@ -422,3 +422,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - A source review found several remaining compact navigation controls: header icon buttons were 42px square, the RSS footer control was 28px square, and footer/mobile navigation links relied on text-sized hit areas.
 - Standardized header icon buttons, desktop and mobile navigation links, footer links, and the RSS control to 44px minimum touch targets while preserving their existing typography, spacing, destinations, and quiet visual treatment.
 - Added regression coverage to the standard CI test command. This does not change navigation behavior or destinations.
+
+
+### M11 search clear touch target refinement — 2026-12-13
+
+- Source review found the global search dialog's explicit Clear search control had a 38px minimum height, below the 44px touch-target baseline now applied to navigation, archive filters, pagination, and article contents.
+- Increased the control to a 44px minimum height while preserving its inline editorial presentation, color, typography, and clear/focus behavior.
+- Added regression coverage to the existing shared-header test suite. Search behavior, indexing, and content are unchanged.
