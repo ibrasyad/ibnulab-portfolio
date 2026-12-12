@@ -57,5 +57,5 @@ test('global search provides an explicit clear-query control', () => {
 test('header wordmark matches the accepted text-only lowercase reference', () => {
   assert.match(config, /presentation: 'text-only'/);
   assert.match(header, /<span class="wordmark__text">ibnulab\.<\/span>/);
-  assert.doesNotMatch(header, /<span class="wordmark__symbol"/);
+  assert.match(header, /header\.wordmark\.presentation === 'symbol-and-text' && <span class="wordmark__symbol"/);
 });
