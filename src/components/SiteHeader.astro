@@ -74,6 +74,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   const searchClear = document.querySelector('#search-clear');
   let lastY = window.scrollY;
   let searchIndex;
+  let searchReturnFocus = null;
 
   // A restored scroll position is already active before the first scroll event.
   // Apply the matching background state immediately to avoid a transparent header.
@@ -200,6 +201,13 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
 
   const openSearch = async () => {
     if (!(searchDialog instanceof HTMLDialogElement) || searchDialog.open) return;
+    const activeElement = document.activeElement;
+    searchReturnFocus = activeElement instanceof HTMLElement
+      && activeElement !== document.body
+      && activeElement !== document.documentElement
+      && !mobileNav?.contains(activeElement)
+      ? activeElement
+      : searchButton;
     closeMenu(false);
     header?.classList.remove('is-hidden');
     searchDialog.showModal();
@@ -221,7 +229,12 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   });
   searchButton?.addEventListener('click', openSearch);
   document.querySelector('.search-close')?.addEventListener('click', () => searchDialog?.close());
-  searchDialog?.addEventListener('close', () => searchButton?.focus());
+  searchDialog?.addEventListener('close', () => {
+    const returnFocus = searchReturnFocus;
+    searchReturnFocus = null;
+    if (returnFocus?.isConnected && !returnFocus.closest('[hidden]')) returnFocus.focus();
+    else searchButton?.focus();
+  });
   searchDialog?.addEventListener('click', (event) => {
     if (event.target === searchDialog) searchDialog.close();
   });
