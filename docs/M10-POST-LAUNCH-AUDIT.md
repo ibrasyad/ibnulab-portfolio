@@ -312,3 +312,9 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - The homepage ordering and shared-header configuration work was merged in Portfolio PR #79. Main CI #372 passed, including the production-output suite; the Cloudflare PR preview for that change also completed successfully.
 - A second confirmed M11 gap is that `siteConfig.header.mobileMenuMode` already declared `fullscreen`, `drawer`, and `dropdown`, but the header always rendered the fullscreen treatment. The implementation now applies the configured mode, adds a dismissible backdrop for the drawer, and preserves focus-on-open, focus trapping, Escape-to-close, and expanded-state announcements.
 - Added standard-CI regression checks for the documented mode options, their styling hooks, and keyboard/backdrop dismissal behavior. This remains a source-level check; hands-on mobile and assistive-technology verification is still required under M9/M10.
+
+### M11 search usability follow-through — 2026-12-12
+
+- The accepted Site-wide Essentials specification calls for a helpful initial state in the global search dialog. Source inspection found that opening search with an empty query left the results region blank.
+- The dialog now displays concise guidance to search published writing by title, topic, or keyword. The existing no-results message remains distinct and unchanged.
+- Added a regression assertion to the shared header test suite. This is a small progressive-enhancement improvement; it does not change search indexing, matching, URLs, content, or network behavior.
