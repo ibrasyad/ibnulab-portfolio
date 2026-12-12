@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {
   getPostSlug,
@@ -140,4 +141,16 @@ test('page schema defaults published pages and rejects unsupported metadata', ()
   assert.equal(pageSchema.safeParse({ ...base, title: '' }).success, false);
   assert.equal(pageSchema.safeParse({ ...base, updatedAt: 'not-a-date' }).success, false);
   assert.equal(pageSchema.safeParse({ ...base, legacyField: true }).success, false);
+});
+
+
+test('recent-writing grid follows the documented desktop, tablet, and mobile breakpoints', async () => {
+  const [homepage, spec] = await Promise.all([
+    readFile(new URL('../src/pages/index.astro', import.meta.url), 'utf8'),
+    readFile(new URL('../docs/specs/HOMEPAGE-COMPONENT-SPEC.md', import.meta.url), 'utf8'),
+  ]);
+
+  assert.match(spec, /three-column grid on wide desktop layouts \\(starting around 1,024px and above\\), two columns at medium widths \\(around 640–1,023px\\), and one column on narrow mobile layouts/);
+  assert.match(homepage, /\\.grid\\{display:grid;grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\);gap:28px\\}@media\\(max-width:1023px\\)\\{\\.grid\\{grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\)\\}\\}/);
+  assert.match(homepage, /@media\\(max-width:560px\\)[\\s\\S]*?\\.grid\\{grid-template-columns:1fr/);
 });
