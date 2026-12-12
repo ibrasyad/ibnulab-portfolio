@@ -402,3 +402,9 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - The taxonomy filter pills and the Browse tags disclosure used compact text-sized hit areas, making them unnecessarily difficult to activate accurately on touch screens.
 - Increased the category links, disclosure summary, and individual tag links to a minimum 44px height while retaining the existing restrained pill styling and layout.
 - Added a regression test to the standard CI test command. Filtering destinations, active states, taxonomy behavior, and page content are unchanged.
+
+
+### M11 pagination touch target refinement — 2026-12-12
+
+- The archive pagination links were compact text-only targets. Increased the Previous/Next controls to a 44px minimum height with padded, pill-shaped hit areas that retain the quiet editorial treatment.
+- Added regression coverage to the standard CI test command. Pagination destinations, labels, page ordering, and crawlable links are unchanged.
