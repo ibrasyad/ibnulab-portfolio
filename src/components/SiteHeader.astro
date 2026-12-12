@@ -57,6 +57,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
     <div class="search-dialog__topline"><h2 id="search-dialog-title">Search Ibnulab</h2><button class="icon-button search-close" type="button" aria-label="Close search">×</button></div>
     <label class="visually-hidden" for="site-search-input">Search writing</label>
     <input id="site-search-input" class="search-input" type="search" placeholder="Search articles, notes, and ideas…" autocomplete="off" aria-controls="search-results" aria-describedby="search-dialog-hint" />
+    <button id="search-clear" class="search-clear" type="button" hidden>Clear search</button>
     <p id="search-dialog-hint" class="search-dialog__hint">Start typing to search across writing. Press Ctrl/⌘ K to open search.</p>
     <div id="search-results" class="search-results" role="region" aria-label="Search results" aria-live="polite"></div>
   </div>
@@ -70,6 +71,7 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   const searchButton = document.querySelector('.search-trigger');
   const searchInput = document.querySelector('#site-search-input');
   const searchResults = document.querySelector('#search-results');
+  const searchClear = document.querySelector('#search-clear');
   let lastY = window.scrollY;
   let searchIndex;
 
@@ -210,6 +212,12 @@ const wordmarkFont = header.wordmark.font === 'lora' ? 'var(--font-body)' : head
   };
 
   searchInput?.addEventListener('input', () => renderResults(searchInput.value));
+  searchClear?.addEventListener('click', () => {
+    if (!searchInput) return;
+    searchInput.value = '';
+    renderResults('');
+    searchInput.focus();
+  });
   searchButton?.addEventListener('click', openSearch);
   document.querySelector('.search-close')?.addEventListener('click', () => searchDialog?.close());
   searchDialog?.addEventListener('close', () => searchButton?.focus());
