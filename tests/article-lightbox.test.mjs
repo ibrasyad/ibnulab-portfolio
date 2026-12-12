@@ -16,3 +16,10 @@ test('lightbox exposes image descriptions once through the visible caption', asy
   assert.match(source, /viewerImage\.alt = '';[\s\S]*caption\.textContent = source\.alt \|\| ''/);
   assert.match(source, /<figcaption class="article-lightbox__caption"><\/figcaption>/);
 });
+
+
+test('mobile lightbox navigation controls retain 44px square touch targets', async () => {
+  const source = await readFile(new URL('../src/components/ArticleLightbox.astro', import.meta.url), 'utf8');
+
+  assert.match(source, /@media\(max-width:600px\)[\s\S]*\.article-lightbox__stage\{grid-template-columns:44px minmax\(0,1fr\) 44px;gap:6px\}[\s\S]*\.article-lightbox__nav\{width:44px;height:44px\}/);
+});

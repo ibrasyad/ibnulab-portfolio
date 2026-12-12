@@ -429,3 +429,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Source review found the global search dialog's explicit Clear search control had a 38px minimum height, below the 44px touch-target baseline now applied to navigation, archive filters, pagination, and article contents.
 - Increased the control to a 44px minimum height while preserving its inline editorial presentation, color, typography, and clear/focus behavior.
 - Added regression coverage to the existing shared-header test suite. Search behavior, indexing, and content are unchanged.
+
+
+### M11 mobile article lightbox touch target refinement — 2026-12-13
+
+- A source review found the lightbox's previous/next controls were reduced to 36×42px on viewports up to 600px, below the 44px touch-target baseline.
+- Increased both mobile arrow controls to 44×44px and reserved matching grid columns so their hit areas are not clipped by the image stage.
+- Added regression coverage to the existing lightbox test suite. Image selection, keyboard navigation, captions, and desktop presentation are unchanged.
