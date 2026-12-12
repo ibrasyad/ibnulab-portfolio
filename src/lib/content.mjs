@@ -20,10 +20,10 @@ export function normalizeTaxonomyList(values = []) {
 /** Derive a public slug from the content filename; frontmatter cannot override it. */
 export function getPostSlug(id) {
   return String(id ?? '')
-    .replaceAll('\\\\', '/')
+    .replaceAll('\\', '/')
     .replace(EXTENSION, '')
-    .replace(/\\/index$/i, '')
-    .replace(/^\\/+|\\/+$/g, '');
+    .replace(/\/index$/i, '')
+    .replace(/^\/+|\/+$/g, '');
 }
 
 /** Build a stable post URL from the filename-derived slug. */
@@ -65,7 +65,7 @@ export function getPostsByTaxonomy(posts, field, value) {
 }
 
 export function getReadingTime(content, wordsPerMinute = 220) {
-  const words = String(content ?? '').trim().split(/\\s+/).filter(Boolean).length;
+  const words = String(content ?? '').trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / wordsPerMinute));
 }
 
