@@ -33,6 +33,6 @@ test('mobile navigation closes when the viewport crosses into desktop layout', (
   assert.match(header, /matchMedia\('\(max-width: 760px\)'\)/);
   assert.match(header, /mobileBreakpoint\.addEventListener\('change'/);
   assert.match(header, /if \(event\.matches \|\| menuButton\?\.getAttribute\('aria-expanded'\) !== 'true'\) return/);
-  assert.match(header, /html\.mobile-menu-open/);
+  assert.match(styles, /html\.mobile-menu-open/);
   assert.match(header, /desktop-nav a\[aria-current="page"\]/);
 });
