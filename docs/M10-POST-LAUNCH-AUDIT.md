@@ -388,3 +388,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - The combined Writing archive already clamped an invalid or out-of-range `page` query value to the available result pages, but left the original value in the address bar. This could make the visible page disagree with the shareable URL after opening a stale link or navigating browser history.
 - The filter now replaces the current history entry when the requested page is invalid or exceeds the filtered result count. Normal user-driven filter and pagination changes continue to create history entries with `pushState`.
 - Added standard-CI source regression coverage. No post content, route structure, or discovery output changed.
+
+
+### M11 archive tag filter accessibility and touch usability — 2026-12-12
+
+- Replaced the main Writing archive's native multi-select tag control with a labelled checkbox group inside a semantic fieldset. Each tag is independently labelled and operable with keyboard, touch, and pointer input; checked states remain visible without relying on color alone.
+- The control continues to support multiple simultaneous tags with the existing AND matching semantics, URL query serialization, browser-history restoration, and clear action.
+- Added standard-CI source regression coverage. The full archive remains available without JavaScript; the interactive filters are still progressively revealed only when the enhancement initializes.
