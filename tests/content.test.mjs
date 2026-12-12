@@ -249,3 +249,14 @@ test('combined archive filters render every published post progressively and sup
   assert.ok(script.includes('state.tags.every'));
   assert.ok(script.includes('pageSize = 10'));
 });
+
+test('combined archive filters provide an explicit no-results state', async () => {
+  const [page, script] = await Promise.all([
+    readFile(new URL('../src/pages/writing/index.astro', import.meta.url), 'utf8'),
+    readFile(new URL('../src/scripts/archive-filters.js', import.meta.url), 'utf8'),
+  ]);
+  assert.ok(page.includes('data-filter-empty'));
+  assert.ok(page.includes('No writing matches these filters'));
+  assert.ok(script.includes("root.querySelector('[data-filter-empty]')"));
+  assert.ok(script.includes('empty.hidden = matches.length !== 0'));
+});
