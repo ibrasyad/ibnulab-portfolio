@@ -28,7 +28,7 @@ The written design baseline remains:
 
 A source-level check of the current production implementation confirms that the homepage has the agreed section order (compact hero, featured writing, recent writing, short About introduction) and the written hero headline/supporting line. This does not establish visual fidelity to the accepted screenshot; that comparison remains open.
 
-The current header renders a Unicode `✳` character as the wordmark symbol. The shared base layout does not declare a favicon or touch icon. Treat the glyph as a temporary stand-in, not finalized logo artwork; complete the mark and browser icon set in M11.
+The header now follows the owner's accepted text-only lowercase `ibnulab.` wordmark reference. No separate symbol, favicon, or touch icon artwork has been approved; do not invent or finalize brand assets in M11 without a new reference and explicit approval.
 
 The current About page content is a short generic introduction and does not yet contain the adapted legacy About biography/experience. This remains a content refinement task for M12.
 
@@ -36,7 +36,7 @@ The current About page content is a short generic introduction and does not yet 
 
 | Area | Finding | Classification / next step |
 |---|---|---|
-| Branding | The header currently uses a Unicode `✳` glyph as its symbol; the shared base layout does not declare a favicon/touch icon. No finalized logo artwork is present. The wordmark direction is recorded; the organic hand-drawn symbol is a preference, not finalized artwork. | M11: finalize symbol, horizontal wordmark, favicon, and required formats against the accepted visual reference. |
+| Branding | The header uses the accepted text-only lowercase `ibnulab.` wordmark. No symbol, favicon, or touch icon artwork has been approved. | Keep the text-only wordmark; defer separate brand artwork until the owner supplies or approves a specific asset. |
 | Contact page | The route renders its editable Markdown content from the Pages collection and keeps email/profile actions in site configuration (Portfolio PR #55). The current copy still says public contact details have not been added. | M12: refine the page copy and add only explicitly approved public contact/profile links; do not introduce a backend form or expose private details. |
 | About page | The migrated site is missing the previous About content. The source biography exists in the legacy Shirone repository, but its old formatting should not be copied wholesale. | M12: rewrite/adapt into the accepted first-person, conversational About structure in `STATIC-PAGES-SPEC.md`; preserve factual experience and measurable outcomes. |
 | Gold Price Tracker dashboard | The legacy `/dashboard/` route used this Looker Studio report: `https://datastudio.google.com/embed/reporting/a92f4650-168c-431c-ac80-37e4836eb526/page/p_ncx16zw10d`, associated with [Gold Price Tracker](https://ibnulab.com/writing/2025-11-20-gold-price-tracker/). | M12: place the responsive embed in the article rather than recreate a standalone dashboard route. Include an accessible title, direct-open link, and graceful fallback. |
@@ -395,3 +395,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - Replaced the main Writing archive's native multi-select tag control with a labelled checkbox group inside a semantic fieldset. Each tag is independently labelled and operable with keyboard, touch, and pointer input; checked states remain visible without relying on color alone.
 - The control continues to support multiple simultaneous tags with the existing AND matching semantics, URL query serialization, browser-history restoration, and clear action.
 - Added standard-CI source regression coverage. The full archive remains available without JavaScript; the interactive filters are still progressively revealed only when the enhancement initializes.
+
+
+### M11 forced-colors keyboard focus — 2026-12-12
+
+- Portfolio PR #104 adds a system-color outline for `:focus-visible` in Windows forced-colors mode and removes the shadow-only dependency for that mode. The regular sage focus treatment remains unchanged.
+- Added a regression test for the forced-colors override. GitHub Actions and the Cloudflare Workers Builds preview passed; PR #104 was merged.
+- This is source-level verification only. Hands-on keyboard, browser, and assistive-technology QA remains open under M9/M10.
