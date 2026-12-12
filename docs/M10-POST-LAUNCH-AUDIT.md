@@ -451,3 +451,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - A deeper keyboard-order review found that the mobile menu's focus loop skipped the still-visible Search button. Because Search sits between the menu trigger and the mobile navigation in DOM order, pressing Tab from the menu trigger could move focus outside the intended loop.
 - Added the Search trigger to the loop in its actual DOM order and filter out unavailable/hidden controls. Tab and Shift+Tab now wrap across the menu trigger, Search, and mobile navigation links without skipping an interactive control.
 - Updated the shared-header regression test to assert the complete visible focus sequence. Automated source coverage does not replace hands-on keyboard and assistive-technology QA, which remains open.
+
+
+### M11 responsive viewport and safe-area refinement — 2026-12-13
+
+- Hardened the global search dialog against short mobile viewports: it now has a viewport-relative maximum height, internal vertical scrolling, and contained scroll chaining, with a dynamic-viewport enhancement where supported.
+- Added a viewport-height fallback and bottom safe-area padding to mobile navigation, preventing long navigation lists from extending beneath device home indicators on compact screens. The mobile footer also accounts for the bottom safe area.
+- Added focused regression tests and included them in the standard CI suite. This is source-level responsive coverage; device/browser testing remains outstanding.
