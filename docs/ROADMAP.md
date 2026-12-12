@@ -55,12 +55,12 @@ See [M10 post-launch audit](M10-POST-LAUNCH-AUDIT.md) for the reconciled finding
 
 ## M11 — High-impact UX and design improvements
 
-**Current checkpoint (2026-12-12):** The owner approved starting M11 while M9/M10 browser and production verification remains outstanding. The first implementation pass corrected homepage Featured/Recent ordering and wired the existing header typography/color settings. The next pass implements the already-documented fullscreen, drawer, and dropdown mobile-menu modes. See the M10 audit's M11 implementation log.
+**Current checkpoint (2026-12-12):** M11 has corrected homepage Featured/Recent ordering, wired header settings and the documented mobile-menu modes, refined search states and homepage composition, and added responsive/accessibility fixes across archive filters, article lightbox, image grids, and writing cards (PRs #79–#95 merged). PR #96 moves the accepted homepage hero copy and layout options into typed site configuration, fixes the no-cover text-led layout, and ensures the new homepage/lightbox regression tests run in standard CI. M9/M10 production and hands-on browser verification remains open; see the M10 audit's M11 implementation log.
 
 **Outcome:** Address the highest-value experience improvements identified in M10.
 
 - Align homepage and archive content ordering with their distinct editorial roles.
-- Finalize the approved wordmark symbol and required browser icon assets against the accepted visual direction.
+- Preserve the accepted text-only lowercase wordmark. Do not invent symbol artwork; create browser icon assets only after their artwork is separately approved.
 - Close verified navigation, responsive, and accessibility gaps without adding unnecessary configuration.
 - Refine important page layouts and interaction patterns while preserving the warm editorial design.
 - Keep changes focused on measurable user experience gains.
