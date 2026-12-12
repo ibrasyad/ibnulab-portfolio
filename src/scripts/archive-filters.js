@@ -1,7 +1,7 @@
 import { buildArchiveSearch, parseArchiveFilterState } from '../lib/archive-filter-state.mjs';
 
 const root = document.querySelector('[data-writing-archive]');
-if (root) {
+if (root && root.querySelector('[data-archive-list]')) {
   const category = root.querySelector('[data-filter-category]');
   const tags = root.querySelector('[data-filter-tags]');
   const list = root.querySelector('[data-archive-list]');
