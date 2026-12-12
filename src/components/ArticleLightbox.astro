@@ -51,7 +51,9 @@
       activeIndex = (index + images.length) % images.length;
       const source = images[activeIndex];
       viewerImage.src = source.currentSrc || source.src;
-      viewerImage.alt = source.alt || '';
+      // The visible figcaption carries the source description; keeping the
+      // adjacent image decorative avoids announcing the same text twice.
+      viewerImage.alt = '';
       caption.textContent = source.alt || '';
       count.textContent = `${activeIndex + 1} / ${images.length}`;
       const restoreThumbnailFocus = thumbnails.contains(document.activeElement);
