@@ -318,3 +318,10 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - The accepted Site-wide Essentials specification calls for a helpful initial state in the global search dialog. Source inspection found that opening search with an empty query left the results region blank.
 - The dialog now displays concise guidance to search published writing by title, topic, or keyword. The existing no-results message remains distinct and unchanged.
 - Added a regression assertion to the shared header test suite. This is a small progressive-enhancement improvement; it does not change search indexing, matching, URLs, content, or network behavior.
+
+
+### M11 global search empty and clear states — 2026-12-12
+
+- Portfolio PR #83 adds a helpful initial prompt when the global search dialog opens before a query is entered; the no-results state remains distinct.
+- The same search follow-through adds an explicit, keyboard-operable **Clear search** control while a query is present. Activating it empties the query, restores the initial prompt, and returns focus to the search input. This supplements the browser-native search-input clear affordance and makes the accepted requirement explicit across browsers.
+- Regression coverage protects the initial empty prompt, separate no-results message, and clear-query behavior. Search indexing, matching, URLs, and published content are unchanged.
