@@ -245,6 +245,8 @@ test('combined archive filters render every published post progressively and sup
   assert.ok(page.includes('data-archive-row'));
   assert.ok(page.includes('data-filter-tags'));
   assert.ok(script.includes('history.pushState'));
+  assert.ok(script.includes('history.replaceState'));
+  assert.ok(script.includes("const rawPage = new URLSearchParams(location.search).get('page')"));
   assert.ok(script.includes("window.addEventListener('popstate'"));
   assert.ok(script.includes('state.tags.every'));
   assert.ok(script.includes('pageSize = 10'));
