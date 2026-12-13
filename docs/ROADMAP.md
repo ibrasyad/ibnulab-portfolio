@@ -13,7 +13,7 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M12 | Content, case studies, and portfolio refinement | In progress — implementation delivered; contact-link approval and published-site acceptance remain |
 | M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
 | M14 | Responsive visual refinement | Implementation complete; visual acceptance remains |
-| M15 | Article reading experience and content controls | Implementation complete; article QA remains |
+| M15 | Article reading experience and content controls | Implementation complete; production-output regression covered; article QA remains |
 | M16 | Visual identity and media | Implementation delivered — hero and palette accepted; responsive/media acceptance and owner asset decisions remain |
 
 **Working priority:** run the consolidated M9/M10/M14/M15 acceptance pass against the now-stable visual identity. M13 performance work starts with measurement, not speculative optimization.
@@ -76,9 +76,9 @@ Do not invent personal facts or publish unapproved contact details.
 
 ## M15 — Article reading experience and content controls
 
-**Implementation complete.** PR #125 adds optional per-post `toc` behavior: `true` forces a TOC when eligible headings exist, `false` suppresses it, and omission preserves the automatic threshold. PR #126 emits Schema.org `dateModified` only for genuinely updated posts. Both PRs passed CI and their Cloudflare previews were confirmed deployed; post-merge main CI and Workers Build passed.
+**Implementation complete.** PR #125 adds optional per-post `toc` behavior: `true` forces a TOC when eligible headings exist, `false` suppresses it, and omission preserves the automatic threshold. PR #126 emits Schema.org `dateModified` only for genuinely updated posts. Both PRs passed CI and their Cloudflare previews were confirmed deployed; post-merge main CI and Workers Build passed. PR #147 adds production-output regression assertions for the exact `datePublished`/`dateModified` values on a genuinely updated post and confirms `dateModified` is omitted for a post without `updatedAt`.
 
-**Acceptance remains open:** Browser-check forced-on, forced-off, and automatic TOC behavior; confirm no empty TOC appears; inspect structured data for updated and never-updated posts.
+**Acceptance remains open:** Browser-check forced-on, forced-off, and automatic TOC behavior; confirm no empty TOC appears; inspect structured data for updated and never-updated posts; PR #147 now protects this behavior in CI.
 
 ## M16 — Visual identity and media
 
