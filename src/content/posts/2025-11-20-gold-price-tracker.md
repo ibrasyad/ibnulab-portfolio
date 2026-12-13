@@ -1,9 +1,9 @@
 ---
-title: Gold Price Tracker (Galeri 24 Data Scrapping)
+title: "Gold Price Tracker: Galeri 24 Data Scraping"
 published: 2026-01-28
 publishedAt: 2026-01-28
-updated: ""
-description: A project which mainly to help gain insight in gold prices for personal investment. Data is scrapped from Galeri 24, which I understand is not the exact price, but should be enough as an overall picture.
+updatedAt: 2026-12-13
+description: A small automated project that collects publicly listed Galeri 24 gold prices and presents the history in a Looker Studio dashboard.
 image: screenshot-2025-11-20-145215.png
 tags:
   - Portfolio
@@ -29,25 +29,34 @@ coverImage: "/images/2025-11-20-gold-price-tracker/screenshot-2025-11-20-145215.
 coverAlt: "Gold Price Tracker (Galeri 24 Data Scrapping)"
 ---
 
-# What is this? And Why?
+# What is this?
 
-This is a data scrapping project to get the price of gold (some brands and weights) everyday. The data is collected from [Galeri 24 website](https://galeri24.co.id/harga-emas). In short, it will automatically extract the data, transform it, and load into our "database". I know, I know, it's a terrible joke that I mention "database" but it's stored on Google Sheets. But it was easy to test, and I wanted to see how long until I see some errors. But yeah, next plan is to store this into BigQuery maybe, but that will be for much later.
+The Gold Price Tracker is a small data-scraping project that collects the listed prices of selected gold brands and weights from the [Galeri 24 website](https://galeri24.co.id/harga-emas). The data is collected on a daily schedule, transformed, and stored in Google Sheets.
 
-Well, this was started from my wife. We were wondering when would be the best time to buy gold. While I could easily look up what other people have built to track price of gold, I just thought "I could just do it myself, couldn't I?". 
+The idea started with a question from my wife: when might be a good time to buy gold? Rather than look for another tracker, I thought it would be a useful project to build one myself—and a good excuse to experiment with a simple automated data pipeline.
 
-Well, so here we are, a dataset that will continuously track the price of gold daily. This is not perfect, nor this is accurate. Why? Because usually it'll be different when you actually go visit and buy, it is especially specific for Galeri 24 and might be different for other store. The simplest I could do for now is to scrap the [Galeri 24 website](https://galeri24.co.id/harga-emas) and get the price from there. I'm not quite sure when they change the price on their website, but I just take a guess and choose 12 PM.
+I use noon as the collection time. That's an approximation, not a claim about when Galeri 24 updates its website. The listed online prices are also not guaranteed to match the price offered in a store or at the moment of purchase.
 
-You can check the [Result Data Here](https://docs.google.com/spreadsheets/d/1BCR_IbhFWSIR1faz9UJXItLHSOicaSWofymvDCSuq_E/edit?usp=sharing). It's shared publicly, and you can use it if you want. I'd be happy if you give credits, but eh, it's nothing much, I just need reason to do fun projects like this.
+## Explore the data
 
-# What's next?
+The underlying [Google Sheets dataset](https://docs.google.com/spreadsheets/d/1BCR_IbhFWSIR1faz9UJXItLHSOicaSWofymvDCSuq_E/edit?usp=sharing) is public. I also built a Looker Studio dashboard to make the history easier to explore.
 
-For the data collection part, this should be it for now. But I do have some plan for what I might do next:
+<div class="dashboard-embed" role="region" aria-label="Gold Price Tracker interactive dashboard">
+  <iframe
+    src="https://datastudio.google.com/embed/reporting/a92f4650-168c-431c-ac80-37e4836eb526/page/p_ncx16zw10d"
+    title="Gold Price Tracker — Galeri 24 price history dashboard"
+    loading="lazy"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+  ></iframe>
+</div>
 
-1. As mentioned, when Google Sheets can't handle it anymore, I'll need to move it to BigQuery, cause it's free there and I can easily connect it to Looker Studio.
-2. And as I *just* mentioned, I want to make a dashboard for it, making it easier to access and get insight to for other people, and I'm 90% sure I'll go with Looker Studio. The reason is very simple, it's cheap, easy to use, and anyone can access it.
+If the dashboard doesn't load in your browser, [open the Gold Price Tracker directly in Looker Studio](https://datastudio.google.com/embed/reporting/a92f4650-168c-431c-ac80-37e4836eb526/page/p_ncx16zw10d).
 
-Oh by the way, if you have any suggestion or want to discuss, feel free to contact me. Hit me up if you make something cool from this dataset.
+## What I might improve next
 
-# Thanks to
+For now, Google Sheets is enough for this experiment. If the dataset grows beyond what is comfortable to manage there, the next step would be moving the storage layer to BigQuery. That would also make it easier to build on the data in Looker Studio.
 
-Thanks to Galeri 24 for making their pricing data publicly available. Based on their robots.txt, this scraping activity is permitted. However, if this project causes any issues or violates any policy, please contact me.
+## Thanks to
+
+Thanks to Galeri 24 for making its pricing information publicly available. I reviewed its robots.txt when building this project. If this activity causes an issue or conflicts with a policy, please contact me.

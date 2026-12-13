@@ -155,9 +155,13 @@ test('About and Contact routes render their editable Pages collection content', 
     read('contact/index.html'),
   ]);
 
-  assert.ok(about.includes('I have always been the kind of person who learns by following curiosity.'));
-  assert.ok(contact.includes('happy to hear from you'));
-  assert.ok(contact.includes('a question, an idea to exchange'));
+  assert.ok(about.includes("M. Ibnu Rasyad"));
+  assert.ok(about.includes('data analyst and tech educator'));
+  assert.ok(about.includes('PT Health Today Indonesia'));
+  assert.ok(about.includes('more than 500 students'));
+  assert.ok(about.includes('MelonEats, a recipe finder'));
+  assert.ok(contact.includes('glad to hear from you'));
+  assert.ok(contact.includes('data and automation'));
   assert.ok(!contact.includes('Have a question, an idea to share, or just want to say hello?'));
 });
 
@@ -168,6 +172,14 @@ test('homepage About preview and footer RSS link follow the editorial layout', a
   assert.ok(html.includes('class="about"'));
   assert.ok(html.includes('href="/rss.xml"'));
   assert.ok(html.includes('aria-label="RSS feed"'));
+});
+
+test('Gold Price Tracker article embeds its dashboard with an accessible direct-open fallback', async () => {
+  const html = await read('writing/2025-11-20-gold-price-tracker/index.html');
+  assert.ok(html.includes('title="Gold Price Tracker — Galeri 24 price history dashboard"'));
+  assert.ok(html.includes('https://datastudio.google.com/embed/reporting/a92f4650-168c-431c-ac80-37e4836eb526/page/p_ncx16zw10d'));
+  assert.ok(html.includes('open the Gold Price Tracker directly in Looker Studio'));
+  assert.ok(html.includes('class="dashboard-embed"'));
 });
 
 test('representative post routes are generated', async () => {
