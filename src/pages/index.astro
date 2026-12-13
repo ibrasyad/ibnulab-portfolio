@@ -14,14 +14,14 @@ const heroImage=hero.image?.src?hero.image:null;
 ---
 <BaseLayout title="Ibnulab" currentPath="/">
 <div class="home">
-<section class:list={['hero', `hero--${hero.composition}`, `hero--align-${hero.textAlignment}`, {'hero--without-image': !heroImage, 'hero--hide-image-mobile': !hero.showImageOnMobile}]}>
+<section class:list={['hero', `hero--${hero.composition}`, `hero--align-${hero.textAlignment}`, {'hero--without-image': !heroImage, 'hero--background-image': !!heroImage, 'hero--hide-image-mobile': !hero.showImageOnMobile}]}>
   <div class="hero__copy">
     <p class="eyebrow">{hero.eyebrow}</p>
     <h1>{hero.headline.lead}<span>{hero.headline.accent}</span> <em>{hero.headline.script}</em></h1>
     <p class="support">{hero.supportingText}</p>
     <a class="action" href={hero.ctaHref}>{hero.ctaLabel} ↗</a>
   </div>
-  {heroImage&&<div class="hero-image" aria-hidden={!heroImage.alt}><img src={heroImage.src} alt={heroImage.alt||''} fetchpriority="high"/></div>}
+  {heroImage&&<div class="hero-image" aria-hidden="true"><img src={heroImage.src} alt="" fetchpriority="high"/></div>}
 </section>
 {featured&&<section class="section"><div class="section-head"><div><p class="eyebrow">A place to begin</p><h2>Featured writing</h2></div><a href="/writing/">All writing →</a></div><a class:list={["feature", { "feature--without-image": !featuredCover }]} href={getPostUrl(featured)}>{featuredCover&&<img src={featuredCover.src} alt={featuredCover.alt} loading="lazy"/>}<div><p class="feature-meta">{featured.data.category} · Featured</p><h3>{featured.data.title}</h3><p>{featured.data.description}</p><span>Read the post →</span></div></a></section>}
 {recent.length>0&&<section class="section recent"><div class="section-head"><div><p class="eyebrow">Fresh from the notebook</p><h2>Recent writing</h2></div><a href="/writing/">Browse the archive →</a></div><div class="grid">{recent.map(post=><PostCard post={post}/>)}</div></section>}
@@ -105,4 +105,22 @@ const heroImage=hero.image?.src?hero.image:null;
   .about{min-height:0;margin-top:56px;padding:20px}
   .about h2{font-size:30px}
 }
+
+/* M16: treat the dedicated artwork as part of the hero canvas, not a boxed image. */
+.hero--background-image{position:relative;display:block;min-height:420px;padding:64px 0 76px;isolation:isolate}
+.hero--background-image .hero__copy{position:relative;z-index:1;max-width:610px}
+.hero--background-image .hero-image{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.hero--background-image .hero-image img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center right;mix-blend-mode:multiply;filter:saturate(.78) contrast(.96);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.04) 20%,rgba(0,0,0,.52) 55%,#000 82%),linear-gradient(0deg,transparent 0%,#000 14%,#000 88%,transparent 100%);mask-composite:intersect}
+@media(max-width:800px){
+  .hero--background-image{min-height:380px;padding:42px 0 48px}
+  .hero--background-image .hero__copy{max-width:560px}
+  .hero--background-image .hero-image{inset:0;width:100%;height:100%;opacity:.42}
+  .hero--background-image .hero-image img{object-position:72% center;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 24%,#000 82%),linear-gradient(0deg,transparent 0%,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+}
+@media(max-width:560px){
+  .hero--background-image{min-height:390px;padding:38px 0 42px}
+  .hero--background-image .hero-image{opacity:.30}
+  .hero--background-image .hero-image img{object-position:72% center}
+}
+
 </style>
