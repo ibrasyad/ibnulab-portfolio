@@ -9,6 +9,8 @@ export function parseArchiveFilterState(searchParams, categories = [], tags = []
   return {
     category: categoryKeys.has(rawCategory) ? rawCategory : '',
     tags: selectedTags,
+    dateFrom: /^\d{4}-\d{2}-\d{2}$/.test(searchParams.get('from') || '') ? searchParams.get('from') : '',
+    dateTo: /^\d{4}-\d{2}-\d{2}$/.test(searchParams.get('to') || '') ? searchParams.get('to') : '',
     page: Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1,
   };
 }
@@ -24,6 +26,8 @@ export function buildArchiveSearch(state) {
   const params = new URLSearchParams();
   if (state.category) params.set('category', state.category);
   for (const tag of state.tags) params.append('tag', tag);
+  if (state.dateFrom) params.set('from', state.dateFrom);
+  if (state.dateTo) params.set('to', state.dateTo);
   if (state.page > 1) params.set('page', String(state.page));
   return params.toString();
 }
