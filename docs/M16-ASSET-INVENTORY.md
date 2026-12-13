@@ -10,7 +10,7 @@
 - The Studio Media Library supports shared uploads, selecting existing post-associated images for reuse, and setting a homepage hero. The authenticated Studio Media API is protected by Cloudflare Access; this audit does not claim a live authenticated Studio inspection.
 - `src/config/site.ts` has a dedicated homepage hero `image.src` and `image.alt`; both remain empty until the new artwork is uploaded and selected through Studio.
 - The site-wide social preview `defaultImage` and `defaultImageAlt` remain empty pending a separate owner decision.
-- The accepted header identity remains the text-only lowercase `ibnulab.` wordmark in Playfair Display. A small typographic `i` favicon is being introduced; it is a browser icon, not a replacement header logo.
+- The accepted header identity remains the text-only lowercase `ibnulab.` wordmark in Playfair Display. The matching typographic `i` SVG favicon is now implemented at `public/favicon.svg` and linked in the shared document head; it is a browser icon, not a replacement header logo.
 
 ## Homepage visual direction
 
@@ -25,9 +25,15 @@ The owner reconfirmed the original warm editorial design reference on 2026-12-13
 
 ## Dedicated homepage hero artwork
 
-A new, original, text-free editorial workspace image was generated specifically for the homepage identity on 2026-12-13. It uses warm cream light, natural greenery, books/notebooks, and a quiet desk composition, with visual weight toward the right so the left side can carry the homepage introduction.
+A new, original, text-free editorial workspace image was generated specifically for the homepage identity on 2026-12-13. The optimized upload-ready file is:
 
-**Integration status:** generated, but not yet uploaded to Studio Media Library or selected in `src/config/site.ts`. Keep the homepage hero unset until the owner uploads the generated asset through Studio and assigns meaningful alt text. Do not substitute a post cover.
+- Filename: `ibnulab-editorial-hero.webp`
+- Dimensions: 1672 × 941 px
+- Format: WebP
+- File size: 81,480 bytes (about 80 KB)
+- Intended shared-library path after upload: `/images/library/ibnulab-editorial-hero.webp`
+
+**Integration status:** generated and optimized, but not yet uploaded to Studio Media Library or selected in `src/config/site.ts`. Keep the homepage hero unset until the owner uploads the asset through Studio and assigns meaningful alt text. Do not substitute a post cover.
 
 ## Existing post-associated assets
 
@@ -60,8 +66,8 @@ A new, original, text-free editorial workspace image was generated specifically 
 
 ## Next steps
 
-1. Owner uploads the newly generated editorial hero image through Studio's Media Library.
-2. Select that uploaded asset as the homepage hero and add concise alt text describing the image.
+1. Owner uploads `ibnulab-editorial-hero.webp` through Studio's Media Library as a shared image.
+2. Select that uploaded asset as the homepage hero and add concise alt text, for example: “A sunlit desk with a notebook, books, a ceramic mug, and a leafy plant.”
 3. Review desktop and mobile hero crops against the accepted reference.
 4. Decide separately whether to approve a site-wide social-preview fallback; do not infer that the homepage hero should automatically become the social fallback.
 
