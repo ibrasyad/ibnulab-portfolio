@@ -465,3 +465,53 @@ test('homepage featured writing places its cover before editorial text', async (
   assert.ok(textIndex >= 0, 'Expected featured editorial metadata');
   assert.ok(imageIndex < textIndex, 'Expected the featured cover to appear before the editorial text');
 });
+
+test('RSS entries are newest-first by publication date regardless of pinned status', async () => {
+  const feed = await read('rss.xml');
+  const dates = [...feed.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)].map((match) => Date.parse(match[1]));
+  assert.ok(dates.length > 1, 'Expected multiple RSS entries for ordering verification');
+  assert.ok(dates.every(Number.isFinite), 'Every RSS publication date should parse');
+  for (let index = 1; index < dates.length; index += 1) {
+    assert.ok(dates[index - 1] >= dates[index], 'RSS entries must be ordered newest-first');
+  }
+});
+
+test('sitemap contains every category, tag, and paginated archive with a self canonical', async () => {
+  const [searchIndex, sitemap] = await Promise.all([read('search-index.json'), read('sitemap.xml')]);
+  const posts = JSON.parse(searchIndex);
+  const urls = [...sitemap.matchAll(/<loc>(https:\/\/ibnulab\.com[^<]*)<\/loc>/g)].map((match) => new URL(match[1]));
+  const archiveUrls = urls.filter(({ pathname }) => pathname === '/writing/' || /^\/writing\/(?:page\/\d+\/|category\/|tag\/)/.test(pathname));
+  const expected = new Set(['/writing/']);
+  const counts = new Map();
+  for (const post of posts) {
+    const category = post.category.toLowerCase().trim().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const categoryKey = 'category:' + category;
+    counts.set(categoryKey, (counts.get(categoryKey) ?? 0) + 1);
+    expected.add('/writing/category/' + category + '/');
+    for (const value of post.tags ?? []) {
+      const tag = value.toLowerCase().trim().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const key = 'tag:' + tag;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+      expected.add('/writing/tag/' + tag + '/');
+    }
+  }
+  for (const [key, count] of counts) {
+    if (count <= 10) continue;
+    const [type, slug] = key.split(':');
+    for (let page = 2; page <= Math.ceil(count / 10); page += 1) {
+      expected.add('/writing/' + type + '/' + slug + '/page/' + page + '/');
+    }
+  }
+  if (posts.length > 10) expected.add('/writing/page/2/');
+  for (const pathname of expected) {
+    assert.ok(urls.some((url) => url.pathname === pathname), 'Expected sitemap URL ' + pathname);
+  }
+  assert.ok(archiveUrls.length >= expected.size, 'Expected all archive routes to be represented in sitemap');
+  for (const url of archiveUrls) {
+    const route = url.pathname.replace(/^\/+|\/+$/g, '');
+    const file = route ? route + '/index.html' : 'index.html';
+    assert.equal(await exists(file), true, 'Expected generated archive route ' + url.pathname);
+    const html = await read(file);
+    assert.ok(html.includes('<link rel="canonical" href="' + url.href + '"'), 'Expected self canonical for ' + url.pathname);
+  }
+});
