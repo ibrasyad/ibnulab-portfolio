@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-11  
 **Status:** In progress  
-**Scope:** Evidence gathering, specification reconciliation, backlog preparation, and a record of approved follow-through. The owner approved starting M11 on 2026-12-12 while M9/M10 verification remains open; this does not close or waive any M9/M10 checklist item.
+**Scope:** Evidence gathering, specification reconciliation, backlog preparation, and a record of approved follow-through. The owner approved M11 and subsequent focused implementation milestones while M9/M10 verification remains open; this does not close or waive any M9/M10 checklist item.
 
 ## Purpose
 
@@ -83,7 +83,7 @@ The following are existing accepted requirements, not new feature proposals:
 ## Milestone boundaries
 
 - **M9 — Content verification:** finish migrated content/assets/URL checks, Studio adapter compatibility (including `featured` and `pinned` round-trip), and regression tests. Do not redesign here.
-- **M10 — Post-launch review:** complete evidence-based live-site/spec comparison and maintain a prioritized backlog. M11 implementation is separately approved; M12 and M13 remain deferred.
+- **M10 — Post-launch review:** complete evidence-based live-site/spec comparison and maintain a prioritized backlog. M11 implementation is separately approved; M12 and M13 have since received implementation work; see the current roadmap for their reconciled status and remaining deliverables.
 - **M11 — High-impact UX/design:** implement source-confirmed alignment and responsive/accessibility refinements against the accepted reference. The text-only wordmark is the approved current header; separate logo artwork and favicon/touch icons are deferred pending owner approval.
 - **M12 — Content refinement:** adapt and publish the About content, integrate the Looker Studio dashboard into the Gold Price Tracker article, and refine priority case studies/content.
 - **M13 — Performance/SEO/discoverability:** measure first, then improve image delivery, metadata, structured data, indexing, feeds, sitemap, and production performance where evidence supports it.
@@ -465,3 +465,16 @@ This is the evidence-based M10 proposal. Priorities are relative, not a promise 
 - The third planned M11 batch reconciles the audit's branding notes with the owner's confirmed text-only `ibnulab.` wordmark direction. No symbol, favicon, or touch-icon artwork is fabricated; those assets remain deferred until an approved mark is supplied.
 - Added the responsive viewport/safe-area regression suite to the standard `npm test` command. This closes the final test-runner coverage gap identified during the M11 review.
 - M11 source-level implementation batches are complete. The open checklist below remains authoritative for hands-on browser/device/assistive-technology QA and the accepted-reference visual comparison; these have not been represented as completed by automated tests.
+
+
+## Milestone delivery reconciliation — 2026-12-13
+
+The active roadmap now records the delivered implementation through M15 and separates implementation completion from hands-on acceptance:
+
+- **M11:** Source-level implementation batches PRs #79–#97 are complete. Visual, responsive, keyboard, and screen-reader acceptance remains open.
+- **M12:** Shared Media Library upload/reuse and safe deletion were delivered in PR #100, with subsequent Studio/Portfolio workflow and editorial refinements. Content work remains: adapted About biography, refined Contact copy and approved public links, Gold Price Tracker dashboard embed in its article, and priority case-study refinement.
+- **M13:** SEO/discovery changes in PRs #121–#122 are implemented. Performance measurement and any evidence-justified optimization remain open. The site-wide social preview fallback remains unselected pending owner asset choice.
+- **M14:** Responsive homepage and archive/reading-rhythm refinements in PRs #123–#124 are implemented; hands-on visual acceptance remains open.
+- **M15:** Per-post TOC controls in PR #125 and accurate Schema.org modification dates in PR #126 are implemented. Browser acceptance of TOC states and structured metadata remains open.
+
+These merged changes do not resolve the outstanding M9 live-production/Studio browser checks or M10 accepted-reference and hands-on QA. Do not mark those milestones complete based on CI alone.
