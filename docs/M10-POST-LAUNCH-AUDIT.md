@@ -497,6 +497,8 @@ A preliminary tree inspection found existing post-specific covers and supporting
 
 ### Studio Media Library audit (2026-12-13)
 
+A file-by-file source inventory with byte sizes, likely roles, reuse shortlist, and explicit inspection limitations is recorded in [`M16-ASSET-INVENTORY.md`](./M16-ASSET-INVENTORY.md). The current featured Passenger Satisfaction cover and the Welcome to My World cover are only candidates for visual review; neither has been selected as the homepage hero.
+
 The Studio implementation was checked against Studio PR #100 (shared Media Library and safe content deletion). The picker supports browsing post-associated images across posts as well as images uploaded directly to the shared library; selected images are inserted using their actual stored paths. The shared library uses `public/images/library/`, and the Studio Media section can also set the homepage hero from an existing image. These capabilities mean suitable existing post media can be reused rather than copied.
 
 A repository-tree inventory of the Portfolio `main` and `studio-pending` branches found existing post-associated assets under `public/images/<post-slug>/` (including covers and supporting analysis charts for Customer Growth, MelonEats, Passenger Satisfaction, Masterclass, Gold Price Tracker, and other posts), but no files currently under `public/images/library/` in either snapshot. This is a source-tree observation, not a live Studio UI inspection; Studio's authenticated Media API is behind Cloudflare Access.
