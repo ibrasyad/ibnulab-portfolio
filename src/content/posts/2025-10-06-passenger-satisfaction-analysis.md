@@ -1,7 +1,8 @@
 ---
 title: Passenger Satisfaction Analysis
-description: A data analysis project examining passenger satisfaction, service priorities, and customer segments for Revo Air.
+description: A Revo Air passenger survey analysis using exploratory analysis, correlation, and clustering to identify satisfaction gaps and service priorities.
 publishedAt: 2024-11-15
+updatedAt: 2026-12-13
 type: project
 category: Project
 tags:
@@ -11,7 +12,7 @@ tags:
   - K-Means
   - Correlation
 coverImage: "/images/2025-10-06-passenger-satisfaction-analysis/cover passenger.jpg"
-coverAlt: "Passenger Satisfaction Analysis"
+coverAlt: "Passenger satisfaction analysis for Revo Air"
 draft: false
 pinned: true
 featured: true
