@@ -283,6 +283,25 @@ test('generated HTML includes canonical and social metadata', async () => {
   assert.ok(html.includes('application/ld+json'));
 });
 
+test('article structured data emits dateModified only for posts with updatedAt', async () => {
+  const [updatedHtml, neverUpdatedHtml] = await Promise.all([
+    read('writing/2025-11-20-gold-price-tracker/index.html'),
+    read('writing/2025-10-06-guest-speaker-revou-masterclass-data-analytics/index.html'),
+  ]);
+  const parseArticle = (html, label) => {
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(match, `Expected structured data for ${label}`);
+    return JSON.parse(match[1]);
+  };
+  const updated = parseArticle(updatedHtml, 'Gold Price Tracker');
+  const neverUpdated = parseArticle(neverUpdatedHtml, 'Guest Speaker');
+
+  assert.equal(updated.datePublished, new Date('2026-01-28').toISOString());
+  assert.equal(updated.dateModified, new Date('2026-12-13').toISOString());
+  assert.equal(neverUpdated.datePublished, new Date('2025-06-17').toISOString());
+  assert.equal(Object.hasOwn(neverUpdated, 'dateModified'), false);
+});
+
 test('draft-only source text does not leak into generated public files', async () => {
   const files = await walk(dist);
   const publicText = (await Promise.all(files.map(async (file) => {
