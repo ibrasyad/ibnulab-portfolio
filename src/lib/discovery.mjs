@@ -14,10 +14,8 @@ export function getArchivePaths(posts, pageSize = 10) {
   for (const post of posts) {
     const category = normalizeTaxonomy(post.data.category);
     if (category) categories.set(category, (categories.get(category) ?? 0) + 1);
-    for (const value of post.data.tags ?? []) {
-      const tag = normalizeTaxonomy(value);
-      if (tag) tags.set(tag, (tags.get(tag) ?? 0) + 1);
-    }
+    const postTags = new Set((post.data.tags ?? []).map(normalizeTaxonomy).filter(Boolean));
+    for (const tag of postTags) tags.set(tag, (tags.get(tag) ?? 0) + 1);
   }
   for (const [slug, count] of categories) {
     const basePath = '/writing/category/' + slug + '/';
