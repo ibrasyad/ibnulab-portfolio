@@ -14,9 +14,9 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
 | M14 | Responsive visual refinement | Implementation complete; visual acceptance remains |
 | M15 | Article reading experience and content controls | Implementation complete; article QA remains |
-| M16 | Visual identity and media | Planned — asset audit and owner-approved creative work pending |
+| M16 | Visual identity and media | In progress — hero accepted; shared palette alignment and remaining asset decisions underway |
 
-**Working priority:** finish outstanding M9/M10 verification where safely possible, then continue M12 content refinement. M13 performance work starts with measurement, not speculative optimization.
+**Working priority:** finish the remaining M16 identity consistency work, then run the consolidated M9/M10/M14/M15 acceptance pass. M13 performance work starts with measurement, not speculative optimization.
 
 ## M8 — Content migration
 
@@ -82,11 +82,11 @@ Do not invent personal facts or publish unapproved contact details.
 
 ## M16 — Visual identity and media
 
-**Status: Planned.** This milestone develops a coherent visual asset system that complements the accepted warm editorial design. Begin with an inventory of existing repository and Studio Media Library assets; reuse suitable existing assets before commissioning or generating replacements. This work follows the essential M12 content deliverables, while a lightweight asset inventory may run in parallel.
+**Status: In progress.** The dedicated homepage hero artwork is merged, deployed, and visually accepted by the owner. Its full-width background treatment fades naturally into the paper-toned hero area. The text-only lowercase `ibnulab.` wordmark and typographic `i` favicon are also implemented. The repository asset inventory is documented. The remaining work is to align shared color tokens with the accepted palette, reconcile asset documentation, and leave the site-wide social-preview fallback intentionally unselected until the owner approves an asset.
 
 **Scope and deliverables:**
 - Audit existing post covers, project screenshots, illustrations, and reusable media; record gaps, quality, usage, and ownership/approval needs.
-- Select or create an approved homepage hero image that supports the compact editorial split composition and responsive crops. Do not assume a generic stock image or fabricate personal photography.
+- Homepage hero: complete. Retain the dedicated editorial workspace artwork; it is a full-section background with right-side visual weight and a natural fade toward the headline. Do not replace it with a post cover or generic stock image.
 - Preserve the accepted lowercase text-only `ibnulab.` Playfair Display header wordmark. Explore refinements only if they retain this direction; do not introduce a standalone symbol without owner approval.
 - Propose a complementary favicon/browser icon and touch icon only after the owner approves a mark or a typography-derived treatment.
 - Design a site-wide social-preview fallback after owner asset approval; retain per-article cover images and existing metadata behavior.
@@ -94,9 +94,9 @@ Do not invent personal facts or publish unapproved contact details.
 - Consider an About portrait/illustration only if the owner supplies or approves the source; never invent a personal likeness.
 - Ensure responsive crops, optimized formats/sizes, meaningful alt text, accessible contrast, and reusable Media Library organization.
 
-**Acceptance criteria:** The owner approves the hero and brand direction; the header remains consistent with the accepted reference; favicon/touch icons and social fallback are intentionally selected or explicitly deferred; key content images are coherent and correctly rendered across breakpoints; no duplicate or unapproved personal imagery is introduced.
+**Acceptance criteria:** The owner-approved hero and wordmark remain consistent with the reference; the shared palette matches the documented values; favicon/touch-icon and social fallback decisions are explicitly recorded; key content images are coherent and correctly rendered across breakpoints; no duplicate or unapproved personal imagery is introduced.
 
-**Dependencies and boundaries:** M12 content and case-study accuracy remain the immediate priority. M10 visual comparison remains the design authority. The existing text-only wordmark is accepted and should not be replaced by generic logo artwork. The site-wide social preview fallback remains unselected until approval.
+**Dependencies and boundaries:** M10's accepted visual reference remains the design authority. The existing text-only wordmark and dedicated homepage hero are accepted; do not replace them with generic logo artwork or post imagery. The site-wide social preview fallback remains unselected pending owner approval.
 
 ## Working rules
 

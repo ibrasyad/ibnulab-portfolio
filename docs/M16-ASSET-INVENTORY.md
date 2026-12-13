@@ -6,11 +6,11 @@
 
 ## Current state
 
-- No files were found under `public/images/library/` in the audited Portfolio tree.
+- The dedicated homepage hero is now tracked at `public/images/library/ibnulab-editorial-hero.webp` (1672 × 941 WebP, approximately 80 KB).
 - The Studio Media Library supports shared uploads, selecting existing post-associated images for reuse, and setting a homepage hero. The authenticated Studio Media API is protected by Cloudflare Access; this audit does not claim a live authenticated Studio inspection.
-- `src/config/site.ts` has a dedicated homepage hero `image.src` and `image.alt`; the homepage hero image and alt text are now selected in the Studio publishing batch (PR #138); they become part of `main` when that publishing PR merges.
+- `src/config/site.ts` references the dedicated homepage hero `image.src` and descriptive `image.alt`; the asset and Studio selection are merged into `main`.
 - The site-wide social preview `defaultImage` and `defaultImageAlt` remain empty pending a separate owner decision.
-- The accepted header identity remains the text-only lowercase `ibnulab.` wordmark in Playfair Display. The matching typographic `i` SVG favicon is now implemented at `public/favicon.svg` and linked in the shared document head; it is a browser icon, not a replacement header logo.
+- The accepted header identity remains the text-only lowercase `ibnulab.` wordmark in Playfair Display. The matching typographic `i` SVG favicon is implemented at `public/favicon.svg` and linked in the shared document head; it is a browser icon, not a replacement header logo.
 
 ## Homepage visual direction
 
@@ -33,7 +33,7 @@ A new, original, text-free editorial workspace image was generated specifically 
 - File size: 81,480 bytes (about 80 KB)
 - Intended shared-library path after upload: `/images/library/ibnulab-editorial-hero.webp`
 
-**Integration status:** uploaded to the shared Media Library and selected through Studio. The corresponding asset and site-config change are in the Studio publishing PR #138 and are pending merge/deployment. The hero is independent of post covers; do not substitute a post cover.
+**Integration status:** merged into Portfolio `main`, selected through Studio, and deployed. The owner approved the revised full-width background presentation in PR #141. The hero is independent of post covers; do not substitute a post cover.
 
 ### Hero presentation refinement
 
@@ -70,10 +70,10 @@ The owner requested that the artwork feel seamless rather than like a softly mas
 
 ## Next steps
 
-1. Merge Studio publishing PR #138 after its CI blocker is resolved and Cloudflare preview is deployed.
-2. Review desktop and mobile hero crops against the accepted reference after deployment.
+1. Align the global CSS palette tokens with the accepted reference and verify shared components inherit the corrected semantic colors.
+2. Complete owner-facing responsive visual acceptance for article, archive, and static-page imagery.
 3. Decide separately whether to approve a site-wide social-preview fallback; do not infer that the homepage hero should automatically become the social fallback.
 
 ## Explicitly not done
 
-No existing post image has been moved, copied, deleted, or promoted to the homepage. The generated hero image has been uploaded and selected in Studio; its publication is pending PR #138. No social-preview fallback has been set. No production or Cloudflare setting has been changed.
+No existing post image has been moved, copied, deleted, or promoted to the homepage. The generated hero image is tracked in Portfolio and selected in Studio. No site-wide social-preview fallback has been selected. No production or Cloudflare setting has been changed.

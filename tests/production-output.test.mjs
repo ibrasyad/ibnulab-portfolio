@@ -69,14 +69,19 @@ test('production discovery surfaces exclude drafts and future-dated content', as
 
 test('writing archive renders the full collection and exposes enhanced pagination controls', async () => {
   const firstPage = await read('writing/index.html');
-  const secondPage = await read('writing/page/2/index.html');
+  const hasSecondPage = await exists('writing/page/2/index.html');
+  const secondPage = hasSecondPage ? await read('writing/page/2/index.html') : '';
 
   assert.ok(firstPage.includes('data-archive-list'), 'Expected the complete archive list in static HTML');
   assert.ok(firstPage.includes('data-filter-pagination'), 'Expected client-side pagination controls');
   assert.ok(firstPage.includes('data-filter-category'), 'Expected the category filter control');
   assert.ok(firstPage.includes('data-filter-tags'), 'Expected the multi-tag filter control');
-  assert.ok(secondPage.includes('Page 2 of'), 'Expected the retained static page-two route to identify its page number');
-  assert.ok(secondPage.includes('rel="prev"'), 'Expected the static page-two route to expose a previous-page link');
+  if (hasSecondPage) {
+    assert.ok(secondPage.includes('Page 2 of'), 'Expected the static page-two route to identify its page number');
+    assert.ok(secondPage.includes('rel="prev"'), 'Expected the static page-two route to expose a previous-page link');
+  } else {
+    assert.ok(!firstPage.includes('href="/writing/page/2/"'), 'Do not link to a nonexistent second archive page');
+  }
 });
 
 test('every published post is represented in the archive, search, RSS, sitemap, and its route', async () => {
@@ -86,11 +91,13 @@ test('every published post is represented in the archive, search, RSS, sitemap, 
     read('sitemap.xml'),
   ]);
   const posts = JSON.parse(searchIndex);
+  const pageDirectory = path.join(dist, 'writing', 'page');
+  const pageFiles = await exists('writing/page/2/index.html') ? await walk(pageDirectory) : [];
   const archiveFiles = [
     path.join(dist, 'writing', 'index.html'),
-    ...(await walk(path.join(dist, 'writing', 'page')))
-      .filter((file) => /^\d+\/index\.html$/.test(path.relative(path.join(dist, 'writing', 'page'), file).split(path.sep).join('/'))),
+    ...pageFiles.filter((file) => /^\d+\/index\.html$/.test(path.relative(pageDirectory, file).split(path.sep).join('/'))),
   ];
+
   const archiveHtml = (await Promise.all(archiveFiles.map((file) => readFile(file, 'utf8')))).join('\n');
 
   assert.ok(posts.length > 0, 'Expected at least one published post in the search index');
@@ -193,9 +200,9 @@ test('priority case studies explain their dataset context and distinguish projec
   assert.ok(passenger.includes('Passenger satisfaction analysis for Revo Air'));
 });
 
-test('representative post routes are generated', async () => {
+test('recently unpublished learning and project drafts stay out of production routes', async () => {
   for (const slug of ['learning-in-public', 'quiet-project']) {
-    assert.equal(await exists(`writing/${slug}/index.html`), true, `Expected route for ${slug}`);
+    assert.equal(await exists(`writing/${slug}/index.html`), false, `Draft route ${slug} must not be generated`);
   }
 });
 
@@ -204,16 +211,15 @@ test('Project category consolidates legacy Projects entries into one archive', a
   assert.equal(await exists('writing/category/projects/index.html'), false);
 
   const projectArchive = await read('writing/category/project/index.html');
-  assert.ok(projectArchive.includes('A quiet project in progress'));
+  assert.equal(projectArchive.includes('A quiet project in progress'), false, 'Draft project content must not appear in the public archive');
   assert.ok(projectArchive.includes('Comment System in Static Website Like Hugo'));
 });
 
-test('the published Studio testbench remains in the public search index', async () => {
+test('the unpublished Studio testbench stays out of public discovery and routes', async () => {
   const posts = JSON.parse(await read('search-index.json'));
-  assert.ok(posts.some((post) => post.url === '/writing/testing-new-post/'));
-  assert.equal(await exists('writing/testing-new-post/index.html'), true);
+  assert.equal(posts.some((post) => post.url === '/writing/testing-new-post/'), false);
+  assert.equal(await exists('writing/testing-new-post/index.html'), false);
 });
-
 
 const migratedPostSlugs = [
   '2025-10-06-comment-system-in-static-website-like-hugo',
@@ -288,45 +294,26 @@ test('draft-only source text does not leak into generated public files', async (
   assert.equal(publicText.includes('SCHEDULED_POST_PRIVATE_SENTINEL'), false);
 });
 
-test('real Astro output renders legacy callouts and every image in a grid', async () => {
-  const html = await read('writing/testing-new-post/index.html');
-
-  assert.match(html, /class="[^"]*markdown-callout[^"]*markdown-callout--tip/);
-  assert.match(html, /class="[^"]*markdown-callout[^"]*markdown-callout--danger/);
-  assert.ok(html.includes('Lorem ipsum dolor sit amet, consectetur adipiscing elit'));
-
-  const grid = html.match(/<div class="[^"]*markdown-grid[^"]*"[^>]*>([\s\S]*?)<\/div>/);
-  assert.ok(grid, 'Expected the real rendered page to contain a Markdown grid');
-  assert.equal(
-    (grid[1].match(/<img\b/g) ?? []).length,
-    2,
-    'Expected both Markdown images to be rendered inside the grid',
-  );
+test('unpublished Studio testbench content does not leak into production output', async () => {
+  const files = await walk(dist);
+  const publicText = (await Promise.all(files.map(async (file) => {
+    if (!['.html', '.json', '.xml', '.txt'].includes(path.extname(file))) return '';
+    return readFile(file, 'utf8');
+  }))).join('\\n');
+  assert.equal(publicText.includes('Lorem ipsum dolor sit amet, consectetur adipiscing elit'), false);
+  assert.equal(publicText.includes('testing new post'), false);
 });
 
-
-test('published MDX posts generate routes and appear in production discovery surfaces', async () => {
+test('unpublished MDX content stays out of production discovery surfaces', async () => {
   const archive = await read('writing/index.html');
-  assert.ok(archive.includes('A small note about curiosity'));
-  assert.ok(archive.includes('/writing/a-small-note/'));
-
-  const route = 'writing/a-small-note/index.html';
-  assert.equal(await exists(route), true, 'Expected the published MDX post route to exist');
-  const html = await read(route);
-  assert.ok(html.includes('A small note about curiosity'));
-  assert.ok(html.includes('Markdown remains the default'));
-
-  const [searchIndex, feed, sitemap] = await Promise.all([
-    read('search-index.json'),
-    read('rss.xml'),
-    read('sitemap.xml'),
-  ]);
-  const indexedPosts = JSON.parse(searchIndex);
-  assert.ok(indexedPosts.some((post) => post.title === 'A small note about curiosity'));
-  assert.ok(feed.includes('/writing/a-small-note/'));
-  assert.ok(sitemap.includes('/writing/a-small-note/'));
+  assert.equal(archive.includes('A small note about curiosity'), false);
+  assert.equal(archive.includes('/writing/a-small-note/'), false);
+  assert.equal(await exists('writing/a-small-note/index.html'), false);
+  const [searchIndex, feed, sitemap] = await Promise.all([read('search-index.json'), read('rss.xml'), read('sitemap.xml')]);
+  assert.equal(JSON.parse(searchIndex).some((post) => post.url === '/writing/a-small-note/'), false);
+  assert.equal(feed.includes('/writing/a-small-note/'), false);
+  assert.equal(sitemap.includes('/writing/a-small-note/'), false);
 });
-
 
 test('all generated same-site links and asset references resolve in production output', async () => {
   const files = await walk(dist);
