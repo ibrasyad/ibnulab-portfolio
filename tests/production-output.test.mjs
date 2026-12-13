@@ -95,7 +95,7 @@ test('every published post is represented in the archive, search, RSS, sitemap, 
   const pageFiles = await exists('writing/page/2/index.html') ? await walk(pageDirectory) : [];
   const archiveFiles = [
     path.join(dist, 'writing', 'index.html'),
-    ...pageFiles.filter((file) => /^\\d+\\/index\\.html$/.test(path.relative(pageDirectory, file).split(path.sep).join('/'))),
+    ...pageFiles.filter((file) => /^\d+\/index\.html$/.test(path.relative(pageDirectory, file).split(path.sep).join('/'))),
   ];
 
   const archiveHtml =  const archiveHtml = (await Promise.all(archiveFiles.map((file) => readFile(file, 'utf8')))).join('\n');
