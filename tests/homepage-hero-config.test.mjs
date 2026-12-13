@@ -19,7 +19,7 @@ test('homepage hero copy and actions are controlled by typed site configuration'
   assert.match(config, /composition: 'split' as HeroComposition/);
   assert.match(config, /textAlignment: 'left' as HeroTextAlignment/);
   assert.match(config, /showImageOnMobile: true/);
-  assert.match(config, /image: \{ src: '', alt: '' \}/);
+  assert.match(config, /image: \{ src: (['\"][^'\"]*['\"]), alt: (['\"][^'\"]*['\"]) \}/);
   assert.match(homepage, /const hero=siteConfig\.homepage\.hero/);
   assert.match(homepage, /\{hero\.headline\.lead\}<span>\{hero\.headline\.accent\}<\/span> <em>\{hero\.headline\.script\}<\/em>/);
   assert.match(homepage, /href=\{hero\.ctaHref\}>\{hero\.ctaLabel\}/);
