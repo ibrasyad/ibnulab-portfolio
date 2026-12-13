@@ -92,7 +92,7 @@ test('every published post is represented in the archive, search, RSS, sitemap, 
   ]);
   const posts = JSON.parse(searchIndex);
   const pageDirectory = path.join(dist, 'writing', 'page');
-  const pageFiles = await exists('writing/page/index.html') ? await walk(pageDirectory) : [];
+  const pageFiles = await exists('writing/page/2/index.html') ? await walk(pageDirectory) : [];
   const archiveFiles = [
     path.join(dist, 'writing', 'index.html'),
     ...pageFiles.filter((file) => /^\\d+\\/index\\.html$/.test(path.relative(pageDirectory, file).split(path.sep).join('/'))),
