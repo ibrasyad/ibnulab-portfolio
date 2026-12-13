@@ -20,7 +20,7 @@ const published=new Date(post.data.publishedAt), updated=post.data.updatedAt?new
 const minutes=getReadingTime(post.body??'');
 
 ---
-<BaseLayout title={post.data.title} description={post.data.description} currentPath={getPostUrl(post)} type="article" image={cover?.src} imageAlt={cover?.alt} publishedAt={published} updatedAt={updated ?? published}>
+<BaseLayout title={post.data.title} description={post.data.description} currentPath={getPostUrl(post)} type="article" image={cover?.src} imageAlt={cover?.alt} publishedAt={published} updatedAt={updated ?? undefined}>
 <article class="article">
 <header class="article-header">
 <a class="category" href={`/writing/category/${normalizeTaxonomy(post.data.category)}/`}>{post.data.category}</a>
