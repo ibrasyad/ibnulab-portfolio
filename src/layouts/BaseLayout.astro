@@ -37,7 +37,9 @@ const socialImagePath = getSocialImage({
 const socialImage = socialImagePath ? new URL(socialImagePath, siteConfig.url).href : undefined;
 const socialImageAlt = image
   ? imageAlt
-  : siteConfig.social.defaultImageAlt || siteConfig.homepage.hero.image.alt || undefined;
+  : siteConfig.social.defaultImage
+    ? siteConfig.social.defaultImageAlt || undefined
+    : siteConfig.homepage.hero.image.alt || undefined;
 const structuredData = type === 'article'
   ? {
       '@context': 'https://schema.org',
