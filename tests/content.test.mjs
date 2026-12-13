@@ -272,3 +272,30 @@ test('combined archive filters provide an explicit no-results state', async () =
   assert.ok(script.includes("root.querySelector('[data-filter-empty]')"));
   assert.ok(script.includes('empty.hidden = matches.length !== 0'));
 });
+
+
+test('post schema accepts an optional boolean TOC override', () => {
+  const base = {
+    title: 'TOC behavior',
+    description: 'A post used to verify table-of-contents configuration.',
+    publishedAt: new Date('2026-12-10'),
+    category: 'Learning',
+  };
+  assert.equal(postSchema.safeParse(base).success, true);
+  assert.equal(postSchema.safeParse({ ...base, toc: true }).success, true);
+  assert.equal(postSchema.safeParse({ ...base, toc: false }).success, true);
+  assert.equal(postSchema.safeParse({ ...base, toc: 'yes' }).success, false);
+});
+
+test('article TOC honors explicit per-post overrides and keeps automatic threshold', async () => {
+  const [component, page, spec] = await Promise.all([
+    readFile(new URL('../src/components/ArticleTOC.astro', import.meta.url), 'utf8'),
+    readFile(new URL('../src/pages/writing/[...slug].astro', import.meta.url), 'utf8'),
+    readFile(new URL('../docs/specs/POST-DETAIL-SPEC.md', import.meta.url), 'utf8'),
+  ]);
+  assert.ok(component.includes('toc === true'));
+  assert.ok(component.includes('toc !== false && count >= 3'));
+  assert.ok(component.includes('count > 0'), 'Explicit enablement must not render an empty TOC');
+  assert.ok(page.includes('toc={post.data.toc}'));
+  assert.ok(spec.includes('`toc`:'));
+});

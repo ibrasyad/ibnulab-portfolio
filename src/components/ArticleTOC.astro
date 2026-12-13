@@ -1,9 +1,10 @@
 ---
-const { headings = [] } = Astro.props;
+const { headings = [], toc } = Astro.props;
 const eligible = headings.filter(({ depth }) => depth === 2 || depth === 3);
 const count = eligible.length;
+const shouldShow = count > 0 && (toc === true || (toc !== false && count >= 3));
 ---
-{count >= 3 && <nav class="article-toc" aria-label="Table of contents">
+{shouldShow && <nav class="article-toc" aria-label="Table of contents">
   <details open>
     <summary>On this page</summary>
     <ol>{eligible.map(heading => <li class:list={{'is-subheading':heading.depth===3}}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol>

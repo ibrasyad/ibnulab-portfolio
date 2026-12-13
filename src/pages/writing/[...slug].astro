@@ -29,7 +29,7 @@ const minutes=getReadingTime(post.body??'');
 {updated&&updated>published&&<p class="updated">Updated {updated.toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'})}</p>}
 </header>
 {cover&&<figure class="cover"><img src={cover.src} alt={cover.alt} fetchpriority="high"/></figure>}
-<div class="body"><ArticleTOC headings={headings}/><Content/></div>
+<div class="body"><ArticleTOC headings={headings} toc={post.data.toc}/><Content/></div>
 <ArticleLightbox />
 {post.data.tags?.length>0&&<ul class="tags" aria-label="Tags">{post.data.tags.map(tag=><li><a href={`/writing/tag/${normalizeTaxonomy(tag)}/`}>#{tag}</a></li>)}</ul>}
 <a class="back" href="/writing/">← Back to writing</a>
