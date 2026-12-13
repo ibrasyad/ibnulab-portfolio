@@ -155,7 +155,7 @@ test('About and Contact routes render their editable Pages collection content', 
     read('contact/index.html'),
   ]);
 
-  assert.ok(about.includes("Hi, I'm"));
+  assert.ok(about.includes("M. Ibnu Rasyad"));
   assert.ok(about.includes('data analyst and tech educator'));
   assert.ok(about.includes('PT Health Today Indonesia'));
   assert.ok(about.includes('more than 500 students'));
