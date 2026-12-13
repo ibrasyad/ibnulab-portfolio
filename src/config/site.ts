@@ -64,7 +64,7 @@ export const siteConfig = {
       textAlignment: 'left' as HeroTextAlignment,
       showImageOnMobile: true,
       // Intentionally independent from post covers; Studio's Media Library sets this path.
-      image: { src: '', alt: '' },
+      image: { src: "/images/library/ibnulab-editorial-hero.webp", alt: "A sunlit desk with a notebook, books, a ceramic mug, and a leafy plant." },
     },
   },
   footer: {
