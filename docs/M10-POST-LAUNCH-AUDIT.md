@@ -513,3 +513,18 @@ The Studio repository's `docs/MEDIA-LIBRARY.md` still describes the older post-s
 7. Verify crops, image optimization, alt text, contrast, and reusable Media Library organization.
 
 No new imagery, logo, favicon, or social-preview asset is approved by this scope decision. Asset creation and publication remain subject to review and the existing content/production approval boundaries.
+
+
+## M12 content delivery update (2026-12-13)
+
+The first focused content deliveries are merged:
+
+- **About:** PR #130 adapts the legacy biography into a first-person, conversational page, retaining documented roles, dates, workflows, and outcomes rather than inventing a new career narrative.
+- **Contact:** PR #130 improves the invitation copy. No email address or profile link was added; the site configuration still has no public contact destination, and no new details were approved in this work.
+- **Gold Price Tracker:** PR #130 corrects the article title/copy, adds the existing Looker Studio dashboard inside the article, and provides an accessible iframe title, responsive presentation, and direct-open fallback. No separate dashboard route was created.
+- **Case studies:** PR #132 clarifies that Customer Growth through Profiling analyzes the public TheLook Ecommerce BigQuery dataset and explicitly distinguishes modeled GMV projections from measured campaign outcomes. It also improves the Passenger Satisfaction case-study description and cover alternative text without changing its findings.
+- **Metadata:** Edited posts carry genuine `updatedAt` values so article modification metadata reflects the content changes.
+
+Both content PRs passed GitHub Actions and had Cloudflare previews confirmed deployed. Post-merge main-branch CI passed after each merge. This confirms implementation/build output, not visual acceptance on the live site.
+
+**M12 remains in progress** pending any owner-approved public contact/profile destinations and hands-on published-site review of the updated pages and dashboard embed.
