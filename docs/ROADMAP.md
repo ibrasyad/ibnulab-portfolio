@@ -13,7 +13,8 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M12 | Content, case studies, and portfolio refinement | In progress — content deliverables remain |
 | M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
 | M14 | Responsive visual refinement | Implementation complete; visual acceptance remains |
-| M15 | Article reading experience and content controls | Implementation complete; article QA remains |\n| M16 | Visual identity and media | Planned — asset audit and owner-approved creative work pending |
+| M15 | Article reading experience and content controls | Implementation complete; article QA remains |
+| M16 | Visual identity and media | Planned — asset audit and owner-approved creative work pending |
 
 **Working priority:** finish outstanding M9/M10 verification where safely possible, then continue M12 content refinement. M13 performance work starts with measurement, not speculative optimization.
 
@@ -75,7 +76,25 @@ Do not invent personal facts or publish unapproved contact details.
 
 **Acceptance remains open:** Browser-check forced-on, forced-off, and automatic TOC behavior; confirm no empty TOC appears; inspect structured data for updated and never-updated posts.
 
-## M16 — Visual identity and media\n\n**Status: Planned.** This milestone develops a coherent visual asset system that complements the accepted warm editorial design. Begin with an inventory of existing repository and Studio Media Library assets; reuse suitable existing assets before commissioning or generating replacements. This work follows the essential M12 content deliverables, while a lightweight asset inventory may run in parallel.\n\n**Scope and deliverables:**\n- Audit existing post covers, project screenshots, illustrations, and reusable media; record gaps, quality, usage, and ownership/approval needs.\n- Select or create an approved homepage hero image that supports the compact editorial split composition and responsive crops. Do not assume a generic stock image or fabricate personal photography.\n- Preserve the accepted lowercase text-only `ibnulab.` Playfair Display header wordmark. Explore refinements only if they retain this direction; do not introduce a standalone symbol without owner approval.\n- Propose a complementary favicon/browser icon and touch icon only after the owner approves a mark or a typography-derived treatment.\n- Design a site-wide social-preview fallback after owner asset approval; retain per-article cover images and existing metadata behavior.\n- Improve consistency of article covers and case-study/project media; prioritize authentic project screenshots and explanatory visuals over decoration.\n- Consider an About portrait/illustration only if the owner supplies or approves the source; never invent a personal likeness.\n- Ensure responsive crops, optimized formats/sizes, meaningful alt text, accessible contrast, and reusable Media Library organization.\n\n**Acceptance criteria:** The owner approves the hero and brand direction; the header remains consistent with the accepted reference; favicon/touch icons and social fallback are intentionally selected or explicitly deferred; key content images are coherent and correctly rendered across breakpoints; no duplicate or unapproved personal imagery is introduced.\n\n**Dependencies and boundaries:** M12 content and case-study accuracy remain the immediate priority. M10 visual comparison remains the design authority. The existing text-only wordmark is accepted and should not be replaced by generic logo artwork. The site-wide social preview fallback remains unselected until approval.\n\n## Working rules
+## M16 — Visual identity and media
+
+**Status: Planned.** This milestone develops a coherent visual asset system that complements the accepted warm editorial design. Begin with an inventory of existing repository and Studio Media Library assets; reuse suitable existing assets before commissioning or generating replacements. This work follows the essential M12 content deliverables, while a lightweight asset inventory may run in parallel.
+
+**Scope and deliverables:**
+- Audit existing post covers, project screenshots, illustrations, and reusable media; record gaps, quality, usage, and ownership/approval needs.
+- Select or create an approved homepage hero image that supports the compact editorial split composition and responsive crops. Do not assume a generic stock image or fabricate personal photography.
+- Preserve the accepted lowercase text-only `ibnulab.` Playfair Display header wordmark. Explore refinements only if they retain this direction; do not introduce a standalone symbol without owner approval.
+- Propose a complementary favicon/browser icon and touch icon only after the owner approves a mark or a typography-derived treatment.
+- Design a site-wide social-preview fallback after owner asset approval; retain per-article cover images and existing metadata behavior.
+- Improve consistency of article covers and case-study/project media; prioritize authentic project screenshots and explanatory visuals over decoration.
+- Consider an About portrait/illustration only if the owner supplies or approves the source; never invent a personal likeness.
+- Ensure responsive crops, optimized formats/sizes, meaningful alt text, accessible contrast, and reusable Media Library organization.
+
+**Acceptance criteria:** The owner approves the hero and brand direction; the header remains consistent with the accepted reference; favicon/touch icons and social fallback are intentionally selected or explicitly deferred; key content images are coherent and correctly rendered across breakpoints; no duplicate or unapproved personal imagery is introduced.
+
+**Dependencies and boundaries:** M12 content and case-study accuracy remain the immediate priority. M10 visual comparison remains the design authority. The existing text-only wordmark is accepted and should not be replaced by generic logo artwork. The site-wide social preview fallback remains unselected until approval.
+
+## Working rules
 
 - Distinguish implementation completion from hands-on acceptance.
 - Keep M9/M10 open until their explicit verification criteria are met.
