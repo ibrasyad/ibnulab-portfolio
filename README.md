@@ -1,6 +1,7 @@
 # Ibnulab Website Portfolio
 
-**Status:** M8 content migration complete; M9 content verification and M10 post-launch review in progress  
+**Status:** M8 content migration complete; M9/M10 verification and acceptance remain open; implementation work has progressed through M15. See the [active roadmap](docs/ROADMAP.md) for the distinction between shipped implementation and outstanding hands-on checks.
+
 **Framework:** Astro 7 + TypeScript  
 **Repository:** This repository contains both the project documentation and website implementation.
 
