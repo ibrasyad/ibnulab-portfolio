@@ -299,3 +299,15 @@ test('article TOC honors explicit per-post overrides and keeps automatic thresho
   assert.ok(page.includes('toc={post.data.toc}'));
   assert.ok(spec.includes('`toc`:'));
 });
+
+
+test('article structured data omits dateModified when a post has never been updated', async () => {
+  const [page, layout] = await Promise.all([
+    readFile(new URL('../src/pages/writing/[...slug].astro', import.meta.url), 'utf8'),
+    readFile(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8'),
+  ]);
+  assert.ok(page.includes('updatedAt={updated ?? undefined}'));
+  assert.ok(!page.includes('updatedAt={updated ?? published}'));
+  assert.ok(layout.includes("...(updatedAt ? { dateModified: updatedAt.toISOString() } : {})"));
+  assert.ok(page.includes('updated&&updated>published'), 'Visible updated-date label remains limited to genuinely later updates');
+});
