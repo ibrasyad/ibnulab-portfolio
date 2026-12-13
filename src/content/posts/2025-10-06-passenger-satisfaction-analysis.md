@@ -14,9 +14,10 @@ tags:
 coverImage: "/images/2025-10-06-passenger-satisfaction-analysis/cover passenger.jpg"
 coverAlt: "Passenger satisfaction analysis for Revo Air"
 draft: false
-pinned: true
-featured: true
+pinned: false
+featured: false
 ---
+
 
 
 ## Overview
