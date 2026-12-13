@@ -289,7 +289,7 @@ test('article structured data emits dateModified only for posts with updatedAt',
     read('writing/2025-10-06-guest-speaker-revou-masterclass-data-analytics/index.html'),
   ]);
   const parseArticle = (html, label) => {
-    const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(match, `Expected structured data for ${label}`);
     return JSON.parse(match[1]);
   };
