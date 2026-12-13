@@ -58,6 +58,8 @@ export const siteConfig = {
       composition: 'split' as HeroComposition,
       textAlignment: 'left' as HeroTextAlignment,
       showImageOnMobile: true,
+      // Intentionally independent from post covers; Studio's Media Library sets this path.
+      image: { src: '', alt: '' },
     },
   },
   footer: {
