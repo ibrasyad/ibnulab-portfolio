@@ -1,5 +1,5 @@
 ---
-title: Gold Price Tracker: Galeri 24 Data Scraping
+title: "Gold Price Tracker: Galeri 24 Data Scraping"
 published: 2026-01-28
 publishedAt: 2026-01-28
 updatedAt: 2026-12-13
