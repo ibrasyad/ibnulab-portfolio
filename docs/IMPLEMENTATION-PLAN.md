@@ -1,6 +1,6 @@
 # Implementation Plan
 
-**Status:** The original implementation plan is historical. Current delivery follows the revised M8–M13 roadmap in `docs/ROADMAP.md`; M9 content verification is in progress.
+**Status:** The original M0–M6 implementation plan is historical. Current delivery follows the active M8–M15 roadmap in `docs/ROADMAP.md`; M9 content verification and M10 hands-on acceptance remain open.
 **Source of truth:** This repository (`ibrasyad/ibnulab-portfolio`), with project documentation in `docs/` and the Astro implementation at the repository root.
 
 ## 1. Objective

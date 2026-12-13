@@ -1,98 +1,85 @@
 # Roadmap
 
-This is the active delivery roadmap for the Ibnulab Website Portfolio. It supersedes the original M0–M6 implementation sequence documented in `IMPLEMENTATION-PLAN.md`. M9/M10 verification remains open. M11 may proceed in parallel after explicit owner approval; do not mark earlier milestones complete or discard their outstanding checks.
+This is the active delivery roadmap for the Ibnulab Website Portfolio. It supersedes the original M0–M6 implementation sequence in `IMPLEMENTATION-PLAN.md`. The repository's implementation has progressed through M15. **Implementation status and hands-on acceptance status are separate:** merged PRs and green CI do not prove browser, production, or owner verification.
+
+## Current status
 
 | Milestone | Focus | Status |
 |---|---|---|
 | M8 | Content migration — Shirone → Portfolio | Complete |
-| M9 | Content verification — posts, assets, URLs, Studio compatibility | In progress |
-| M10 | Post-launch review and improvement discovery | In progress |
-| M11 | High-impact UX and design improvements | In progress |
-| M12 | Content, case studies, and portfolio refinement | Planned |
-| M13 | Performance, SEO, and discoverability | Planned |
+| M9 | Content verification — posts, assets, URLs, Studio compatibility | In progress — live/browser checks remain |
+| M10 | Post-launch review and improvement discovery | In progress — visual comparison and hands-on QA remain |
+| M11 | High-impact UX and design implementation | Implementation complete; acceptance QA remains |
+| M12 | Content, case studies, and portfolio refinement | In progress — content deliverables remain |
+| M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
+| M14 | Responsive visual refinement | Implementation complete; visual acceptance remains |
+| M15 | Article reading experience and content controls | Implementation complete; article QA remains |
+
+**Working priority:** finish outstanding M9/M10 verification where safely possible, then continue M12 content refinement. M13 performance work starts with measurement, not speculative optimization.
 
 ## M8 — Content migration
 
-**Outcome:** Published Shirone content is migrated into the Portfolio.
-
-- Migrate the selected published articles and their media.
-- Preserve meaningful publication dates, titles, descriptions, categories, and tags.
-- Add legacy URL redirects.
-- Verify the migrated content can be consumed by the Portfolio.
-
-**Status:** Complete. PR #10 delivered the migration. PR #11 was a small follow-up to the lightbox caption/thumbnail layout; it is merged and does not change the M9 scope.
+**Status: Complete.** PR #10 delivered the migration; PR #11 was a merged lightbox caption/thumbnail follow-up.
 
 ## M9 — Content verification
 
-**Current checkpoint (2026-12-12):** Production CI covers the migrated content/discovery contract, exact URL-set equality across Writing archive/search index/RSS/sitemap, independent draft and future-scheduled post exclusion, publication-date and strict Pages/Post schema edge cases, editable About/Contact Pages content rendering (PR #55 merged), page-bundle URL edge cases (PR #57 merged), encoded media-path traversal hardening (PR #59 merged; Studio metadata precedence PR #89 merged; Studio publishing-boundary hardening PR #90 merged; BOM-prefixed frontmatter compatibility PR #91 merged), local image and same-site references, plus a live smoke check that compares discovery URL sets exactly (sitemap post-route extraction excludes the site's static pages; PR #62 merged; sitemap regression tests included in standard CI by follow-up) and verifies all eight migrated legacy 301 redirects (PR #51 and #53 merged; production execution pending), Studio metadata/image-grid compatibility, and archive membership for every published post. A read-only production HTTP smoke workflow is available for live route/discovery verification. The user has confirmed that the live sitemap is valid XML and contains all 12 published article URLs, including the MDX note. Earlier live archive observations still reported 11 entries, so archive/search/RSS parity and the MDX detail route remain to be checked. The production smoke workflow was rerun after PR #65 merged but was challenged by Cloudflare on the homepage (`cf-mitigated=challenge`, Ray ID `a68388f37c93a390-SEA`). The user confirmed Security Events identifies `Service: Bot fight mode` and `Action taken: Managed Challenge`. This is original Bot Fight Mode, which custom WAF Skip rules cannot bypass; do not add a secret-header exception or weaken site-wide protection. The request is blocked before application checks, so this is an edge limitation rather than evidence of an origin failure. The manually dispatched `workers.dev` preview smoke workflow remains available for application-level checks against an explicitly supplied current deployment URL (PR #69 removes its stale default); it does not verify the production custom domain or resolve the Bot Fight Mode block. Production-domain verification still requires a separately approved approach or security trade-off. Preview smoke requests now assert that the final response remains on the explicitly selected preview origin (PR #71), and production smoke requests assert that the final response remains on `https://ibnulab.com` (PR #72); both guards reject successful cross-host redirects that could otherwise produce false-positive checks. These are verification-integrity safeguards and do not bypass Cloudflare Bot Fight Mode. Hands-on Studio browser verification remains open. The owner confirmed that `testing-new-post` is an intentional public testbench and that `Project` is the canonical category label; the legacy `Projects` entry is consolidated into it. Do not mark M9 complete yet.
+**Status: In progress.** Automated coverage protects the migrated content/discovery contract, production routes/assets, archive/search/RSS/sitemap consistency, MDX output, legacy redirect configuration, and Studio adapter/schema behavior. The owner confirmed that the live sitemap is valid XML and includes all 12 published article URLs. Live archive/search/RSS parity, the MDX detail route, and legacy redirects still need direct browser verification.
 
-**Outcome:** Establish that migrated content and existing publishing workflows work correctly on the Portfolio.
+The production smoke workflow has previously been challenged by Cloudflare's original Bot Fight Mode with Managed Challenge. Treat a blocked runner as inconclusive; do not weaken protection or add a secret-header bypass. Hands-on Studio browser verification remains open, including independent Featured/Pinned load-edit-save-reload and Media/Publishing workflows. The owner confirmed `testing-new-post` is an intentional public testbench and `Project` is the canonical category; legacy `Projects` is consolidated into it. Do not mark M9 complete until its exit criteria are satisfied.
 
-1. **Posts and metadata:** Verify all migrated articles, titles, descriptions, publication/update dates, slugs, categories, tags, and rendering.
-2. **Assets:** Verify cover images, inline image references, file paths, alt text, and lightbox behavior.
-3. **URLs and discovery:** Verify legacy redirects, canonical URLs, internal links, sitemap, RSS, and search index.
-4. **Studio compatibility:** Verify the actual Studio publishing workflow produces content the Portfolio can consume, including metadata, dates, media, and supported Markdown.
-5. **Regression checks:** Verify migration and lightbox changes have not broken existing pages or public routes.
+**Outcome:** Verify migrated posts and metadata, media and alt text, URLs and discovery, Studio authoring/publishing compatibility, and regression behavior.
 
-Identify actual defects first, then fix them within M9. This milestone is verification and compatibility work, not a redesign.
-
-**Exit criteria:** Migrated posts render correctly; all referenced assets resolve; legacy URLs and discovery surfaces behave correctly; representative Studio publishing succeeds; automated and browser regression checks pass.
+**Exit criteria:** Migrated posts render correctly; referenced assets resolve; legacy URLs and discovery surfaces behave correctly; representative Studio publishing succeeds; automated and browser regression checks pass.
 
 ## M10 — Post-launch review and improvement discovery
 
-**Current checkpoint (2026-12-11):** The source-level comparison against the accepted specifications and a prioritized draft backlog are recorded in `M10-POST-LAUNCH-AUDIT.md`. The accepted screenshot comparison and hands-on responsive/accessibility review remain open; M10 is still in progress.
+**Status: In progress.** The source-level comparison and prioritized backlog are recorded in [M10-POST-LAUNCH-AUDIT.md](M10-POST-LAUNCH-AUDIT.md). M11–M15 implementation has since been delivered. The accepted-reference side-by-side comparison and hands-on visual, responsive, keyboard, and screen-reader QA remain open. Later implementation does not waive M9/M10 checks.
 
-See [M10 post-launch audit](M10-POST-LAUNCH-AUDIT.md) for the reconciled findings, accepted design reference, open checklist, and milestone dispositions.
+**Exit criteria:** A reviewed, prioritized backlog with clear rationale and documented disposition of outstanding acceptance checks.
 
-**Outcome:** Gather evidence from the live site and identify the most valuable next improvements.
+## M11 — High-impact UX and design implementation
 
-- Review real usage and feedback.
-- Inspect friction points and content gaps.
-- Separate confirmed problems from speculative enhancements.
-- Maintain a prioritized backlog; M11 implementation is separately approved while M12/M13 remain deferred.
+**Implementation complete** across merged PRs #79–#97. Work includes homepage Featured/Recent ordering, header settings and mobile-menu modes, search states, accepted text-only wordmark, homepage composition, taxonomy pagination, combined archive filters, and responsive/accessibility refinements. Regression tests run in standard CI.
 
-**Exit criteria:** A reviewed, prioritized improvement backlog with clear rationale.
-
-## M11 — High-impact UX and design improvements
-
-**Current checkpoint (2026-12-12):** M11 has corrected homepage Featured/Recent ordering, wired header settings and the documented mobile-menu modes, refined search states and homepage composition, and added responsive/accessibility fixes across archive filters, article lightbox, image grids, and writing cards (PRs #79–#95 merged). PR #96 moves the accepted homepage hero copy and layout options into typed site configuration, fixes the no-cover text-led layout, and ensures the new homepage/lightbox regression tests run in standard CI. PR #97 adds shared, crawlable pagination to category and tag archives. The current M11 follow-through adds combined category/multi-tag filters to the main Writing archive with shareable query state, history restoration, and client-side pagination over the complete statically rendered published collection. M9/M10 production and hands-on browser verification remains open; see the M10 audit's M11 implementation log.
-
-**Outcome:** Address the highest-value experience improvements identified in M10.
-
-- Align homepage and archive content ordering with their distinct editorial roles.
-- Preserve the accepted text-only lowercase wordmark. Do not invent symbol artwork; create browser icon assets only after their artwork is separately approved.
-- Close verified navigation, responsive, and accessibility gaps without adding unnecessary configuration.
-- Refine important page layouts and interaction patterns while preserving the warm editorial design.
-- Keep changes focused on measurable user experience gains.
-
-**Exit criteria:** Approved high-impact improvements are implemented and verified.
+**Acceptance remains open:** Hands-on visual, responsive, keyboard, and screen-reader QA is tracked in the M10 audit and release-readiness guide. Do not reopen implementation without new evidence.
 
 ## M12 — Content, case studies, and portfolio refinement
 
-**Outcome:** Strengthen the quality and usefulness of the portfolio itself.
+**Status: In progress.** Studio/portfolio workflow improvements have been delivered, including shared Media Library upload/reuse and safe deletion (PR #100), plus subsequent Studio/Portfolio workflow and editorial refinements. The content exit criteria remain outstanding:
+- Adapt the legacy About biography into the accepted first-person, conversational structure, preserving only verified experience and outcomes.
+- Refine Contact copy and add only explicitly approved public contact/profile links. No backend form is required.
+- Move the legacy Gold Price Tracker Looker Studio dashboard experience into its related article, with an accessible title, direct-open link, responsive presentation, and graceful fallback. Do not recreate a standalone dashboard route.
+- Refine priority case studies and supporting media, context, outcomes, and links.
 
-- Refine existing writing and project presentations.
-- Improve case-study structure and supporting media.
-- Identify missing context, outcomes, and links.
-- Improve content organization without changing the site's core direction unnecessarily.
+Do not invent personal facts or publish unapproved contact details.
 
-**Exit criteria:** Priority content and case studies are complete, accurate, and coherent.
+**Exit criteria:** Priority content and case studies are complete, accurate, coherent, and verified in the published site.
 
 ## M13 — Performance, SEO, and discoverability
 
-**Outcome:** Improve technical quality and the site's ability to be found.
+**SEO/discovery implementation complete** in merged PRs #121–#122. Changes include newest-first RSS independent of archive pinning, sitemap coverage for taxonomy and paginated archive routes, corrected archive canonicals, canonical plus `noindex,follow` on 404, and article social metadata using cover images/alt text with a configurable fallback. Automated production-output checks cover these contracts.
 
-- Measure performance before optimizing.
-- Review metadata, canonical URLs, structured data, sitemap, and RSS.
-- Improve image delivery and loading behavior where measurements justify it.
-- Review indexing and search discoverability.
-- Re-run production and browser checks.
+**Performance remains open:** Establish a reproducible baseline for representative mobile/desktop pages and image delivery before proposing optimization. The site-wide social preview fallback remains intentionally unselected until the owner chooses an asset.
 
-**Exit criteria:** Measured improvements are documented and no regressions are introduced.
+**Exit criteria:** SEO/discovery contracts are verified; performance baseline and justified changes are documented; no regressions are introduced.
+
+## M14 — Responsive visual refinement
+
+**Implementation complete.** PR #123 refines homepage responsive composition, including mobile hero treatment and Recent Writing layout. PR #124 refines archive filters and article reading rhythm. CI passed and PR previews were reported deployed.
+
+**Acceptance remains open:** Verify homepage and archive at documented mobile, tablet, and desktop widths; check overflow, clipping, wrapping, and alignment against the accepted reference. Automated checks do not establish visual fidelity.
+
+## M15 — Article reading experience and content controls
+
+**Implementation complete.** PR #125 adds optional per-post `toc` behavior: `true` forces a TOC when eligible headings exist, `false` suppresses it, and omission preserves the automatic threshold. PR #126 emits Schema.org `dateModified` only for genuinely updated posts. Both PRs passed CI and their Cloudflare previews were confirmed deployed; post-merge main CI and Workers Build passed.
+
+**Acceptance remains open:** Browser-check forced-on, forced-off, and automatic TOC behavior; confirm no empty TOC appears; inspect structured data for updated and never-updated posts.
 
 ## Working rules
 
-- Do not treat a merged follow-up fix as completion of a later milestone's main deliverable.
-- Do not begin later milestone work early unless an actual blocker requires it.
-- Prefer evidence from the repository, CI, deployed preview, and real publishing workflows over assumptions.
-- Keep the active milestone's scope explicit in PRs and reviews.
+- Distinguish implementation completion from hands-on acceptance.
+- Keep M9/M10 open until their explicit verification criteria are met.
+- Do not treat a follow-up fix as completion of another milestone's deliverable.
+- Do not change published content, production settings, or Cloudflare security without explicit approval.
+- Prefer evidence from source, CI, deployed previews, and real publishing/browser workflows.
+- Keep PR scope focused and state whether it changes implementation, documentation, or acceptance status.

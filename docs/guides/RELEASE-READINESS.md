@@ -1,6 +1,6 @@
 # Release readiness and deployment
 
-**Status:** M9 content verification is in progress; M10 post-launch review is also underway. This guide is the operational reference for preview, production deployment, browser/accessibility, and recovery checks; it is not the active milestone roadmap.
+**Status:** M9 content verification and M10 hands-on acceptance remain open. Implementation has progressed through M15; see the [active roadmap](../ROADMAP.md) for milestone-by-milestone status. This guide is the operational reference for preview, production deployment, browser/accessibility, and recovery checks; it is not the active milestone roadmap.
 
 **Current production:** [ibnulab.com](https://ibnulab.com/) is served by the `ibnulab-portfolio` Worker from the `ibrasyad/ibnulab-portfolio` repository. Shirone is retired. Ibnulab Studio is optional and publishes content to Portfolio; it is not part of the website's runtime or build.
 
