@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { normalizeTaxonomy } from '../src/lib/content.mjs';
 
 const dist = path.resolve('dist');
 
@@ -484,12 +485,12 @@ test('sitemap contains every category, tag, and paginated archive with a self ca
   const expected = new Set(['/writing/']);
   const counts = new Map();
   for (const post of posts) {
-    const category = post.category.toLowerCase().trim().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const category = normalizeTaxonomy(post.category);
     const categoryKey = 'category:' + category;
     counts.set(categoryKey, (counts.get(categoryKey) ?? 0) + 1);
     expected.add('/writing/category/' + category + '/');
     for (const value of post.tags ?? []) {
-      const tag = value.toLowerCase().trim().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const tag = normalizeTaxonomy(value);
       const key = 'tag:' + tag;
       counts.set(key, (counts.get(key) ?? 0) + 1);
       expected.add('/writing/tag/' + tag + '/');
@@ -502,7 +503,7 @@ test('sitemap contains every category, tag, and paginated archive with a self ca
       expected.add('/writing/' + type + '/' + slug + '/page/' + page + '/');
     }
   }
-  if (posts.length > 10) expected.add('/writing/page/2/');
+  for (let page = 2; page <= Math.ceil(posts.length / 10); page += 1) expected.add('/writing/page/' + page + '/');
   for (const pathname of expected) {
     assert.ok(urls.some((url) => url.pathname === pathname), 'Expected sitemap URL ' + pathname);
   }
