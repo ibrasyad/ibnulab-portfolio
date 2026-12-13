@@ -14,6 +14,7 @@ test('archive path enumeration includes Writing, taxonomy, and paginated routes'
   assert.deepEqual(paths, [
     '/writing/',
     '/writing/page/2/',
+    '/writing/page/3/',
     '/writing/category/learning/',
     '/writing/category/learning/page/2/',
     '/writing/category/project/',
@@ -21,6 +22,7 @@ test('archive path enumeration includes Writing, taxonomy, and paginated routes'
     '/writing/category/notes/',
     '/writing/tag/notes/',
     '/writing/tag/notes/page/2/',
+    '/writing/tag/notes/page/3/',
     '/writing/tag/field-notes/',
     '/writing/tag/field-notes/page/2/',
     '/writing/tag/ideas/',
