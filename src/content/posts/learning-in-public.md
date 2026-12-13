@@ -10,8 +10,9 @@ tags:
   - Figuring it out
 featured: false
 pinned: false
-draft: false
+draft: true
 ---
+
 
 
 Learning rarely happens in a straight line. Most of the useful discoveries arrive while trying something, noticing what does not work, and adjusting the next attempt.
