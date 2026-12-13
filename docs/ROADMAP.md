@@ -52,7 +52,11 @@ The production smoke workflow has previously been challenged by Cloudflare's ori
 - Move the legacy Gold Price Tracker Looker Studio dashboard experience into its related article, with an accessible title, direct-open link, responsive presentation, and graceful fallback. Do not recreate a standalone dashboard route.
 - Refine priority case studies and supporting media, context, outcomes, and links.
 
-**Delivered:** PR #130 adapts the About biography from the legacy source, refines Contact copy, and embeds the existing Looker Studio dashboard in the Gold Price Tracker article with a responsive frame and direct-open fallback. PR #132 clarifies the public TheLook Ecommerce dataset context, labels GMV uplift as modeled projections, and refines the Passenger Satisfaction case-study description and cover alt text. Genuine `updatedAt` dates were added to the edited articles.\n\n**Still open:** No public email/profile links were added because no new public contact details have been explicitly approved. Complete owner approval if links are wanted, then perform published-site content and responsive acceptance.\n\nDo not invent personal facts or publish unapproved contact details.
+**Delivered:** PR #130 adapts the About biography from the legacy source, refines Contact copy, and embeds the existing Looker Studio dashboard in the Gold Price Tracker article with a responsive frame and direct-open fallback. PR #132 clarifies the public TheLook Ecommerce dataset context, labels GMV uplift as modeled projections, and refines the Passenger Satisfaction case-study description and cover alt text. Genuine `updatedAt` dates were added to the edited articles.
+
+**Still open:** No public email/profile links were added because no new public contact details have been explicitly approved. Complete owner approval if links are wanted, then perform published-site content and responsive acceptance.
+
+Do not invent personal facts or publish unapproved contact details.
 
 **Exit criteria:** Priority content and case studies are complete, accurate, coherent, and verified in the published site.
 
