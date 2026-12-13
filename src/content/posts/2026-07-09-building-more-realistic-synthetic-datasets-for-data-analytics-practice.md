@@ -1,11 +1,8 @@
 ---
 title: Building More Realistic Synthetic Datasets for Data Analytics Practice
-published: 2026-07-09
 publishedAt: 2026-07-09
-updated: 2026-07-09
 updatedAt: 2026-07-09
 description: Framework to create a realistic synthetic dataset
-image: pasted-image-1783568863550.png
 tags:
   - Project
   - Portfolio
@@ -16,7 +13,7 @@ lang: ""
 series: ""
 seriesOrder: null
 draft: false
-pinned: false
+pinned: true
 comment: true
 encrypted: false
 password: ""
@@ -27,7 +24,9 @@ permalink: ""
 type: project
 coverImage: "/images/2026-07-09-building-more-realistic-synthetic-datasets-for-data-analytics-practice/pasted-image-1783568863550.png"
 coverAlt: "Building More Realistic Synthetic Datasets for Data Analytics Practice"
+featured: true
 ---
+
 
 # Building More Realistic Synthetic Datasets for Data Analytics Practice
 
