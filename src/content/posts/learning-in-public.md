@@ -7,13 +7,12 @@ category: "Learning"
 tags:
   - Process
   - Learning
-  - "Figuring it out"
-featured: true
-pinned: true
+  - Figuring it out
+featured: false
+pinned: false
 draft: false
-coverImage: "learning/desk-notes.svg"
-coverAlt: "An open notebook and handwritten notes on a warm wooden desk"
 ---
+
 
 Learning rarely happens in a straight line. Most of the useful discoveries arrive while trying something, noticing what does not work, and adjusting the next attempt.
 
