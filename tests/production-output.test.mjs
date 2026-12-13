@@ -170,6 +170,17 @@ test('homepage About preview and footer RSS link follow the editorial layout', a
   assert.ok(html.includes('aria-label="RSS feed"'));
 });
 
+test('priority case studies explain their dataset context and distinguish projections from measured outcomes', async () => {
+  const customer = await read('writing/2025-10-06-customer-growth-through-profiling/index.html');
+  assert.ok(customer.includes('public TheLook Ecommerce dataset'));
+  assert.ok(customer.includes('modeled projections from the analysis'));
+  assert.ok(customer.includes('not measured results from campaigns'));
+
+  const passenger = await read('writing/2025-10-06-passenger-satisfaction-analysis/index.html');
+  assert.ok(passenger.includes('Revo Air passenger survey analysis'));
+  assert.ok(passenger.includes('Passenger satisfaction analysis for Revo Air'));
+});
+
 test('representative post routes are generated', async () => {
   for (const slug of ['learning-in-public', 'quiet-project']) {
     assert.equal(await exists(`writing/${slug}/index.html`), true, `Expected route for ${slug}`);
