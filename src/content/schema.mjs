@@ -7,6 +7,7 @@ export const postSchema = z.object({
   description: z.string().trim().min(1).max(320),
   publishedAt: date.optional(),
   updatedAt: date.optional(),
+  toc: z.boolean().optional(),
   draft: z.boolean().default(false),
   featured: z.boolean().default(false),
   pinned: z.boolean().default(false),
