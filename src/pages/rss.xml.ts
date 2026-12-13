@@ -1,14 +1,15 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { siteConfig } from '../config/site';
-import { getPublishedPosts, sortPosts, getPostUrl } from '../lib/content.mjs';
+import { getPublishedPosts, sortPostsByDate, getPostUrl } from '../lib/content.mjs';
 
 const escapeXml = (value: unknown) => String(value ?? '').replace(/[<>&'"]/g, (char) => ({
   '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;',
 }[char] ?? char));
 
 export const GET: APIRoute = async ({ site }) => {
-  const posts = sortPosts(getPublishedPosts(await getCollection('posts')));
+  // RSS is chronological: pinned priority belongs to the on-site archive only.
+  const posts = sortPostsByDate(getPublishedPosts(await getCollection('posts')));
   const origin = site?.toString() ?? siteConfig.url;
   const items = posts.map((post) => {
     const url = new URL(getPostUrl(post), origin).href;
