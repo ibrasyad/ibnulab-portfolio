@@ -14,14 +14,14 @@ const heroImage=hero.image?.src?hero.image:null;
 ---
 <BaseLayout title="Ibnulab" currentPath="/">
 <div class="home">
-<section class:list={['hero', `hero--${hero.composition}`, `hero--align-${hero.textAlignment}`, {'hero--without-image': !heroImage, 'hero--hide-image-mobile': !hero.showImageOnMobile}]}>
+<section class:list={['hero', `hero--${hero.composition}`, `hero--align-${hero.textAlignment}`, {'hero--without-image': !heroImage, 'hero--background-image': !!heroImage, 'hero--hide-image-mobile': !hero.showImageOnMobile}]}>
   <div class="hero__copy">
     <p class="eyebrow">{hero.eyebrow}</p>
     <h1>{hero.headline.lead}<span>{hero.headline.accent}</span> <em>{hero.headline.script}</em></h1>
     <p class="support">{hero.supportingText}</p>
     <a class="action" href={hero.ctaHref}>{hero.ctaLabel} ↗</a>
   </div>
-  {heroImage&&<div class="hero-image" aria-hidden={!heroImage.alt}><img src={heroImage.src} alt={heroImage.alt||''} fetchpriority="high"/></div>}
+  {heroImage&&<div class="hero-image" aria-hidden="true"><img src={heroImage.src} alt="" fetchpriority="high"/></div>}
 </section>
 {featured&&<section class="section"><div class="section-head"><div><p class="eyebrow">A place to begin</p><h2>Featured writing</h2></div><a href="/writing/">All writing →</a></div><a class:list={["feature", { "feature--without-image": !featuredCover }]} href={getPostUrl(featured)}>{featuredCover&&<img src={featuredCover.src} alt={featuredCover.alt} loading="lazy"/>}<div><p class="feature-meta">{featured.data.category} · Featured</p><h3>{featured.data.title}</h3><p>{featured.data.description}</p><span>Read the post →</span></div></a></section>}
 {recent.length>0&&<section class="section recent"><div class="section-head"><div><p class="eyebrow">Fresh from the notebook</p><h2>Recent writing</h2></div><a href="/writing/">Browse the archive →</a></div><div class="grid">{recent.map(post=><PostCard post={post}/>)}</div></section>}
@@ -57,8 +57,7 @@ const heroImage=hero.image?.src?hero.image:null;
 .about>a{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;color:var(--color-ink);font:600 13px var(--font-ui);text-decoration:none}
 .action:hover,.about>a:hover{color:var(--color-sage)}
 .hero-image{position:relative;min-width:0;overflow:visible;isolation:isolate}
-.hero-image::after{position:absolute;inset:0;z-index:1;content:'';pointer-events:none;background:radial-gradient(ellipse 76% 76% at 50% 48%,transparent 44%,var(--color-paper) 100%)}
-.hero-image img{display:block;width:100%;aspect-ratio:1.16;object-fit:cover;mix-blend-mode:multiply;filter:saturate(.78) contrast(.96);mask-image:radial-gradient(ellipse 78% 78% at 50% 48%,#000 48%,transparent 100%)}
+.hero-image img{display:block;width:100%;aspect-ratio:1.16;object-fit:cover;mix-blend-mode:multiply;filter:saturate(.78) contrast(.96);mask-image:radial-gradient(ellipse 78% 82% at 50% 48%,#000 34%,transparent 100%)}
 .section{padding:38px 0 18px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
 .section-head .eyebrow{margin-bottom:8px}
@@ -87,7 +86,7 @@ const heroImage=hero.image?.src?hero.image:null;
   .hero{position:relative;isolation:isolate;grid-template-columns:1fr;gap:28px;min-height:300px;padding:32px 0 38px}
   .hero__copy{position:relative;z-index:1;max-width:650px}
   .hero-image{position:absolute;z-index:0;right:-8px;bottom:0;width:min(58%,360px);height:100%;max-width:none;max-height:none;margin:0;overflow:hidden;opacity:.3}
-  .hero-image img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;mask-image:radial-gradient(ellipse 86% 82% at 68% 50%,#000 24%,transparent 100%)}
+  .hero-image img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;mask-image:radial-gradient(ellipse 82% 88% at 68% 50%,#000 28%,transparent 100%)}
   .hero--full-visual .hero-image{grid-row:auto}
   .hero--full-visual .hero__copy{grid-row:auto}
   .hero--hide-image-mobile .hero-image{display:none}
@@ -106,4 +105,22 @@ const heroImage=hero.image?.src?hero.image:null;
   .about{min-height:0;margin-top:56px;padding:20px}
   .about h2{font-size:30px}
 }
+
+/* M16: treat the dedicated artwork as part of the hero canvas, not a boxed image. */
+.hero--background-image{position:relative;display:block;min-height:420px;padding:64px 0 76px;isolation:isolate}
+.hero--background-image .hero__copy{position:relative;z-index:1;max-width:610px}
+.hero--background-image .hero-image{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.hero--background-image .hero-image img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center right;mix-blend-mode:multiply;filter:saturate(.78) contrast(.96);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.04) 20%,rgba(0,0,0,.52) 55%,#000 82%),linear-gradient(0deg,transparent 0%,#000 14%,#000 88%,transparent 100%);mask-composite:intersect}
+@media(max-width:800px){
+  .hero--background-image{min-height:380px;padding:42px 0 48px}
+  .hero--background-image .hero__copy{max-width:560px}
+  .hero--background-image .hero-image{inset:0;width:100%;height:100%;opacity:.42}
+  .hero--background-image .hero-image img{object-position:72% center;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 24%,#000 82%),linear-gradient(0deg,transparent 0%,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+}
+@media(max-width:560px){
+  .hero--background-image{min-height:390px;padding:38px 0 42px}
+  .hero--background-image .hero-image{opacity:.30}
+  .hero--background-image .hero-image img{object-position:72% center}
+}
+
 </style>

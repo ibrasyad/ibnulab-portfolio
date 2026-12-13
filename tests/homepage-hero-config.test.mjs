@@ -36,11 +36,16 @@ test('homepage hero supports documented compositions and text alignment', () => 
 test('homepage hero image is independently configured and never borrowed from the featured post', () => {
   assert.match(homepage, /const heroImage=hero\.image\?\.src\?hero\.image:null/);
   assert.match(homepage, /'hero--without-image': !heroImage/);
-  assert.match(homepage, /\{heroImage&&<div class="hero-image"/);
+  assert.match(homepage, /'hero--background-image': !!heroImage/);
+  assert.match(homepage, /\{heroImage&&<div class="hero-image" aria-hidden="true"/);
+  assert.match(homepage, /\.hero--background-image \.hero-image\{position:absolute;inset:0/);
+  assert.match(homepage, /object-position:center right/);
+  assert.match(homepage, /mask-composite:intersect/);
   assert.doesNotMatch(homepage, /hero-image" href=\{getPostUrl\(featured\)\}/);
   assert.match(homepage, /const featuredCover=featured\?getCoverMedia\(featured\):null/);
   assert.match(homepage, /\{featuredCover&&<img src=\{featuredCover\.src\}/);
   assert.match(homepage, /\.hero--without-image\{grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(homepage, /\.hero--without-image \.hero__copy\{max-width:760px\}/);
+  assert.match(homepage, /\.hero--background-image\{position:relative;display:block;min-height:420px/);
   assert.match(homepage, /\.hero--full-visual\.hero--without-image \.hero__copy\{grid-row:auto\}/);
 });
