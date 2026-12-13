@@ -13,9 +13,10 @@ tags:
 coverImage: "/images/2025-10-06-passenger-satisfaction-analysis/cover passenger.jpg"
 coverAlt: "Passenger Satisfaction Analysis"
 draft: false
-pinned: false
-featured: false
+pinned: true
+featured: true
 ---
+
 
 ## Overview
 
