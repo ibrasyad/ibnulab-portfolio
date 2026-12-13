@@ -13,3 +13,9 @@ type: article
 ---
 
 
+
+![1727441074851](/images/testing-another/1727441074851.jpg)
+
+:::warning
+Write your warning here.
+:::
