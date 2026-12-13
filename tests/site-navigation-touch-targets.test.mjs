@@ -9,7 +9,11 @@ test('desktop navigation links have 44px minimum touch targets', () => {
 });
 
 test('header icon controls have 44px square touch targets', () => {
-  assert.match(styles, /\.icon-button\{[^}]*width:44px;height:44px/);
+  assert.match(styles, /\.icon-button\{[^}]*width:48px;height:48px/);
+});
+
+test('mobile menu trigger has an expanded 52px hit area', () => {
+  assert.match(styles, /\.menu-trigger\{width:52px;height:52px/);
 });
 
 test('mobile navigation links have 44px minimum touch targets', () => {

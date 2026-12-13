@@ -19,6 +19,7 @@ test('homepage hero copy and actions are controlled by typed site configuration'
   assert.match(config, /composition: 'split' as HeroComposition/);
   assert.match(config, /textAlignment: 'left' as HeroTextAlignment/);
   assert.match(config, /showImageOnMobile: true/);
+  assert.match(config, /image: \{ src: '', alt: '' \}/);
   assert.match(homepage, /const hero=siteConfig\.homepage\.hero/);
   assert.match(homepage, /\{hero\.headline\.lead\}<span>\{hero\.headline\.accent\}<\/span> <em>\{hero\.headline\.script\}<\/em>/);
   assert.match(homepage, /href=\{hero\.ctaHref\}>\{hero\.ctaLabel\}/);
@@ -32,8 +33,13 @@ test('homepage hero supports documented compositions and text alignment', () => 
   assert.match(homepage, /hero--hide-image-mobile/);
 });
 
-test('homepage hero becomes text-led when no featured cover is available', () => {
-  assert.match(homepage, /'hero--without-image': !cover/);
+test('homepage hero image is independently configured and never borrowed from the featured post', () => {
+  assert.match(homepage, /const heroImage=hero\.image\?\.src\?hero\.image:null/);
+  assert.match(homepage, /'hero--without-image': !heroImage/);
+  assert.match(homepage, /\{heroImage&&<div class="hero-image"/);
+  assert.doesNotMatch(homepage, /hero-image" href=\{getPostUrl\(featured\)\}/);
+  assert.match(homepage, /const featuredCover=featured\?getCoverMedia\(featured\):null/);
+  assert.match(homepage, /\{featuredCover&&<img src=\{featuredCover\.src\}/);
   assert.match(homepage, /\.hero--without-image\{grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(homepage, /\.hero--without-image \.hero__copy\{max-width:760px\}/);
   assert.match(homepage, /\.hero--full-visual\.hero--without-image \.hero__copy\{grid-row:auto\}/);
