@@ -10,7 +10,7 @@
 - The Studio Media Library supports shared uploads, selecting existing post-associated images for reuse, and setting a homepage hero. The authenticated Studio Media API is protected by Cloudflare Access; this audit does not claim a live authenticated Studio inspection.
 - `src/config/site.ts` references the dedicated homepage hero `image.src` and descriptive `image.alt`; the asset and Studio selection are merged into `main`.
 - The site-wide social preview `defaultImage` and `defaultImageAlt` remain empty pending a separate owner decision.
-- The accepted header identity remains the text-only lowercase `ibnulab.` wordmark in Playfair Display. The matching typographic `i` SVG favicon is implemented at `public/favicon.svg` and linked in the shared document head; it is a browser icon, not a replacement header logo.
+- The accepted header identity remains the text-only lowercase `ibnulab.` wordmark in Playfair Display. The matching typographic `i` SVG favicon is implemented at `public/favicon.svg` and linked in the shared document head; it is a browser icon, not a replacement header logo. A dedicated raster touch icon is deferred.
 
 ## Homepage visual direction
 
@@ -70,9 +70,9 @@ The owner requested that the artwork feel seamless rather than like a softly mas
 
 ## Next steps
 
-1. Align the global CSS palette tokens with the accepted reference and verify shared components inherit the corrected semantic colors.
-2. Complete owner-facing responsive visual acceptance for article, archive, and static-page imagery.
-3. Decide separately whether to approve a site-wide social-preview fallback; do not infer that the homepage hero should automatically become the social fallback.
+1. Complete owner-facing responsive visual acceptance for article, archive, and static-page imagery.
+2. Decide separately whether to approve a site-wide social-preview fallback; do not infer that the homepage hero should automatically become the social fallback.
+3. Keep the dedicated raster touch icon deferred unless cross-device testing identifies a meaningful need.
 
 ## Explicitly not done
 
