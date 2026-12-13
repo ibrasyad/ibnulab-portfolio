@@ -2,8 +2,8 @@
 title: Customer Growth through Profiling
 published: 2024-11-17
 publishedAt: 2024-11-17
-updated: ""
-description: This is a clustering analysis focusing on understanding our customer. It was using a public dataset from BigQuery as a learning project.
+updatedAt: 2026-12-13
+description: A clustering analysis of the public TheLook Ecommerce dataset, identifying four customer segments and potential growth opportunities.
 image: cover profiling.jpg
 tags:
   - Project
@@ -32,7 +32,7 @@ coverAlt: "Customer Growth through Profiling"
 
 ## Introduction
 
-In 2023, TheLook Ecommerce experienced remarkable growth in gross merchandise value (GMV), reaching nearly $3 million, a fivefold increase from the previous year. This success was reflected in the exponential rise in the number of transactions and customer base expansion. However, this growth masked a concerning trend—customer acquisition was slowing down. By the end of 2023, the company saw a 24.43% decline in customer acquisition, with the second half of the year showing a sharp drop of up to 50%. This alarming trend posed a significant challenge: how to sustain business growth when the influx of new customers was dwindling.
+This project uses the public TheLook Ecommerce dataset available through BigQuery as a learning exercise in customer profiling. In the dataset, gross merchandise value (GMV) reached nearly $3 million in 2023—about five times the previous year's figure. Transaction volume and the customer base also grew, but customer acquisition slowed: the dataset showed a 24.43% decline by the end of 2023, with the second half of the year showing a drop of up to 50%. The analysis explores what those patterns can tell us about sustaining growth when new-customer acquisition weakens.
 
 Read the summary below or visit the full report [here](https://docs.google.com/presentation/d/1G_4Q6J5wm3tIFckUGJes5LKb_MupIr_t71eNmy4eQmM/edit?usp=sharing)
 
@@ -51,7 +51,7 @@ The segmentation was achieved through clustering analysis, considering metrics s
 
 The analysis revealed significant behavioral shifts in 2023. The "Majority" group saw a spike in activity and GMV, while the "Churned" group continued to decline. It was hypothesized that a business change in late 2022 or early 2023 might have contributed to these shifts—attracting more activity from the "Majority" while losing interest from the "Churned."
 
-The impact analysis showed that focusing on specific customer groups could lead to measurable improvements in GMV. Targeting the VVIP and Premier segments was projected to increase GMV by 3.11%, while efforts to engage the Majority and Churned groups could yield additional increases of 1.27% and 0.63%, respectively.
+The impact analysis estimated the potential upside of focusing on specific customer groups. Targeting the VVIP and Premier segments was projected to increase GMV by 3.11%, while efforts to engage the Majority and Churned groups could yield additional increases of 1.27% and 0.63%, respectively. These are modeled projections from the analysis, not measured results from campaigns that were later implemented.
 
 ## Strategic Focus Areas
 
