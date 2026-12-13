@@ -32,12 +32,23 @@
 | `testing-another/1727441074851.jpg` | 180,372 B | Test post image | Exclude from curated homepage recommendations until its content/ownership is reviewed |
 | `testing-new-post/frame-kacamata-patah.jpg` | 327,228 B | Intentional public testbench image | Keep testbench content; do not treat as brand/hero asset by default |
 
+## Visual review of leading existing assets
+
+A direct image inspection of the leading repository candidates adds useful context beyond the filename inventory:
+
+- **Passenger Satisfaction cover:** a wide airplane-at-sunset image with large baked-in project title and subtitle text. It works as a project cover but is not a strong general homepage hero because the embedded lettering would compete with the homepage headline and could be cropped on mobile.
+- **Welcome to My World cover:** a very shallow panoramic desk/monitor image with the words “DO MORE.” It has a warm workspace feel, but its 4:1-like banner composition is too narrow to fill the current split-hero image treatment without substantial crop/letterboxing.
+- **RevoU Masterclass cover:** an authentic classroom/event photograph showing a speaker and audience. Of the inspected existing assets, this is the strongest candidate for a personal homepage image because it communicates teaching and real-world work without baked-in title text. However, it is a 717,627-byte PNG and includes other people; do not select or promote it to the homepage without the owner's explicit approval. If approved, create an optimized derivative while preserving the original article asset.
+- **MelonEats cover:** a full-width screenshot of the application UI with prominent explanatory text. Keep it with its project article rather than use it as a generic hero.
+- **Customer Growth cover:** a title-slide graphic with prominent project title text. Keep it with its case study.
+- **Gold Price Tracker image:** a Google Sheets screenshot; useful article evidence, not a homepage hero.
+
 ## Recommended next review
 
-1. Open the existing assets in Studio's Media Library and visually inspect the best candidates at desktop and mobile crops.
-2. Start by testing the currently featured Passenger Satisfaction cover and the Welcome to My World cover against the compact split hero. This is a review shortlist, not a selection.
-3. Keep project charts and dashboard screenshots in their relevant articles/case studies rather than using data-heavy visuals as generic decoration.
-4. Check the 717 KB Masterclass image and the larger testbench images for responsive delivery/optimization before any reuse.
+1. Ask the owner whether the existing RevoU Masterclass classroom photograph is acceptable for more prominent homepage use; do not infer the speaker's identity from the image.
+2. If approved, prepare a smaller responsive derivative/crop and inspect it in the accepted split-hero layout at desktop and mobile sizes. Preserve the original file.
+3. If not approved, leave the homepage hero image unset and consider an owner-supplied photo or a purpose-made abstract/editorial illustration as a separate option.
+4. Keep project charts, UI screenshots, and title slides in their relevant articles/case studies rather than using them as generic decoration.
 5. Only after the owner selects a suitable image should Studio set the homepage hero path and meaningful alt text on the publishing branch.
 6. Prepare a separate social-preview fallback proposal; do not set `defaultImage` until approved.
 
