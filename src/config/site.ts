@@ -11,6 +11,11 @@ export const siteConfig = {
   description: 'A personal space for writing, projects, experiments, and things learned along the way.',
   url: 'https://ibnulab.com',
   language: 'en',
+  social: {
+    // Leave empty until a dedicated preview image is approved; the Studio-selected hero is the fallback.
+    defaultImage: '',
+    defaultImageAlt: '',
+  },
   navigation: [
     { label: 'Home', href: '/' },
     { label: 'Writing', href: '/writing/' },

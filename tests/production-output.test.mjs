@@ -516,3 +516,22 @@ test('sitemap contains every category, tag, and paginated archive with a self ca
     assert.ok(html.includes('<link rel="canonical" href="' + url.href + '"'), 'Expected self canonical for ' + url.pathname);
   }
 });
+
+test('404 output declares its own canonical URL and is excluded from indexing', async () => {
+  const [notFound, homepage] = await Promise.all([read('404.html'), read('index.html')]);
+  assert.ok(notFound.includes('<link rel="canonical" href="https://ibnulab.com/404.html"'));
+  assert.ok(notFound.includes('<meta name="robots" content="noindex,follow"'));
+  assert.equal(homepage.includes('name="robots" content="noindex'), false);
+});
+
+test('article social metadata uses its cover image and descriptive alternative text', async () => {
+  const posts = JSON.parse(await read('search-index.json'));
+  const article = posts.find((post) => post.url !== '/writing/testing-new-post/');
+  assert.ok(article, 'Expected a published article for social metadata verification');
+  const route = article.url.split('/').filter(Boolean).join('/');
+  const html = await read(route + '/index.html');
+  assert.ok(html.includes('property="og:image"'), 'Expected article Open Graph image metadata');
+  assert.ok(html.includes('property="og:image:alt"'), 'Expected descriptive Open Graph image alternative text');
+  assert.ok(html.includes('name="twitter:image:alt"'), 'Expected descriptive Twitter image alternative text');
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+});

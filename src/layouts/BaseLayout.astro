@@ -3,6 +3,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
 import { siteConfig } from '../config/site';
+import { getSocialImage } from '../lib/social.mjs';
 
 interface Props {
   title?: string;
@@ -10,8 +11,10 @@ interface Props {
   currentPath?: string;
   type?: 'website' | 'article';
   image?: string;
+  imageAlt?: string;
   publishedAt?: Date;
   updatedAt?: Date;
+  noindex?: boolean;
 }
 const {
   title = siteConfig.name,
@@ -19,12 +22,22 @@ const {
   currentPath = Astro.url.pathname,
   type = 'website',
   image,
+  imageAlt,
   publishedAt,
   updatedAt,
+  noindex = false,
 } = Astro.props;
 const pageTitle = title === siteConfig.name ? title : title + ' — ' + siteConfig.name;
 const canonicalUrl = new URL(currentPath, siteConfig.url).href;
-const socialImage = image ? new URL(image, siteConfig.url).href : undefined;
+const socialImagePath = getSocialImage({
+  pageImage: image,
+  defaultImage: siteConfig.social.defaultImage,
+  homepageImage: siteConfig.homepage.hero.image.src,
+});
+const socialImage = socialImagePath ? new URL(socialImagePath, siteConfig.url).href : undefined;
+const socialImageAlt = image
+  ? imageAlt
+  : siteConfig.social.defaultImageAlt || siteConfig.homepage.hero.image.alt || undefined;
 const structuredData = type === 'article'
   ? {
       '@context': 'https://schema.org',
@@ -55,16 +68,19 @@ const structuredData = type === 'article'
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F3EDE1" />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     {socialImage && <meta property="og:image" content={socialImage} />}
+    {socialImage && socialImageAlt && <meta property="og:image:alt" content={socialImageAlt} />}
     <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     {socialImage && <meta name="twitter:image" content={socialImage} />}
+    {socialImage && socialImageAlt && <meta name="twitter:image:alt" content={socialImageAlt} />}
     <link rel="alternate" type="application/rss+xml" title={siteConfig.name} href="/rss.xml" />
     <title>{pageTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
