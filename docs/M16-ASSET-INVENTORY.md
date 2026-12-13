@@ -35,6 +35,10 @@ A new, original, text-free editorial workspace image was generated specifically 
 
 **Integration status:** uploaded to the shared Media Library and selected through Studio. The corresponding asset and site-config change are in the Studio publishing PR #138 and are pending merge/deployment. The hero is independent of post covers; do not substitute a post cover.
 
+### Hero presentation refinement
+
+The owner requested that the artwork feel seamless rather than like a softly masked rectangle. The implementation now treats the selected artwork as a full-width, full-height background layer within the hero section, with its visual weight on the right and a gradual left-side fade behind the headline. Desktop and mobile use responsive positioning and opacity. This replaces the former side-by-side image element treatment; the underlying dedicated artwork and Studio-selected source remain unchanged.
+
 ## Existing post-associated assets
 
 | Existing file | Size | Content role | Reuse assessment |
