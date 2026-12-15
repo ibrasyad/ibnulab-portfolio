@@ -4,7 +4,7 @@ import sharp from 'sharp';
 
 const sourceRoot = path.resolve('public/images');
 const outputRoot = path.resolve('public/media/optimized');
-const supported = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const supported = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
 const widths = [480, 960];
 
 async function walk(directory) {
