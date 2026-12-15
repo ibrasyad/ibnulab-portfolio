@@ -82,7 +82,7 @@ Do not invent personal facts or publish unapproved contact details.
 
 ## M16 — Visual identity and media
 
-**Core implementation and owner acceptance complete (2026-12-15).** The dedicated homepage hero artwork is merged, deployed, and visually accepted by the owner. Its full-width background treatment fades naturally into the paper-toned hero area. The text-only lowercase `ibnulab.` wordmark and typographic `i` favicon are implemented. The five shared palette tokens now match the accepted reference (PR #143), and the repository asset inventory is reconciled. Responsive/media acceptance is confirmed by the owner. The site-wide social-preview fallback remains intentionally unselected pending an explicit asset decision. The touch icon is deferred; the current favicon is intentionally a lightweight SVG browser icon.
+**Core implementation and owner acceptance complete (2026-12-15).** The dedicated homepage hero artwork is merged, deployed, and visually accepted by the owner. Its full-width background treatment fades naturally into the paper-toned hero area. The text-only lowercase `ibnulab.` wordmark and typographic `i` favicon are implemented. The five shared palette tokens now match the accepted reference (PR #143), and the repository asset inventory is reconciled. Responsive/media acceptance is confirmed by the owner. A dedicated site-wide social-preview fallback artwork is now implemented; its rendered appearance in external social crawlers remains to be checked in the PR preview. The touch icon is deferred; the current favicon is intentionally a lightweight SVG browser icon.
 
 **Scope and deliverables:**
 - Audit existing post covers, project screenshots, illustrations, and reusable media; record gaps, quality, usage, and ownership/approval needs.
@@ -94,9 +94,9 @@ Do not invent personal facts or publish unapproved contact details.
 - Consider an About portrait/illustration only if the owner supplies or approves the source; never invent a personal likeness.
 - Ensure responsive crops, optimized formats/sizes, meaningful alt text, accessible contrast, and reusable Media Library organization.
 
-**Acceptance criteria:** The owner-approved hero and wordmark remain consistent with the reference; shared palette tokens match the documented values; favicon is implemented and touch icon is explicitly deferred; social fallback remains pending owner asset approval; key content images are coherent and correctly rendered across breakpoints; no duplicate or unapproved personal imagery is introduced.
+**Acceptance criteria:** The owner-approved hero and wordmark remain consistent with the reference; shared palette tokens match the documented values; favicon is implemented and touch icon is explicitly deferred; social fallback is implemented and external crawler rendering is checked in preview; key content images are coherent and correctly rendered across breakpoints; no duplicate or unapproved personal imagery is introduced.
 
-**Dependencies and boundaries:** M10's accepted visual reference remains the design authority. The existing text-only wordmark and dedicated homepage hero are accepted; do not replace them with generic logo artwork or post imagery. The site-wide social preview fallback remains unselected pending owner approval.
+**Dependencies and boundaries:** M10's accepted visual reference remains the design authority. The existing text-only wordmark and dedicated homepage hero are accepted; do not replace them with generic logo artwork or post imagery. The dedicated site-wide social preview fallback is implemented; retain per-article cover precedence and verify preview crawler rendering.
 
 ## Working rules
 
