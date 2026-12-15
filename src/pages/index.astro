@@ -4,13 +4,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import {siteConfig} from '../config/site';
 import {getPublishedPosts,sortPostsByDate,getPostUrl} from '../lib/content.mjs';
-import {getCoverMedia} from '../lib/media.mjs';
+import {getCoverMedia, getPublicImageDimensions, getResponsiveImageSources} from '../lib/media.mjs';
 const posts=sortPostsByDate(getPublishedPosts(await getCollection('posts')));
 const featured=posts.find(post=>post.data.featured)??posts[0];
 const recent=posts.filter(post=>post.id!==featured?.id).slice(0,3);
 const featuredCover=featured?getCoverMedia(featured):null;
 const hero=siteConfig.homepage.hero;
 const heroImage=hero.image?.src?hero.image:null;
+const heroDimensions=heroImage?await getPublicImageDimensions(heroImage.src):null;
+const heroResponsive=heroImage?getResponsiveImageSources(heroImage.src):null;
 ---
 <BaseLayout title="Ibnulab" currentPath="/">
 <div class="home">
@@ -21,7 +23,7 @@ const heroImage=hero.image?.src?hero.image:null;
     <p class="support">{hero.supportingText}</p>
     <a class="action" href={hero.ctaHref}>{hero.ctaLabel} ↗</a>
   </div>
-  {heroImage&&<div class="hero-image" aria-hidden="true"><img src={heroImage.src} alt="" fetchpriority="high"/></div>}
+  {heroImage&&<div class="hero-image" aria-hidden="true"><img src={heroImage.src} srcset={heroResponsive?.srcSet} sizes="100vw" width={heroDimensions?.width} height={heroDimensions?.height} alt="" fetchpriority="high"/></div>}
 </section>
 {featured&&<section class="section"><div class="section-head"><div><p class="eyebrow">A place to begin</p><h2>Featured writing</h2></div><a href="/writing/">All writing →</a></div><a class:list={["feature", { "feature--without-image": !featuredCover }]} href={getPostUrl(featured)}>{featuredCover&&<img src={featuredCover.src} srcset={featuredCover.srcSet || undefined} sizes="(max-width: 560px) calc(100vw - 76px), 45vw" alt={featuredCover.alt} loading="lazy"/>}<div><p class="feature-meta">{featured.data.category} · Featured</p><h3>{featured.data.title}</h3><p>{featured.data.description}</p><span>Read the post →</span></div></a></section>}
 {recent.length>0&&<section class="section recent"><div class="section-head"><div><p class="eyebrow">Fresh from the notebook</p><h2>Recent writing</h2></div><a href="/writing/">Browse the archive →</a></div><div class="grid">{recent.map(post=><PostCard post={post}/>)}</div></section>}

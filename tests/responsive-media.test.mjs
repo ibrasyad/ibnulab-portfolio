@@ -24,3 +24,13 @@ test('SVG fallback media does not advertise nonexistent WebP variants', () => {
   assert.equal(cover.src, '/images/learning/desk-notes.svg');
   assert.equal(cover.srcSet, null);
 });
+
+
+test('responsive source helper rejects remote and vector images', async () => {
+  const { getResponsiveImageSources, getPublicImageDimensions } = await import('../src/lib/media.mjs');
+  assert.equal(getResponsiveImageSources('https://example.com/photo.jpg'), null);
+  assert.equal(getResponsiveImageSources('/images/learning/desk-notes.svg'), null);
+  assert.equal(getResponsiveImageSources('/images/2025-10-06-passenger-satisfaction-analysis/cover passenger.jpg').srcSet.includes('480w'), true);
+  const dimensions = await getPublicImageDimensions('/images/2025-10-06-passenger-satisfaction-analysis/cover passenger.jpg');
+  assert.ok(dimensions.width > 0 && dimensions.height > 0);
+});

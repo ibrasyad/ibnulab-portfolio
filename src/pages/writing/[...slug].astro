@@ -5,7 +5,7 @@ import ArticleTOC from '../../components/ArticleTOC.astro';
 import ArticleLightbox from '../../components/ArticleLightbox.astro';
 import PostCard from '../../components/PostCard.astro';
 import {getPublishedPosts,sortPosts,getPostSlug,getPostUrl,getRelatedPosts,getReadingTime,normalizeTaxonomy} from '../../lib/content.mjs';
-import {getCoverMedia} from '../../lib/media.mjs';
+import {getCoverMedia, getPublicImageDimensions} from '../../lib/media.mjs';
 export async function getStaticPaths(){
  const posts=sortPosts(getPublishedPosts(await getCollection('posts')));
  return posts.map(post=>({params:{slug:getPostSlug(post.id)},props:{post}}));
@@ -16,6 +16,7 @@ const posts=sortPosts(getPublishedPosts(await getCollection('posts')));
 const index=posts.findIndex(item=>item.id===post.id);
 const newer=posts[index-1], older=posts[index+1];
 const related=getRelatedPosts(posts,post,3), cover=getCoverMedia(post);
+const coverDimensions = cover ? await getPublicImageDimensions(cover.src) : null;
 const published=new Date(post.data.publishedAt), updated=post.data.updatedAt?new Date(post.data.updatedAt):null;
 const minutes=getReadingTime(post.body??'');
 
@@ -28,7 +29,7 @@ const minutes=getReadingTime(post.body??'');
 <p class="meta"><time datetime={published.toISOString()}>{published.toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'})}</time><span>·</span>{minutes} min read</p>
 {updated&&updated>published&&<p class="updated">Updated {updated.toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'})}</p>}
 </header>
-{cover&&<figure class="cover"><img src={cover.src} alt={cover.alt} fetchpriority="high"/></figure>}
+{cover&&<figure class="cover"><img src={cover.src} srcset={cover.srcSet || undefined} sizes="(max-width: 760px) calc(100vw - 40px), 900px" width={coverDimensions?.width} height={coverDimensions?.height} alt={cover.alt} fetchpriority="high"/></figure>}
 <div class="body"><ArticleTOC headings={headings} toc={post.data.toc}/><Content/></div>
 <ArticleLightbox />
 {post.data.tags?.length>0&&<ul class="tags" aria-label="Tags">{post.data.tags.map(tag=><li><a href={`/writing/tag/${normalizeTaxonomy(tag)}/`}>#{tag}</a></li>)}</ul>}
