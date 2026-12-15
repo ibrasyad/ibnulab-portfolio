@@ -10,13 +10,13 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M9 | Content verification — posts, assets, URLs, Studio compatibility | Complete — owner confirmed consolidated browser and Studio checks passed (2026-12-15) |
 | M10 | Post-launch review and improvement discovery | Complete — owner accepted the consolidated visual and interaction review (2026-12-15) |
 | M11 | High-impact UX and design implementation | Complete — implementation and owner acceptance confirmed (2026-12-15) |
-| M12 | Content, case studies, and portfolio refinement | Content implementation and published-site acceptance complete; optional public contact links remain unapproved and out of scope |
+| M12 | Content, case studies, and portfolio refinement | Content implementation and published-site acceptance complete; public email and LinkedIn links are now owner-approved and being added |
 | M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
 | M14 | Responsive visual refinement | Complete — owner confirmed responsive acceptance (2026-12-15) |
 | M15 | Article reading experience and content controls | Complete — production-output regression and owner article QA passed (2026-12-15) |
 | M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented, pending preview rendering review |
 
-**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. The dedicated social-preview fallback is implemented and awaits preview rendering review; public contact/profile links await the owner's exact approved destinations.
+**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. The dedicated social-preview fallback is implemented and awaits preview rendering review; public email and LinkedIn destinations are owner-approved and included in this work.
 
 ## M8 — Content migration
 
@@ -54,7 +54,7 @@ The production smoke workflow has previously been challenged by Cloudflare's ori
 
 **Delivered:** PR #130 adapts the About biography from the legacy source, refines Contact copy, and embeds the existing Looker Studio dashboard in the Gold Price Tracker article with a responsive frame and direct-open fallback. PR #132 clarifies the public TheLook Ecommerce dataset context, labels GMV uplift as modeled projections, and refines the Passenger Satisfaction case-study description and cover alt text. Genuine `updatedAt` dates were added to the edited articles.
 
-**Owner decision deferred:** No public email/profile links were added because no new public contact details have been explicitly approved. This is optional and does not block acceptance of the delivered content.
+**Owner decision deferred:** Public email and LinkedIn destinations were subsequently approved by the owner and are being added in PR #150.
 
 Do not invent personal facts or publish unapproved contact details.
 
