@@ -17,7 +17,8 @@ test('explicit default social image takes precedence over the homepage hero', ()
   }), '/images/default.jpg');
 });
 
-test('Studio-selected homepage hero is the fallback until a dedicated default is approved', () => {
+test('dedicated site-wide social artwork is used before the homepage hero when a page has no cover', () => {
+  assert.equal(getSocialImage({ defaultImage: '/images/social/default.svg', homepageImage: '/images/hero.jpg' }), '/images/social/default.svg');
   assert.equal(getSocialImage({ homepageImage: '/images/hero.jpg' }), '/images/hero.jpg');
   assert.equal(getSocialImage({}), undefined);
 });

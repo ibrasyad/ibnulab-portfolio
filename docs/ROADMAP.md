@@ -10,13 +10,13 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M9 | Content verification — posts, assets, URLs, Studio compatibility | Complete — owner confirmed consolidated browser and Studio checks passed (2026-12-15) |
 | M10 | Post-launch review and improvement discovery | Complete — owner accepted the consolidated visual and interaction review (2026-12-15) |
 | M11 | High-impact UX and design implementation | Complete — implementation and owner acceptance confirmed (2026-12-15) |
-| M12 | Content, case studies, and portfolio refinement | Content implementation and published-site acceptance complete; optional public contact links remain unapproved and out of scope |
+| M12 | Content, case studies, and portfolio refinement | Content implementation and published-site acceptance complete; public email and LinkedIn links are now owner-approved and being added |
 | M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
 | M14 | Responsive visual refinement | Complete — owner confirmed responsive acceptance (2026-12-15) |
 | M15 | Article reading experience and content controls | Complete — production-output regression and owner article QA passed (2026-12-15) |
-| M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); site-wide social-preview fallback remains intentionally unselected pending owner asset approval |
+| M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented, pending preview rendering review |
 
-**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. Keep the social-preview fallback and public contact links as optional owner decisions, not release blockers.
+**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. The dedicated social-preview fallback is implemented and awaits preview rendering review; public email and LinkedIn destinations are owner-approved and included in this work.
 
 ## M8 — Content migration
 
@@ -54,7 +54,7 @@ The production smoke workflow has previously been challenged by Cloudflare's ori
 
 **Delivered:** PR #130 adapts the About biography from the legacy source, refines Contact copy, and embeds the existing Looker Studio dashboard in the Gold Price Tracker article with a responsive frame and direct-open fallback. PR #132 clarifies the public TheLook Ecommerce dataset context, labels GMV uplift as modeled projections, and refines the Passenger Satisfaction case-study description and cover alt text. Genuine `updatedAt` dates were added to the edited articles.
 
-**Owner decision deferred:** No public email/profile links were added because no new public contact details have been explicitly approved. This is optional and does not block acceptance of the delivered content.
+**Owner decision deferred:** Public email and LinkedIn destinations were subsequently approved by the owner and are being added in PR #150.
 
 Do not invent personal facts or publish unapproved contact details.
 
@@ -64,7 +64,7 @@ Do not invent personal facts or publish unapproved contact details.
 
 **SEO/discovery implementation complete** in merged PRs #121–#122. Changes include newest-first RSS independent of archive pinning, sitemap coverage for taxonomy and paginated archive routes, corrected archive canonicals, canonical plus `noindex,follow` on 404, and article social metadata using cover images/alt text with a configurable fallback. Automated production-output checks cover these contracts.
 
-**Performance remains open:** Establish a reproducible baseline for representative mobile/desktop pages and image delivery before proposing optimization. The site-wide social preview fallback remains intentionally unselected until the owner chooses an asset.
+**Performance remains open:** Establish a reproducible baseline for representative mobile/desktop pages and image delivery before proposing optimization. A dedicated 1200×630 editorial social-preview fallback is implemented; verify actual platform rendering in preview before treating the work as accepted.
 
 **Exit criteria:** SEO/discovery contracts are verified; performance baseline and justified changes are documented; no regressions are introduced.
 
@@ -82,21 +82,21 @@ Do not invent personal facts or publish unapproved contact details.
 
 ## M16 — Visual identity and media
 
-**Core implementation and owner acceptance complete (2026-12-15).** The dedicated homepage hero artwork is merged, deployed, and visually accepted by the owner. Its full-width background treatment fades naturally into the paper-toned hero area. The text-only lowercase `ibnulab.` wordmark and typographic `i` favicon are implemented. The five shared palette tokens now match the accepted reference (PR #143), and the repository asset inventory is reconciled. Responsive/media acceptance is confirmed by the owner. The site-wide social-preview fallback remains intentionally unselected pending an explicit asset decision. The touch icon is deferred; the current favicon is intentionally a lightweight SVG browser icon.
+**Core implementation and owner acceptance complete (2026-12-15).** The dedicated homepage hero artwork is merged, deployed, and visually accepted by the owner. Its full-width background treatment fades naturally into the paper-toned hero area. The text-only lowercase `ibnulab.` wordmark and typographic `i` favicon are implemented. The five shared palette tokens now match the accepted reference (PR #143), and the repository asset inventory is reconciled. Responsive/media acceptance is confirmed by the owner. A dedicated site-wide social-preview fallback artwork is now implemented; its rendered appearance in external social crawlers remains to be checked in the PR preview. The touch icon is deferred; the current favicon is intentionally a lightweight SVG browser icon.
 
 **Scope and deliverables:**
 - Audit existing post covers, project screenshots, illustrations, and reusable media; record gaps, quality, usage, and ownership/approval needs.
 - Homepage hero: complete. Retain the dedicated editorial workspace artwork; it is a full-section background with right-side visual weight and a natural fade toward the headline. Do not replace it with a post cover or generic stock image.
 - Preserve the accepted lowercase text-only `ibnulab.` Playfair Display header wordmark. Explore refinements only if they retain this direction; do not introduce a standalone symbol without owner approval.
 - Favicon: complete using the approved typography-derived `i` mark. Touch icon: deferred; add a dedicated raster touch icon only if it materially improves cross-device presentation.
-- Design a site-wide social-preview fallback after owner asset approval; retain per-article cover images and existing metadata behavior.
+- Add a dedicated site-wide social-preview fallback while retaining per-article cover images and existing metadata behavior; verify social crawler rendering in preview.
 - Improve consistency of article covers and case-study/project media; prioritize authentic project screenshots and explanatory visuals over decoration.
 - Consider an About portrait/illustration only if the owner supplies or approves the source; never invent a personal likeness.
 - Ensure responsive crops, optimized formats/sizes, meaningful alt text, accessible contrast, and reusable Media Library organization.
 
-**Acceptance criteria:** The owner-approved hero and wordmark remain consistent with the reference; shared palette tokens match the documented values; favicon is implemented and touch icon is explicitly deferred; social fallback remains pending owner asset approval; key content images are coherent and correctly rendered across breakpoints; no duplicate or unapproved personal imagery is introduced.
+**Acceptance criteria:** The owner-approved hero and wordmark remain consistent with the reference; shared palette tokens match the documented values; favicon is implemented and touch icon is explicitly deferred; social fallback is implemented and external crawler rendering is checked in preview; key content images are coherent and correctly rendered across breakpoints; no duplicate or unapproved personal imagery is introduced.
 
-**Dependencies and boundaries:** M10's accepted visual reference remains the design authority. The existing text-only wordmark and dedicated homepage hero are accepted; do not replace them with generic logo artwork or post imagery. The site-wide social preview fallback remains unselected pending owner approval.
+**Dependencies and boundaries:** M10's accepted visual reference remains the design authority. The existing text-only wordmark and dedicated homepage hero are accepted; do not replace them with generic logo artwork or post imagery. The dedicated site-wide social preview fallback is implemented; retain per-article cover precedence and verify preview crawler rendering.
 
 ## Working rules
 

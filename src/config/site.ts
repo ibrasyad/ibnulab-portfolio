@@ -12,9 +12,9 @@ export const siteConfig = {
   url: 'https://ibnulab.com',
   language: 'en',
   social: {
-    // Leave empty until a dedicated preview image is approved; the Studio-selected hero is the fallback.
-    defaultImage: '',
-    defaultImageAlt: '',
+    // Dedicated site-wide editorial fallback; article cover images still take precedence.
+    defaultImage: '/images/social/ibnulab-social-default.svg',
+    defaultImageAlt: 'Ibnulab editorial artwork with a botanical illustration and the words Exploring ideas, making things, and figuring it out along the way.',
   },
   navigation: [
     { label: 'Home', href: '/' },
@@ -69,11 +69,17 @@ export const siteConfig = {
   },
   footer: {
     signoff: 'Made with curiosity, one step at a time.',
-    links: [] as NavigationItem[],
+    links: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ibnu-rasyad/' },
+      { label: 'GitHub', href: 'https://github.com/ibrasyad' },
+    ] as NavigationItem[],
   },
   contact: {
-    email: '',
-    links: [] as ExternalLink[],
+    email: 'ibnura96@gmail.com',
+    links: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ibnu-rasyad/' },
+      { label: 'GitHub', href: 'https://github.com/ibrasyad' },
+    ] as ExternalLink[],
   },
 } as const;
 

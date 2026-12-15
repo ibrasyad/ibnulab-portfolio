@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Ibnulab — Exploring ideas, making things, and figuring it out along the way</title>
+  <desc id="desc">A warm editorial composition with the Ibnulab wordmark, thoughtful typography, and restrained botanical illustration.</desc>
+  <rect width="1200" height="630" fill="#F8F5ED"/>
+  <rect x="54" y="48" width="1092" height="534" rx="18" fill="none" stroke="#E0D8CA" stroke-width="2"/>
+  <circle cx="1080" cy="182" r="310" fill="#F5EFE6"/>
+  <circle cx="1080" cy="182" r="192" fill="#EDE7DA"/>
+  <circle cx="1030" cy="174" r="105" fill="#E0D3BE"/>
+  <text x="105" y="148" fill="#2F2F2F" font-family="Georgia,serif" font-size="34">ibnulab.</text>
+  <rect x="106" y="183" width="54" height="4" rx="2" fill="#6B8F5B"/>
+  <g fill="#2F2F2F" font-family="Georgia,serif" font-size="67">
+    <text x="102" y="286">Exploring ideas,</text>
+    <text x="102" y="366">making things,</text>
+    <text x="102" y="446">figuring it out</text>
+  </g>
+  <text x="104" y="516" fill="#6B8F5B" font-family="Georgia,serif" font-style="italic" font-size="58">along the way.</text>
+  <text x="106" y="554" fill="#70685B" font-family="Arial,sans-serif" font-size="17" letter-spacing=".2">Writing · Projects · Experiments · Learning</text>
+  <g fill="none" stroke="#6B8F5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1010 500 C1024 422 1000 354 1035 278 C1051 239 1031 212 1033 180"/>
+    <path d="M1012 437 C974 431 961 406 950 380 C982 379 1002 396 1012 437Z" fill="#E1E8D8" stroke-width="1.5"/>
+    <path d="M1017 392 C1056 391 1073 366 1083 337 C1049 339 1027 358 1017 392Z" fill="#E1E8D8" stroke-width="1.5"/>
+    <path d="M1018 330 C983 324 969 302 961 278 C991 281 1008 299 1018 330Z" fill="#E1E8D8" stroke-width="1.5"/>
+    <path d="M1027 275 C1060 272 1076 250 1085 225 C1055 228 1036 246 1027 275Z" fill="#E1E8D8" stroke-width="1.5"/>
+    <path d="M1032 225 C1001 217 991 198 986 178 C1013 184 1028 201 1032 225Z" fill="#E1E8D8" stroke-width="1.5"/>
+  </g>
+  <g fill="none" stroke="#8B6F4E" stroke-width="2.5" stroke-linecap="round">
+    <path d="M1120 430 C1093 360 1110 302 1085 225"/>
+    <path d="M1104 383 C1076 378 1064 358 1059 337 C1084 342 1098 358 1104 383Z" fill="#EAE0CF" stroke-width="1.5"/>
+    <path d="M1100 332 C1129 328 1141 308 1147 286 C1121 291 1107 308 1100 332Z" fill="#EAE0CF" stroke-width="1.5"/>
+    <path d="M1092 277 C1066 268 1057 249 1053 229 C1078 237 1089 253 1092 277Z" fill="#EAE0CF" stroke-width="1.5"/>
+  </g>
+  <circle cx="1094" cy="99" r="4" fill="#8B6F4E"/>
+</svg>
