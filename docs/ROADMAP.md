@@ -14,9 +14,9 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
 | M14 | Responsive visual refinement | Complete — owner confirmed responsive acceptance (2026-12-15) |
 | M15 | Article reading experience and content controls | Complete — production-output regression and owner article QA passed (2026-12-15) |
-| M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); site-wide social-preview fallback remains intentionally unselected pending owner asset approval |
+| M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented, pending preview rendering review |
 
-**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. Keep the social-preview fallback and public contact links as optional owner decisions, not release blockers.
+**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. The dedicated social-preview fallback is implemented and awaits preview rendering review; public contact/profile links await the owner's exact approved destinations.
 
 ## M8 — Content migration
 
@@ -64,7 +64,7 @@ Do not invent personal facts or publish unapproved contact details.
 
 **SEO/discovery implementation complete** in merged PRs #121–#122. Changes include newest-first RSS independent of archive pinning, sitemap coverage for taxonomy and paginated archive routes, corrected archive canonicals, canonical plus `noindex,follow` on 404, and article social metadata using cover images/alt text with a configurable fallback. Automated production-output checks cover these contracts.
 
-**Performance remains open:** Establish a reproducible baseline for representative mobile/desktop pages and image delivery before proposing optimization. The site-wide social preview fallback remains intentionally unselected until the owner chooses an asset.
+**Performance remains open:** Establish a reproducible baseline for representative mobile/desktop pages and image delivery before proposing optimization. A dedicated 1200×630 editorial social-preview fallback is implemented; verify actual platform rendering in preview before treating the work as accepted.
 
 **Exit criteria:** SEO/discovery contracts are verified; performance baseline and justified changes are documented; no regressions are introduced.
 
@@ -89,7 +89,7 @@ Do not invent personal facts or publish unapproved contact details.
 - Homepage hero: complete. Retain the dedicated editorial workspace artwork; it is a full-section background with right-side visual weight and a natural fade toward the headline. Do not replace it with a post cover or generic stock image.
 - Preserve the accepted lowercase text-only `ibnulab.` Playfair Display header wordmark. Explore refinements only if they retain this direction; do not introduce a standalone symbol without owner approval.
 - Favicon: complete using the approved typography-derived `i` mark. Touch icon: deferred; add a dedicated raster touch icon only if it materially improves cross-device presentation.
-- Design a site-wide social-preview fallback after owner asset approval; retain per-article cover images and existing metadata behavior.
+- Add a dedicated site-wide social-preview fallback while retaining per-article cover images and existing metadata behavior; verify social crawler rendering in preview.
 - Improve consistency of article covers and case-study/project media; prioritize authentic project screenshots and explanatory visuals over decoration.
 - Consider an About portrait/illustration only if the owner supplies or approves the source; never invent a personal likeness.
 - Ensure responsive crops, optimized formats/sizes, meaningful alt text, accessible contrast, and reusable Media Library organization.
