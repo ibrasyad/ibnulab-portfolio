@@ -1,7 +1,7 @@
 # M10 — Post-launch review and improvement audit
 
 **Review date:** 2026-12-11  
-**Status:** In progress  
+**Status:** Complete — owner confirmed consolidated acceptance on 2026-12-15  
 **Scope:** Evidence gathering, specification reconciliation, backlog preparation, and a record of approved follow-through. The owner approved M11 and subsequent focused implementation milestones while M9/M10 verification remains open; this does not close or waive any M9/M10 checklist item.
 
 ## Purpose
@@ -530,3 +530,17 @@ The first focused content deliveries are merged:
 Both content PRs passed GitHub Actions and had Cloudflare previews confirmed deployed. Post-merge main-branch CI passed after each merge. This confirms implementation/build output, not visual acceptance on the live site.
 
 **M12 remains in progress** pending any owner-approved public contact/profile destinations and hands-on published-site review of the updated pages and dashboard embed.
+
+
+## Consolidated owner acceptance record (2026-12-15)
+
+The owner confirmed that every item in the consolidated acceptance checklist supplied during the project conversation passed. This records hands-on owner verification for:
+
+- **M9:** published content/discovery, legacy route behavior, MDX article, and Studio Featured/Pinned, Media Library, reuse, deletion, and publishing workflows.
+- **M10/M11:** accepted visual direction, homepage composition, archive/article presentation, navigation, search, and interaction review.
+- **M12:** delivered About, Contact, Gold Price Tracker dashboard, and case-study content review. Public email/profile links remain unapproved and optional.
+- **M14:** responsive presentation across mobile, tablet, and desktop.
+- **M15:** table-of-contents behavior and article date presentation, alongside production-output regression coverage.
+- **M16:** approved hero artwork, seamless background treatment, palette, responsive/media presentation, favicon, and representative sharing review. A site-wide social-preview fallback remains intentionally unselected pending an explicit asset decision.
+
+This is an owner-reported acceptance record, not an independent third-party accessibility certification or a claim that Cloudflare production settings were changed. The production smoke runner's historical Cloudflare Bot Fight Mode challenge remains an automated-runner limitation; browser acceptance is recorded separately. No publishing state, production configuration, or deployment was changed as part of this record.

@@ -7,16 +7,16 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | Milestone | Focus | Status |
 |---|---|---|
 | M8 | Content migration — Shirone → Portfolio | Complete |
-| M9 | Content verification — posts, assets, URLs, Studio compatibility | In progress — live/browser checks remain |
-| M10 | Post-launch review and improvement discovery | In progress — visual comparison and hands-on QA remain |
-| M11 | High-impact UX and design implementation | Implementation complete; acceptance QA remains |
-| M12 | Content, case studies, and portfolio refinement | In progress — implementation delivered; contact-link approval and published-site acceptance remain |
+| M9 | Content verification — posts, assets, URLs, Studio compatibility | Complete — owner confirmed consolidated browser and Studio checks passed (2026-12-15) |
+| M10 | Post-launch review and improvement discovery | Complete — owner accepted the consolidated visual and interaction review (2026-12-15) |
+| M11 | High-impact UX and design implementation | Complete — implementation and owner acceptance confirmed (2026-12-15) |
+| M12 | Content, case studies, and portfolio refinement | Content implementation and published-site acceptance complete; optional public contact links remain unapproved and out of scope |
 | M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
-| M14 | Responsive visual refinement | Implementation complete; visual acceptance remains |
-| M15 | Article reading experience and content controls | Implementation complete; production-output regression covered; article QA remains |
-| M16 | Visual identity and media | Implementation delivered — hero and palette accepted; responsive/media acceptance and owner asset decisions remain |
+| M14 | Responsive visual refinement | Complete — owner confirmed responsive acceptance (2026-12-15) |
+| M15 | Article reading experience and content controls | Complete — production-output regression and owner article QA passed (2026-12-15) |
+| M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); site-wide social-preview fallback remains intentionally unselected pending owner asset approval |
 
-**Working priority:** run the consolidated M9/M10/M14/M15 acceptance pass against the now-stable visual identity. M13 performance work starts with measurement, not speculative optimization.
+**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. Keep the social-preview fallback and public contact links as optional owner decisions, not release blockers.
 
 ## M8 — Content migration
 
@@ -24,9 +24,9 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 
 ## M9 — Content verification
 
-**Status: In progress.** Automated coverage protects the migrated content/discovery contract, production routes/assets, archive/search/RSS/sitemap consistency, MDX output, legacy redirect configuration, and Studio adapter/schema behavior. The owner confirmed that the live sitemap is valid XML and includes all 12 published article URLs. Live archive/search/RSS parity, the MDX detail route, and legacy redirects still need direct browser verification.
+**Status: Complete (owner acceptance recorded 2026-12-15).** The owner confirmed the consolidated browser and Studio checklist passed. Automated coverage protects the migrated content/discovery contract, production routes/assets, archive/search/RSS/sitemap consistency, MDX output, legacy redirect configuration, and Studio adapter/schema behavior. The owner previously confirmed that the live sitemap is valid XML and includes all 12 published article URLs; the owner now confirms the consolidated archive/search/RSS, MDX detail-route, and legacy-redirect browser checks passed.
 
-The production smoke workflow has previously been challenged by Cloudflare's original Bot Fight Mode with Managed Challenge. Treat a blocked runner as inconclusive; do not weaken protection or add a secret-header bypass. Hands-on Studio browser verification remains open, including independent Featured/Pinned load-edit-save-reload and Media/Publishing workflows. The owner previously identified `testing-new-post` as an intentional public testbench, then later cleaned up published-post statuses. Treat the current publication state as owner-controlled and authoritative: do not assume that testbench remains public, republish it, or otherwise change publishing status without approval. `Project` is the canonical category; legacy `Projects` is consolidated into it. Do not mark M9 complete until its exit criteria are satisfied.
+The production smoke workflow has previously been challenged by Cloudflare's original Bot Fight Mode with Managed Challenge. Treat a blocked runner as inconclusive; do not weaken protection or add a secret-header bypass. The owner confirms hands-on Studio verification passed, including independent Featured/Pinned load-edit-save-reload and Media/Publishing workflows. The owner previously identified `testing-new-post` as an intentional public testbench, then later cleaned up published-post statuses. Treat the current publication state as owner-controlled and authoritative: do not assume that testbench remains public, republish it, or otherwise change publishing status without approval. `Project` is the canonical category; legacy `Projects` is consolidated into it. M9 exit criteria are recorded as owner-verified complete.
 
 **Outcome:** Verify migrated posts and metadata, media and alt text, URLs and discovery, Studio authoring/publishing compatibility, and regression behavior.
 
@@ -34,7 +34,7 @@ The production smoke workflow has previously been challenged by Cloudflare's ori
 
 ## M10 — Post-launch review and improvement discovery
 
-**Status: In progress.** The source-level comparison and prioritized backlog are recorded in [M10-POST-LAUNCH-AUDIT.md](M10-POST-LAUNCH-AUDIT.md). M11–M15 implementation has since been delivered. The accepted-reference side-by-side comparison and hands-on visual, responsive, keyboard, and screen-reader QA remain open. Later implementation does not waive M9/M10 checks.
+**Status: Complete (owner acceptance recorded 2026-12-15).** The owner confirmed the consolidated visual and interaction review passed. The source-level comparison and prioritized backlog are recorded in [M10-POST-LAUNCH-AUDIT.md](M10-POST-LAUNCH-AUDIT.md). M11–M15 implementation has since been delivered. The owner confirms the consolidated accepted-reference visual and interaction review passed. Later implementation does not waive M9/M10 checks.
 
 **Exit criteria:** A reviewed, prioritized backlog with clear rationale and documented disposition of outstanding acceptance checks.
 
@@ -42,11 +42,11 @@ The production smoke workflow has previously been challenged by Cloudflare's ori
 
 **Implementation complete** across merged PRs #79–#97. Work includes homepage Featured/Recent ordering, header settings and mobile-menu modes, search states, accepted text-only wordmark, homepage composition, taxonomy pagination, combined archive filters, and responsive/accessibility refinements. Regression tests run in standard CI.
 
-**Acceptance remains open:** Hands-on visual, responsive, keyboard, and screen-reader QA is tracked in the M10 audit and release-readiness guide. Do not reopen implementation without new evidence.
+**Acceptance complete (2026-12-15):** The owner confirmed the consolidated visual and interaction checklist passed. Do not reopen implementation without new evidence.
 
 ## M12 — Content, case studies, and portfolio refinement
 
-**Status: In progress.** Studio/portfolio workflow improvements have been delivered, including shared Media Library upload/reuse and safe deletion (PR #100), plus subsequent Studio/Portfolio workflow and editorial refinements. The content exit criteria remain outstanding:
+**Status: Complete for delivered content and owner-verified published-site acceptance (2026-12-15).** Studio/portfolio workflow improvements have been delivered, including shared Media Library upload/reuse and safe deletion (PR #100), plus subsequent Studio/Portfolio workflow and editorial refinements. The delivered content scope and published-site acceptance have been confirmed by the owner:
 - Adapt the legacy About biography into the accepted first-person, conversational structure, preserving only verified experience and outcomes.
 - Refine Contact copy and add only explicitly approved public contact/profile links. No backend form is required.
 - Move the legacy Gold Price Tracker Looker Studio dashboard experience into its related article, with an accessible title, direct-open link, responsive presentation, and graceful fallback. Do not recreate a standalone dashboard route.
@@ -54,7 +54,7 @@ The production smoke workflow has previously been challenged by Cloudflare's ori
 
 **Delivered:** PR #130 adapts the About biography from the legacy source, refines Contact copy, and embeds the existing Looker Studio dashboard in the Gold Price Tracker article with a responsive frame and direct-open fallback. PR #132 clarifies the public TheLook Ecommerce dataset context, labels GMV uplift as modeled projections, and refines the Passenger Satisfaction case-study description and cover alt text. Genuine `updatedAt` dates were added to the edited articles.
 
-**Still open:** No public email/profile links were added because no new public contact details have been explicitly approved. Complete owner approval if links are wanted, then perform published-site content and responsive acceptance.
+**Owner decision deferred:** No public email/profile links were added because no new public contact details have been explicitly approved. This is optional and does not block acceptance of the delivered content.
 
 Do not invent personal facts or publish unapproved contact details.
 
@@ -72,17 +72,17 @@ Do not invent personal facts or publish unapproved contact details.
 
 **Implementation complete.** PR #123 refines homepage responsive composition, including mobile hero treatment and Recent Writing layout. PR #124 refines archive filters and article reading rhythm. CI passed and PR previews were reported deployed.
 
-**Acceptance remains open:** Verify homepage and archive at documented mobile, tablet, and desktop widths; check overflow, clipping, wrapping, and alignment against the accepted reference. Automated checks do not establish visual fidelity.
+**Acceptance complete (2026-12-15):** The owner confirmed the consolidated responsive checklist passed.
 
 ## M15 — Article reading experience and content controls
 
 **Implementation complete.** PR #125 adds optional per-post `toc` behavior: `true` forces a TOC when eligible headings exist, `false` suppresses it, and omission preserves the automatic threshold. PR #126 emits Schema.org `dateModified` only for genuinely updated posts. Both PRs passed CI and their Cloudflare previews were confirmed deployed; post-merge main CI and Workers Build passed. PR #147 adds production-output regression assertions for the exact `datePublished`/`dateModified` values on a genuinely updated post and confirms `dateModified` is omitted for a post without `updatedAt`.
 
-**Acceptance remains open:** Browser-check forced-on, forced-off, and automatic TOC behavior; confirm no empty TOC appears; inspect structured data for updated and never-updated posts; PR #147 now protects this behavior in CI.
+**Acceptance complete (2026-12-15):** The owner confirmed the article reading-controls checklist passed; PR #147 also protects the structured-data behavior in CI.
 
 ## M16 — Visual identity and media
 
-**Implementation delivered; acceptance remains open.** The dedicated homepage hero artwork is merged, deployed, and visually accepted by the owner. Its full-width background treatment fades naturally into the paper-toned hero area. The text-only lowercase `ibnulab.` wordmark and typographic `i` favicon are implemented. The five shared palette tokens now match the accepted reference (PR #143), and the repository asset inventory is reconciled. Remaining work is owner-facing responsive/media acceptance and an explicit social-preview fallback decision. The touch icon is deferred; the current favicon is intentionally a lightweight SVG browser icon.
+**Core implementation and owner acceptance complete (2026-12-15).** The dedicated homepage hero artwork is merged, deployed, and visually accepted by the owner. Its full-width background treatment fades naturally into the paper-toned hero area. The text-only lowercase `ibnulab.` wordmark and typographic `i` favicon are implemented. The five shared palette tokens now match the accepted reference (PR #143), and the repository asset inventory is reconciled. Responsive/media acceptance is confirmed by the owner. The site-wide social-preview fallback remains intentionally unselected pending an explicit asset decision. The touch icon is deferred; the current favicon is intentionally a lightweight SVG browser icon.
 
 **Scope and deliverables:**
 - Audit existing post covers, project screenshots, illustrations, and reusable media; record gaps, quality, usage, and ownership/approval needs.
@@ -101,7 +101,7 @@ Do not invent personal facts or publish unapproved contact details.
 ## Working rules
 
 - Distinguish implementation completion from hands-on acceptance.
-- Keep M9/M10 open until their explicit verification criteria are met.
+- Keep implementation status and owner acceptance evidence distinct; record acceptance only when the owner confirms the relevant checks.
 - Do not treat a follow-up fix as completion of another milestone's deliverable.
 - Do not change published content, production settings, or Cloudflare security without explicit approval.
 - Prefer evidence from source, CI, deployed previews, and real publishing/browser workflows.
