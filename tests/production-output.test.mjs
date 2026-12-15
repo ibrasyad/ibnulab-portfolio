@@ -567,7 +567,7 @@ test('article social metadata uses its cover image and descriptive alternative t
 
 test('writing archive uses generated responsive WebP variants for large raster covers', async () => {
   const html = await read('writing/index.html');
-  const image = html.match(/<img\\b[^>]*srcset="([^"]*cover%20masterclass\\.png\\.480\\.webp[^"]*)"[^>]*>/);
+  const image = html.match(/<img\b[^>]*srcset="([^"]*cover%20masterclass\.png\.480\.webp[^"]*)"[^>]*>/);
   assert.ok(image, 'Expected the large Masterclass cover to expose responsive WebP candidates');
   assert.ok(image[1].includes('480w'));
   assert.ok(image[1].includes('960w'));
