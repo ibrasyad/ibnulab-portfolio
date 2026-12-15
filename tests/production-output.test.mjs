@@ -564,3 +564,21 @@ test('article social metadata uses its cover image and descriptive alternative t
   assert.ok(html.includes('name="twitter:image:alt"'), 'Expected descriptive Twitter image alternative text');
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
 });
+
+test('writing archive uses generated responsive WebP variants for large raster covers', async () => {
+  const html = await read('writing/index.html');
+  const image = html.match(/<img\b[^>]*srcset="([^"]*cover%20masterclass\.png\.480\.webp[^"]*)"[^>]*>/);
+  assert.ok(image, 'Expected the large Masterclass cover to expose responsive WebP candidates');
+  assert.ok(image[1].includes('480w'));
+  assert.ok(image[1].includes('960w'));
+  assert.equal(
+    await exists('media/optimized/2025-10-06-guest-speaker-revou-masterclass-data-analytics/cover masterclass.png.480.webp'),
+    true,
+    'Expected the generated 480px WebP variant in production output',
+  );
+  assert.equal(
+    await exists('media/optimized/2025-10-06-guest-speaker-revou-masterclass-data-analytics/cover masterclass.png.960.webp'),
+    true,
+    'Expected the generated 960px WebP variant in production output',
+  );
+});

@@ -9,6 +9,8 @@ test('post cards constrain titles and descriptions for balanced editorial rows',
 
   assert.match(source, /getCoverMedia\(post\)/);
   assert.match(source, /aspect-ratio:16\/10/);
+  assert.match(source, /srcset=\{cover\.srcSet \|\| undefined\}/);
+  assert.match(source, /sizes="\(max-width: 1023px\) calc\(100vw - 48px\), 30vw"/);
   assert.match(source, /-webkit-line-clamp:2/);
   assert.match(source, /-webkit-line-clamp:3/);
   assert.doesNotMatch(source, /post-card__placeholder/);

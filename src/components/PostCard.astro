@@ -7,7 +7,7 @@ const date = new Date(post.data.publishedAt);
 ---
 <article class="post-card">
   <a class="post-card__link" href={getPostUrl(post)}>
-    {cover && <img class="post-card__image" src={cover.src} alt={cover.alt} loading="lazy" />}
+    {cover && <img class="post-card__image" src={cover.src} srcset={cover.srcSet || undefined} sizes="(max-width: 1023px) calc(100vw - 48px), 30vw" alt={cover.alt} loading="lazy" />}
     <div class="post-card__body">
       {eyebrow && <p class="post-card__meta">{post.data.category} <span aria-hidden="true">·</span> <time datetime={date.toISOString()}>{date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}</time></p>}
       <h3>{post.data.title}</h3>

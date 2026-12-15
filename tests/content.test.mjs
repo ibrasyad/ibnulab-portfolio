@@ -100,17 +100,21 @@ test('media paths reject remote URLs and traversal', () => {
   assert.equal(resolvePublicMediaPath('%ZZ/secret.jpg'), null);
   assert.equal(resolvePublicMediaPath('https://example.com/image.jpg'), null);
   assert.deepEqual(getCoverMedia(post('cover.md', { coverImage: 'cover.jpg', coverAlt: 'A cover' })), {
-    src: '/images/cover.jpg', alt: 'A cover',
+    src: '/images/cover.jpg',
+    srcSet: '/media/optimized/cover.jpg.480.webp 480w, /media/optimized/cover.jpg.960.webp 960w',
+    alt: 'A cover',
   });
 });
 
 test('posts without a cover use the shared designed fallback', () => {
   assert.deepEqual(getCoverMedia(post('no-cover.md', {})), {
     src: '/images/learning/desk-notes.svg',
+    srcSet: null,
     alt: 'Illustration of a notebook and desk',
   });
   assert.deepEqual(getCoverMedia(post('invalid-cover.md', { coverImage: '../outside.jpg' })), {
     src: '/images/learning/desk-notes.svg',
+    srcSet: null,
     alt: 'Illustration of a notebook and desk',
   });
 });
