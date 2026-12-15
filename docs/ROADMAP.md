@@ -24,9 +24,9 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 
 ## M9 — Content verification
 
-**Status: Complete (owner acceptance recorded 2026-12-15).** The owner confirmed the consolidated browser and Studio checklist passed. Automated coverage protects the migrated content/discovery contract, production routes/assets, archive/search/RSS/sitemap consistency, MDX output, legacy redirect configuration, and Studio adapter/schema behavior. The owner confirmed that the live sitemap is valid XML and includes all 12 published article URLs. Live archive/search/RSS parity, the MDX detail route, and legacy redirects still need direct browser verification.
+**Status: Complete (owner acceptance recorded 2026-12-15).** The owner confirmed the consolidated browser and Studio checklist passed. Automated coverage protects the migrated content/discovery contract, production routes/assets, archive/search/RSS/sitemap consistency, MDX output, legacy redirect configuration, and Studio adapter/schema behavior. The owner previously confirmed that the live sitemap is valid XML and includes all 12 published article URLs; the owner now confirms the consolidated archive/search/RSS, MDX detail-route, and legacy-redirect browser checks passed.
 
-The production smoke workflow has previously been challenged by Cloudflare's original Bot Fight Mode with Managed Challenge. Treat a blocked runner as inconclusive; do not weaken protection or add a secret-header bypass. Hands-on Studio browser verification remains open, including independent Featured/Pinned load-edit-save-reload and Media/Publishing workflows. The owner previously identified `testing-new-post` as an intentional public testbench, then later cleaned up published-post statuses. Treat the current publication state as owner-controlled and authoritative: do not assume that testbench remains public, republish it, or otherwise change publishing status without approval. `Project` is the canonical category; legacy `Projects` is consolidated into it. Do not mark M9 complete until its exit criteria are satisfied.
+The production smoke workflow has previously been challenged by Cloudflare's original Bot Fight Mode with Managed Challenge. Treat a blocked runner as inconclusive; do not weaken protection or add a secret-header bypass. The owner confirms hands-on Studio verification passed, including independent Featured/Pinned load-edit-save-reload and Media/Publishing workflows. The owner previously identified `testing-new-post` as an intentional public testbench, then later cleaned up published-post statuses. Treat the current publication state as owner-controlled and authoritative: do not assume that testbench remains public, republish it, or otherwise change publishing status without approval. `Project` is the canonical category; legacy `Projects` is consolidated into it. M9 exit criteria are recorded as owner-verified complete.
 
 **Outcome:** Verify migrated posts and metadata, media and alt text, URLs and discovery, Studio authoring/publishing compatibility, and regression behavior.
 
@@ -34,7 +34,7 @@ The production smoke workflow has previously been challenged by Cloudflare's ori
 
 ## M10 — Post-launch review and improvement discovery
 
-**Status: Complete (owner acceptance recorded 2026-12-15).** The owner confirmed the consolidated visual and interaction review passed. The source-level comparison and prioritized backlog are recorded in [M10-POST-LAUNCH-AUDIT.md](M10-POST-LAUNCH-AUDIT.md). M11–M15 implementation has since been delivered. The accepted-reference side-by-side comparison and hands-on visual, responsive, keyboard, and screen-reader QA remain open. Later implementation does not waive M9/M10 checks.
+**Status: Complete (owner acceptance recorded 2026-12-15).** The owner confirmed the consolidated visual and interaction review passed. The source-level comparison and prioritized backlog are recorded in [M10-POST-LAUNCH-AUDIT.md](M10-POST-LAUNCH-AUDIT.md). M11–M15 implementation has since been delivered. The owner confirms the consolidated accepted-reference visual and interaction review passed. Later implementation does not waive M9/M10 checks.
 
 **Exit criteria:** A reviewed, prioritized backlog with clear rationale and documented disposition of outstanding acceptance checks.
 
@@ -46,7 +46,7 @@ The production smoke workflow has previously been challenged by Cloudflare's ori
 
 ## M12 — Content, case studies, and portfolio refinement
 
-**Status: Complete for delivered content and owner-verified published-site acceptance (2026-12-15).** Studio/portfolio workflow improvements have been delivered, including shared Media Library upload/reuse and safe deletion (PR #100), plus subsequent Studio/Portfolio workflow and editorial refinements. The content exit criteria remain outstanding:
+**Status: Complete for delivered content and owner-verified published-site acceptance (2026-12-15).** Studio/portfolio workflow improvements have been delivered, including shared Media Library upload/reuse and safe deletion (PR #100), plus subsequent Studio/Portfolio workflow and editorial refinements. The delivered content scope and published-site acceptance have been confirmed by the owner:
 - Adapt the legacy About biography into the accepted first-person, conversational structure, preserving only verified experience and outcomes.
 - Refine Contact copy and add only explicitly approved public contact/profile links. No backend form is required.
 - Move the legacy Gold Price Tracker Looker Studio dashboard experience into its related article, with an accessible title, direct-open link, responsive presentation, and graceful fallback. Do not recreate a standalone dashboard route.
