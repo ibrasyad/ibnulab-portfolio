@@ -4,6 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
 import { siteConfig } from '../config/site';
 import { getSocialImage } from '../lib/social.mjs';
+import { getResponsiveImageSources } from '../lib/media.mjs';
 
 interface Props {
   title?: string;
@@ -29,6 +30,9 @@ const {
 } = Astro.props;
 const pageTitle = title === siteConfig.name ? title : title + ' — ' + siteConfig.name;
 const canonicalUrl = new URL(currentPath, siteConfig.url).href;
+const heroPreloadResponsive = currentPath === '/' && siteConfig.homepage.hero.image?.src
+  ? getResponsiveImageSources(siteConfig.homepage.hero.image.src)
+  : null;
 const socialImagePath = getSocialImage({
   pageImage: image,
   defaultImage: siteConfig.social.defaultImage,
@@ -70,7 +74,7 @@ const structuredData = type === 'article'
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Lora:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=optional" />
-    {currentPath === '/' && siteConfig.homepage.hero.image?.src && <link rel="preload" as="image" href={siteConfig.homepage.hero.image.src} fetchpriority="high" />}
+    {currentPath === '/' && siteConfig.homepage.hero.image?.src && <link rel="preload" as="image" href={siteConfig.homepage.hero.image.src} imagesrcset={heroPreloadResponsive?.srcSet} imagesizes="100vw" fetchpriority="high" />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F8F5ED" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
