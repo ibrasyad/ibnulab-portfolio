@@ -100,7 +100,9 @@ test('media paths reject remote URLs and traversal', () => {
   assert.equal(resolvePublicMediaPath('%ZZ/secret.jpg'), null);
   assert.equal(resolvePublicMediaPath('https://example.com/image.jpg'), null);
   assert.deepEqual(getCoverMedia(post('cover.md', { coverImage: 'cover.jpg', coverAlt: 'A cover' })), {
-    src: '/images/cover.jpg', alt: 'A cover',
+    src: '/images/cover.jpg',
+    srcSet: '/media/optimized/cover.jpg.480.webp 480w, /media/optimized/cover.jpg.960.webp 960w',
+    alt: 'A cover',
   });
 });
 
