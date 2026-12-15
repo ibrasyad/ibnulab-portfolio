@@ -39,4 +39,9 @@ export function getCoverMedia(post, fallback = '/images/learning/desk-notes.svg'
   const srcSet = encodedOriginal
     ? [480, 960].map((width) => `/media/optimized/${encodedOriginal}.${width}.webp ${width}w`).join(', ')
     : null;
+  return {
+    src,
+    srcSet,
+    alt: post?.data?.coverAlt?.trim() || (src === fallback ? 'Illustration of a notebook and desk' : post?.data?.title || 'Post cover image'),
+  };
 }
