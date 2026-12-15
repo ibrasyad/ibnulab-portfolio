@@ -33,8 +33,15 @@ export function resolvePublicMediaPath(path, fallback = null) {
 export function getCoverMedia(post, fallback = '/images/learning/desk-notes.svg') {
   const src = resolvePublicMediaPath(post?.data?.coverImage, fallback);
   if (!src) return null;
+  const original = resolvePublicMediaPath(post?.data?.coverImage);
+  const supportsResponsiveVariants = original && /\\.(?:avif|jpe?g|png|webp)$/i.test(original);
+  const encodedOriginal = supportsResponsiveVariants ? encodeURI(original.replace(/^\\/images\\//, '')) : null;
+  const srcSet = encodedOriginal
+    ? [480, 960].map((width) => `/media/optimized/${encodedOriginal}.${width}.webp ${width}w`).join(', ')
+    : null;
   return {
     src,
+    srcSet,
     alt: post?.data?.coverAlt?.trim() || (src === fallback ? 'Illustration of a notebook and desk' : post?.data?.title || 'Post cover image'),
   };
 }
