@@ -586,15 +586,21 @@ test('writing archive uses generated responsive WebP variants for large raster c
 
 test('article covers and inline Markdown images expose responsive sources and intrinsic dimensions', async () => {
   const html = await read('writing/2025-10-06-passenger-satisfaction-analysis/index.html');
-  const cover = html.match(/<img\\b[^>]*src="\\/images\\/2025-10-06-passenger-satisfaction-analysis\\/cover passenger\\.jpg"[^>]*>/);
+  const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
+  const cover = images.find((image) => image.includes('src="/images/2025-10-06-passenger-satisfaction-analysis/cover passenger.jpg"'));
   assert.ok(cover, 'Expected the passenger article cover');
-  assert.match(cover[0], /srcset="[^"]*cover%20passenger\\.jpg\\.480\\.webp 480w/);
-  assert.match(cover[0], /\\bwidth="\\d+"/);
-  assert.match(cover[0], /\\bheight="\\d+"/);
+  assert.ok(cover.includes('cover%20passenger.jpg.480.webp 480w'), 'Expected responsive cover candidates');
+  assert.ok(cover.includes('width="') && cover.includes('height="'), 'Expected intrinsic cover dimensions');
 
-  const inline = html.match(/<img\\b[^>]*src="\\/images\\/2025-10-06-passenger-satisfaction-analysis\\/current-situation-passenger\\.webp"[^>]*>/);
+  const inline = images.find((image) => image.includes('src="/images/2025-10-06-passenger-satisfaction-analysis/current-situation-passenger.webp"'));
   assert.ok(inline, 'Expected the passenger article inline image');
-  assert.match(inline[0], /srcset="[^"]*current-situation-passenger\\.webp\\.480\\.webp 480w/);
-  assert.match(inline[0], /\\bwidth="\\d+"/);
-  assert.match(inline[0], /\\bheight="\\d+"/);
+  assert.ok(inline.includes('current-situation-passenger.webp.480.webp 480w'), 'Expected responsive inline candidates');
+  assert.ok(inline.includes('width="') && inline.includes('height="'), 'Expected intrinsic inline dimensions');
+
+  const homepage = await read('index.html');
+  const hero = [...homepage.matchAll(/<img\b[^>]*>/g)].map((match) => match[0])
+    .find((image) => image.includes('src="/images/library/ibnulab-editorial-hero.webp"'));
+  assert.ok(hero, 'Expected the homepage hero artwork');
+  assert.ok(hero.includes('ibnulab-editorial-hero.webp.480.webp 480w'), 'Expected responsive hero candidates');
+  assert.ok(hero.includes('width="') && hero.includes('height="'), 'Expected intrinsic hero dimensions');
 });
