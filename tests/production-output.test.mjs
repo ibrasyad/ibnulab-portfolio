@@ -597,6 +597,13 @@ test('article covers and inline Markdown images expose responsive sources and in
   assert.ok(inline.includes('current-situation-passenger.webp.480.webp 480w'), 'Expected responsive inline candidates');
   assert.ok(inline.includes('width="') && inline.includes('height="'), 'Expected intrinsic inline dimensions');
 
+  for (const filename of ['average-score.webp', 'clustering-result.webp', 'correlation-score.webp']) {
+    const chart = images.find((image) => image.includes(`src="/images/2025-10-06-passenger-satisfaction-analysis/${filename}"`));
+    assert.ok(chart, `Expected the ${filename} chart image`);
+    assert.ok(chart.includes(`${filename}.480.webp 480w`), `Expected responsive candidates for ${filename}`);
+    assert.ok(chart.includes('width="') && chart.includes('height="'), `Expected intrinsic dimensions for ${filename}`);
+  }
+
   const homepage = await read('index.html');
   const hero = [...homepage.matchAll(/<img\b[^>]*>/g)].map((match) => match[0])
     .find((image) => image.includes('src="/images/library/ibnulab-editorial-hero.webp"'));
