@@ -69,11 +69,11 @@ export const siteConfig = {
   },
   footer: {
     signoff: 'Made with curiosity, one step at a time.',
-    links: [] as NavigationItem[],
+    links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/ibnu-rasyad/' }] as NavigationItem[],
   },
   contact: {
-    email: '',
-    links: [] as ExternalLink[],
+    email: 'ibnura96@gmail.com',
+    links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/ibnu-rasyad/' }] as ExternalLink[],
   },
 } as const;
 
