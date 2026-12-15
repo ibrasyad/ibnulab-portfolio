@@ -25,11 +25,11 @@ for (const file of files) {
   if (!metadata.width || !metadata.height) continue;
 
   for (const width of widths) {
-    const output = path.join(outputRoot, relative + `. ${width}.webp`.replace('. ', '.'));
+    const output = path.join(outputRoot, relative + `.${width}.webp`);
     await mkdir(path.dirname(output), { recursive: true });
     await sharp(file)
       .rotate()
-      .resize({ width, withoutEnlargement: true })
+      .resize({ width })
       .webp({ quality: 80, effort: 5 })
       .toFile(output);
     generated += 1;
