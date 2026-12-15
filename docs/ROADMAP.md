@@ -10,13 +10,13 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M9 | Content verification — posts, assets, URLs, Studio compatibility | Complete — owner confirmed consolidated browser and Studio checks passed (2026-12-15) |
 | M10 | Post-launch review and improvement discovery | Complete — owner accepted the consolidated visual and interaction review (2026-12-15) |
 | M11 | High-impact UX and design implementation | Complete — implementation and owner acceptance confirmed (2026-12-15) |
-| M12 | Content, case studies, and portfolio refinement | Content implementation and published-site acceptance complete; public email and LinkedIn links are now owner-approved and being added |
+| M12 | Content, case studies, and portfolio refinement | Complete — published-site acceptance and public email, LinkedIn, and GitHub links confirmed |
 | M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
 | M14 | Responsive visual refinement | Complete — owner confirmed responsive acceptance (2026-12-15) |
 | M15 | Article reading experience and content controls | Complete — production-output regression and owner article QA passed (2026-12-15) |
 | M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented, pending preview rendering review |
 
-**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. The dedicated social-preview fallback is implemented and awaits preview rendering review; public email and LinkedIn destinations are owner-approved and included in this work.
+**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. The dedicated social-preview fallback is implemented; external crawler compatibility remains unverified. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
 
 ## M8 — Content migration
 
@@ -54,7 +54,7 @@ The production smoke workflow has previously been challenged by Cloudflare's ori
 
 **Delivered:** PR #130 adapts the About biography from the legacy source, refines Contact copy, and embeds the existing Looker Studio dashboard in the Gold Price Tracker article with a responsive frame and direct-open fallback. PR #132 clarifies the public TheLook Ecommerce dataset context, labels GMV uplift as modeled projections, and refines the Passenger Satisfaction case-study description and cover alt text. Genuine `updatedAt` dates were added to the edited articles.
 
-**Owner decision deferred:** Public email and LinkedIn destinations were subsequently approved by the owner and are being added in PR #150.
+**Owner-approved public contact destinations:** Email, LinkedIn, and GitHub were approved by the owner and published in PR #150.
 
 Do not invent personal facts or publish unapproved contact details.
 
@@ -64,7 +64,7 @@ Do not invent personal facts or publish unapproved contact details.
 
 **SEO/discovery implementation complete** in merged PRs #121–#122. Changes include newest-first RSS independent of archive pinning, sitemap coverage for taxonomy and paginated archive routes, corrected archive canonicals, canonical plus `noindex,follow` on 404, and article social metadata using cover images/alt text with a configurable fallback. Automated production-output checks cover these contracts.
 
-**Performance remains open:** Establish a reproducible baseline for representative mobile/desktop pages and image delivery before proposing optimization. A dedicated 1200×630 editorial social-preview fallback is implemented; verify actual platform rendering in preview before treating the work as accepted.
+**Performance remains open:** PR #151 adds a manually dispatched Lighthouse baseline workflow for five representative routes, mobile and desktop profiles, and three runs per profile. Run it against production or a deployed workers.dev preview, inspect the raw reports, and document repeatable bottlenecks before proposing optimization. A dedicated 1200×630 editorial social-preview fallback is implemented; external crawler compatibility remains unverified.
 
 **Exit criteria:** SEO/discovery contracts are verified; performance baseline and justified changes are documented; no regressions are introduced.
 
