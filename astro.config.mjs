@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import remarkDirective from 'remark-directive';
 import mdx from '@astrojs/mdx';
 import remarkLegacyDirectives from './src/plugins/remark-legacy-directives.mjs';
+import rehypeRaw from 'rehype-raw';
 import rehypeResponsiveImages from './src/plugins/rehype-responsive-images.mjs';
 
 export default defineConfig({
@@ -9,6 +10,6 @@ export default defineConfig({
   integrations: [mdx()],
   markdown: {
     remarkPlugins: [remarkDirective, remarkLegacyDirectives],
-    rehypePlugins: [rehypeResponsiveImages],
+    rehypePlugins: [rehypeRaw, rehypeResponsiveImages],
   },
 });
