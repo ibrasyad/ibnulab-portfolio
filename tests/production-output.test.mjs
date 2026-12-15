@@ -183,10 +183,10 @@ test('homepage About preview and footer RSS link follow the editorial layout', a
 
 test('homepage hero uses its responsive high-priority image without preloading a duplicate original', async () => {
   const html = await read('index.html');
-  const hero = html.match(/<img\\b[^>]*fetchpriority="high"[^>]*>/);
+  const hero = html.match(/<img\b[^>]*fetchpriority="high"[^>]*>/);
   assert.ok(hero, 'Expected the homepage hero image to retain high fetch priority');
   assert.ok(hero[0].includes('srcset='), 'Expected the hero image to use responsive candidates');
-  assert.doesNotMatch(html, /<link\\b[^>]*rel="preload"[^>]*as="image"/, 'Do not preload the original image separately from its responsive source');
+  assert.doesNotMatch(html, /<link\b[^>]*rel="preload"[^>]*as="image"/, 'Do not preload the original image separately from its responsive source');
 });
 
 test('Gold Price Tracker article embeds its dashboard with an accessible direct-open fallback', async () => {
