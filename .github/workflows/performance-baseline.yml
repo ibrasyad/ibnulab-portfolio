@@ -1,0 +1,97 @@
+name: Performance baseline
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: HTTPS site origin to measure (ibnulab.com or a Cloudflare workers.dev preview)
+        required: true
+        default: https://ibnulab.com
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-baseline
+  cancel-in-progress: false
+
+jobs:
+  lighthouse:
+    name: Lighthouse mobile and desktop baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate target origin
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          node --input-type=module -e '
+            const url = new URL(process.env.BASE_URL);
+            const allowed = url.protocol === "https:" &&
+              (url.hostname === "ibnulab.com" ||
+               url.hostname.endsWith(".ibnulab.com") ||
+               url.hostname.endsWith(".workers.dev"));
+            if (!allowed) {
+              throw new Error("Target must be an HTTPS ibnulab.com subdomain or workers.dev preview.");
+            }
+            if (url.pathname !== "/" || url.search || url.hash) {
+              throw new Error("Provide only the site origin, without a path, query, or fragment.");
+            }
+          '
+
+      - name: Run Lighthouse audits
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          pages=(
+            "/"
+            "/writing/"
+            "/writing/2025-11-20-gold-price-tracker/"
+            "/writing/2025-10-06-passenger-satisfaction-analysis/"
+            "/about/"
+          )
+          for device in mobile desktop; do
+            for path in "${pages[@]}"; do
+              slug="${path//\//_}"
+              for run in 1 2 3; do
+                name="${device}-${run}-${slug:-home}"
+                args=(
+                  "${BASE_URL%/}${path}"
+                  --quiet
+                  --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage"
+                  --output=json
+                  --output-path="artifacts/${name}.json"
+                )
+                if [ "$device" = "desktop" ]; then
+                  args+=(--preset=desktop)
+                fi
+                npx --yes lighthouse@12.8.2 "${args[@]}"
+              done
+            done
+          done
+
+      - name: Summarize baseline
+        if: always()
+        run: |
+          node scripts/performance-baseline-summary.mjs artifacts | tee artifacts/SUMMARY.md
+          cat artifacts/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload raw Lighthouse reports and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibnulab-lighthouse-baseline
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
