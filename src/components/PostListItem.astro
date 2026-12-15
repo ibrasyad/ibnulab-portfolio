@@ -6,7 +6,7 @@ const cover = getCoverMedia(post);
 const date = new Date(post.data.publishedAt);
 ---
 <article class="post-row">
-  {cover && <a class="post-row__media" href={getPostUrl(post)} tabindex="-1" aria-hidden="true"><img src={cover.src} alt="" loading="lazy" /></a>}
+  {cover && <a class="post-row__media" href={getPostUrl(post)} tabindex="-1" aria-hidden="true"><img src={cover.src} srcset={cover.srcSet || undefined} sizes="(max-width: 600px) 104px, 164px" alt="" loading="lazy" /></a>}
   <div class="post-row__content">
     <p class="post-row__meta">{post.data.category} <span aria-hidden="true">·</span> <time datetime={date.toISOString()}>{date.toLocaleDateString('en', { month: 'long', day: 'numeric', year: 'numeric' })}</time>{post.data.pinned && <span class="post-row__pinned">Pinned</span>}</p>
     <h2><a href={getPostUrl(post)}>{post.data.title}</a></h2>
