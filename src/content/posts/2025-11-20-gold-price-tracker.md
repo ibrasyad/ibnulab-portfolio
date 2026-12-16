@@ -3,7 +3,7 @@ title: "Gold Price Tracker: Galeri 24 Data Scraping"
 published: 2026-01-28
 publishedAt: 2026-01-28
 updatedAt: 2026-12-13
-description: A small automated project that collects publicly listed Galeri 24 gold prices and presents the history in a Looker Studio dashboard.
+description: An automated data pipeline that collects selected publicly listed Galeri 24 gold prices, stores daily observations in Google Sheets, and presents price history in Looker Studio.
 image: screenshot-2025-11-20-145215.png
 tags:
   - Portfolio
@@ -33,9 +33,13 @@ coverAlt: "Gold Price Tracker (Galeri 24 Data Scrapping)"
 
 The Gold Price Tracker is a small data-scraping project that collects the listed prices of selected gold brands and weights from the [Galeri 24 website](https://galeri24.co.id/harga-emas). The data is collected on a daily schedule, transformed, and stored in Google Sheets.
 
-The idea started with a question from my wife: when might be a good time to buy gold? Rather than look for another tracker, I thought it would be a useful project to build one myself—and a good excuse to experiment with a simple automated data pipeline.
+The project started with a practical question: how might historical listed prices help someone understand price movements before making a purchase? I built a small pipeline to collect the observations consistently and make the resulting history easier to explore.
 
 I use noon as the collection time. That's an approximation, not a claim about when Galeri 24 updates its website. The listed online prices are also not guaranteed to match the price offered in a store or at the moment of purchase.
+
+## How the pipeline works
+
+The workflow collects selected brand and weight prices from the public Galeri 24 price page, runs on a daily schedule, and stores the transformed observations in Google Sheets. The sheet acts as a lightweight data store, while Looker Studio provides an interactive view of the history.
 
 ## Explore the data
 

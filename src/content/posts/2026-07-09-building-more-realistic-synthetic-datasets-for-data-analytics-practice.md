@@ -2,7 +2,7 @@
 title: Building More Realistic Synthetic Datasets for Data Analytics Practice
 publishedAt: 2026-07-09
 updatedAt: 2026-07-09
-description: A configurable framework for generating realistic synthetic business datasets, starting with a simulated grocery store, so learners can practice SQL, analytics, dashboards, and business intelligence with data shaped by meaningful business rules.
+description: A work-in-progress framework for generating synthetic business datasets with configurable business rules, beginning with a simulated grocery store for SQL, analytics, dashboards, and BI practice.
 tags:
   - Project
   - Portfolio
@@ -74,7 +74,7 @@ It currently includes multiple related tables covering different aspects of a re
 - Transaction line items
 - Customer funnel and activity data
 
-The intention is to provide enough complexity for learners to practice:
+The tables are designed to be used together, so learners can move beyond isolated exercises and investigate how products, customers, transactions, and activity relate. They provide a foundation for practicing:
 
 - SQL
 - Dashboard development
@@ -84,11 +84,11 @@ The intention is to provide enough complexity for learners to practice:
 - ETL pipelines
 - Business intelligence projects
 
-Because every record is synthetic, there are no privacy concerns while still maintaining realistic relationships between the tables.
+All records are synthetic. The goal is to provide connected, business-shaped data for realistic practice without using personal customer records.
 
 ## Still a Work in Progress
 
-This project is far from finished.
+This is an evolving learning resource, not a finished data product. The current grocery-store scenario is a starting point; the framework and its business rules still need further development.
 
 There are many aspects I'd like to improve, including:
 
