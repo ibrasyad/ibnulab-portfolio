@@ -8,7 +8,7 @@ export type ExternalLink = { label: string; href: string };
 
 export const siteConfig = {
   name: 'Ibnulab',
-  description: 'A personal space for writing, projects, experiments, and things learned along the way.',
+  description: 'A personal space for writing about data, technology, and projects, sharing experiments, and documenting the ideas and lessons I discover while learning and building along the way.',
   url: 'https://ibnulab.com',
   language: 'en',
   social: {
