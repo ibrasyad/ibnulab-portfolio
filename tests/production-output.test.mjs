@@ -611,3 +611,14 @@ test('article covers and inline Markdown images expose responsive sources and in
   assert.ok(hero.includes('ibnulab-editorial-hero.webp.480.webp 480w'), 'Expected responsive hero candidates');
   assert.ok(hero.includes('width="') && hero.includes('height="'), 'Expected intrinsic hero dimensions');
 });
+
+
+test('homepage hero preload uses the same responsive candidates and sizing as its image', async () => {
+  const html = await read('index.html');
+  const preload = html.match(/<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="image")[^>]*>/)?.[0];
+  assert.ok(preload, 'Expected the homepage hero image preload');
+  assert.ok(preload.includes('imagesrcset='), 'Expected the preload to select from responsive image candidates');
+  assert.ok(preload.includes('imagesizes="100vw"'), 'Expected preload sizing to match the hero image');
+  assert.ok(preload.includes('ibnulab-editorial-hero.webp.480.webp 480w'));
+  assert.ok(preload.includes('ibnulab-editorial-hero.webp.960.webp 960w'));
+});
