@@ -8,7 +8,7 @@ export type ExternalLink = { label: string; href: string };
 
 export const siteConfig = {
   name: 'Ibnulab',
-  description: 'A personal space for writing about data, technology, and projects, sharing experiments, and documenting the ideas and lessons I discover while learning and building along the way.',
+  description: 'Data analytics, automation, and practical technology projects by a data analyst and tech educator. Notes on turning messy data into useful workflows, clearer decisions, and better learning experiences.',
   url: 'https://ibnulab.com',
   language: 'en',
   social: {
@@ -57,7 +57,7 @@ export const siteConfig = {
         accent: 'figuring it out',
         script: 'along the way.',
       },
-      supportingText: 'Learning as I go.',
+      supportingText: 'I’m a data analyst and tech educator building analytics workflows, automating reporting, and turning messy data into clearer decisions. I also share what I learn through practical projects and writing.',
       ctaLabel: 'Explore my writing',
       ctaHref: '/writing/',
       composition: 'split' as HeroComposition,
