@@ -1,6 +1,6 @@
 ---
 title: Passenger Satisfaction Analysis
-description: A Revo Air passenger survey analysis using exploratory analysis, correlation, and clustering to identify satisfaction gaps and service priorities.
+description: An analysis of Revo Air passenger survey data, using exploratory analysis, correlation, and clustering to identify dissatisfaction patterns and prioritize service improvements.
 publishedAt: 2024-11-15
 updatedAt: 2026-12-13
 type: project
@@ -24,7 +24,7 @@ featured: false
 
 Revo Air was facing declining passenger satisfaction and needed to identify where service improvements would have the greatest impact. To better understand the passenger experience, we conducted a survey and analyzed the results.
 
-The analysis highlighted three priority areas: **Online Boarding, Inflight Entertainment, and Seat Comfort**.
+The analysis combined overall satisfaction measures with service-rating patterns and passenger segments. It highlighted three priority areas: **Online Boarding, Inflight Entertainment, and Seat Comfort**.
 
 ## The Current Situation
 
@@ -58,7 +58,7 @@ We examined the survey data using three methods:
 
 ## Recommendations
 
-The results led to two main recommendations:
+The findings point to two practical priorities for service teams. They are recommendations from the survey analysis, rather than evidence that subsequent service changes were implemented:
 
 1. Prioritize improvements to **Online Boarding, Inflight Entertainment, and Seat Comfort**.
 2. Focus on the **second passenger cluster**, which contained the majority of the dissatisfied passengers identified in the analysis.
