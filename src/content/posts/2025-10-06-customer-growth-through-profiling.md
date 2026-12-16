@@ -32,7 +32,7 @@ coverAlt: "Customer Growth through Profiling"
 
 ## Introduction
 
-This project uses the public TheLook Ecommerce dataset available through BigQuery as a learning exercise in customer profiling. In the dataset, gross merchandise value (GMV) reached nearly $3 million in 2023—about five times the previous year's figure. Transaction volume and the customer base also grew, but customer acquisition slowed: the dataset showed a 24.43% decline by the end of 2023, with the second half of the year showing a drop of up to 50%. The analysis explores what those patterns can tell us about sustaining growth when new-customer acquisition weakens.
+This project uses the public **TheLook Ecommerce** dataset in BigQuery to explore a common growth challenge: how to understand customer value and retention when new-customer acquisition begins to slow. In the dataset, gross merchandise value (GMV) reached nearly $3 million in 2023—about five times the previous year's figure. Transaction volume and the customer base also grew, but customer acquisition slowed: the dataset showed a 24.43% decline by the end of 2023, with the second half of the year showing a drop of up to 50%. The analysis explores what those patterns can tell us about sustaining growth when new-customer acquisition weakens.
 
 Read the summary below or visit the full report [here](https://docs.google.com/presentation/d/1G_4Q6J5wm3tIFckUGJes5LKb_MupIr_t71eNmy4eQmM/edit?usp=sharing)
 
@@ -45,13 +45,13 @@ To address this challenge, the analysis focused on understanding customer profil
 - **Majority:** The largest segment, making up 49% of the customer base, contributed 25% of the GMV. This group had high transaction volumes but lower average revenue per user (ARPU).
 - **Churned:** These customers, who had not made a purchase in over a year, represented 22% of the customer base and contributed 12% of the GMV.
 
-The segmentation was achieved through clustering analysis, considering metrics such as GMV, ARPU, transaction history, and other behavioral data. The goal was to identify patterns within these groups to tailor strategies that could boost customer retention and acquisition.
+The segments were identified through clustering using GMV, average revenue per user (ARPU), transaction history, and other behavioral measures. The resulting groups provide a more actionable view of the customer base than overall growth figures alone: they show where value is concentrated and where retention or reactivation strategies might be worth testing.
 
 ## Key Findings and Behavioral Insights
 
 The analysis revealed significant behavioral shifts in 2023. The "Majority" group saw a spike in activity and GMV, while the "Churned" group continued to decline. It was hypothesized that a business change in late 2022 or early 2023 might have contributed to these shifts—attracting more activity from the "Majority" while losing interest from the "Churned."
 
-The impact analysis estimated the potential upside of focusing on specific customer groups. Targeting the VVIP and Premier segments was projected to increase GMV by 3.11%, while efforts to engage the Majority and Churned groups could yield additional increases of 1.27% and 0.63%, respectively. These are modeled projections from the analysis, not measured results from campaigns that were later implemented.
+The impact analysis modeled the potential upside of focusing on specific customer groups. Targeting the VVIP and Premier segments was projected to increase GMV by **3.11%**, while engaging the Majority and Churned groups could yield additional increases of **1.27%** and **0.63%**, respectively. These figures are modeled projections from the analysis—not measured results from campaigns that were subsequently implemented.
 
 ## Strategic Focus Areas
 
