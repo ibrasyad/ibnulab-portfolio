@@ -39,6 +39,7 @@ const socialImagePath = getSocialImage({
   homepageImage: siteConfig.homepage.hero.image.src,
 });
 const socialImage = socialImagePath ? new URL(socialImagePath, siteConfig.url).href : undefined;
+const usesDefaultSocialImage = socialImagePath === siteConfig.social.defaultImage;
 const socialImageAlt = image
   ? imageAlt
   : siteConfig.social.defaultImage
@@ -86,6 +87,9 @@ const structuredData = type === 'article'
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     {socialImage && <meta property="og:image" content={socialImage} />}
+    {usesDefaultSocialImage && <meta property="og:image:type" content="image/png" />}
+    {usesDefaultSocialImage && <meta property="og:image:width" content="1200" />}
+    {usesDefaultSocialImage && <meta property="og:image:height" content="630" />}
     {socialImage && socialImageAlt && <meta property="og:image:alt" content={socialImageAlt} />}
     <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
