@@ -1,5 +1,5 @@
 ---
-title: GroceryLab: A Synthetic Retail Data Simulator
+title: "GroceryLab: A Synthetic Retail Data Simulator"
 publishedAt: 2026-07-09
 updatedAt: 2026-12-16
 description: A browser-based simulator for generating connected synthetic grocery datasets, with configurable business scenarios, analytics comparisons, and SQL-ready CSV exports.
