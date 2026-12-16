@@ -1,13 +1,16 @@
 ---
-title: Building More Realistic Synthetic Datasets for Data Analytics Practice
+title: GroceryLab: A Synthetic Retail Data Simulator
 publishedAt: 2026-07-09
-updatedAt: 2026-07-09
-description: A work-in-progress framework for generating synthetic business datasets with configurable business rules, beginning with a simulated grocery store for SQL, analytics, dashboards, and BI practice.
+updatedAt: 2026-12-16
+description: A browser-based simulator for generating connected synthetic grocery datasets, with configurable business scenarios, analytics comparisons, and SQL-ready CSV exports.
 tags:
   - Project
   - Portfolio
   - Python
-  - Kaggle
+  - Rust
+  - WebAssembly
+  - Data Generation
+  - Analytics
 category: Project
 lang: ""
 series: ""
@@ -23,86 +26,57 @@ alias: ""
 permalink: ""
 type: project
 coverImage: "/images/2026-07-09-building-more-realistic-synthetic-datasets-for-data-analytics-practice/pasted-image-1783568863550.png"
-coverAlt: "Building More Realistic Synthetic Datasets for Data Analytics Practice"
+coverAlt: "GroceryLab synthetic retail data simulator"
 featured: true
 ---
 
+# GroceryLab: A Synthetic Retail Data Simulator
 
-# Building More Realistic Synthetic Datasets for Data Analytics Practice
+Finding a useful dataset for analytics practice is harder than it sounds. Many public datasets are reused across tutorials and student projects, while simple random generators often create rows that look plausible individually but don't reflect how a business actually operates.
 
-One thing I've learned after several years working in data analytics education is that finding a good dataset is surprisingly difficult.
+I started this project to make more realistic, connected data available for learning SQL, analytics, and business intelligence. It has since grown into **GroceryLab**, a browser-based simulator where the data can be configured, generated, explored, and exported.
 
-Students are often asked to complete an analytics project: choose a business problem, analyze the data, build dashboards, and present actionable insights. It's a fantastic exercise because it closely resembles what analysts do in real organizations.
+<p class="project-links"><a href="https://sim.ibnulab.com/">Open GroceryLab ↗</a> · <a href="https://github.com/ibrasyad/grocerylab-simulator">Browse the source code ↗</a></p>
 
-The challenge is finding data that supports that experience.
+## What it does
 
-Many students end up using the same well-known public datasets from platforms like Kaggle or Maven Analytics. Those datasets are excellent learning resources, but after seeing hundreds of student projects, it's common to encounter the same analyses repeatedly.
+GroceryLab models a simulated grocery and retail business rather than generating unrelated random values. Its configuration lets you adjust customer personas, shopping habits, seasonal demand, marketing events, and catalog behavior.
 
-Another option is using generated datasets. These are useful for practicing SQL, data cleaning, or dashboard creation, but many generators simply produce statistically random values. While technically valid, they often lack the underlying business behaviors that make analysis meaningful.
+The current release includes six built-in scenarios:
 
-Real businesses aren't random.
+- A 90-day steady-state baseline
+- Weekend Family Supermarket Rush
+- Healthy Living & Organic Wave
+- Student & Young Professional Quick-Bites
+- Cafe & Restaurant Daily Restock
+- Holiday Harvest Surge
 
-Sales fluctuate with seasons. Customers return at different intervals. Promotions influence purchasing decisions. Some products naturally sell together, while others rarely appear in the same basket. New customers join over time, while existing ones become loyal or stop purchasing altogether.
+Each scenario can be explored through an analytics dashboard. It compares generated results with a horizon-matched baseline across measures such as GMV, orders, average order value, conversion rate, category mix, and top-selling products.
 
-These patterns are where many interesting analytical questions come from.
+## From simulation to analysis
 
-## The Idea
+The simulator exports a ZIP containing five related CSV tables:
 
-Rather than creating a single dataset, I decided to build a dataset generation framework.
+- `user.csv` — customer records
+- `funnel.csv` — customer funnel and activity
+- `transaction.csv` — transaction-level records
+- `transaction_item.csv` — products within each transaction
+- `catalog.csv` — product catalog
 
-The goal is to generate synthetic business datasets that follow configurable business rules instead of relying solely on random number generation.
+The export also includes the active simulation configuration and a SQL starter guide. The tables are designed to be joined and explored together, supporting exercises such as customer segmentation, basket analysis, funnel analysis, and dashboard development.
 
-Instead of asking, "What should this value be?", the framework asks questions like:
+All generated records are synthetic. They are designed for practice and experimentation, not as a representation of real customer activity.
 
-- How often should customers return?
-- Which products are frequently purchased together?
-- How much should weekends affect sales?
-- What happens during promotional periods?
-- How does customer acquisition change over time?
+## How it is built
 
-By combining configurable business rules with controlled randomness, each generated dataset can be different while still exhibiting realistic business behavior.
+The application runs in the browser. Its simulation engine uses Rust compiled to WebAssembly, with a TypeScript implementation available as a fallback. A Web Worker keeps simulation work off the main interface thread.
 
-## The First Dataset
+The configuration is maintained as YAML, so scenarios and business rules can be adjusted without rewriting the interface. The project combines a React and TypeScript web app with a Rust/Wasm engine and a client-side export workflow.
 
-The first dataset generated using this framework is a simulated grocery store.
+## Current state and next steps
 
-It currently includes multiple related tables covering different aspects of a retail business:
+GroceryLab reached its **v1.0.0** release in November 2026. The release includes six scenarios, configurable simulation settings, baseline comparisons, SQL-ready exports, and automated checks for consistency between the Rust/Wasm and TypeScript engines.
 
-- Product catalog
-- Customer data
-- Transactions
-- Transaction line items
-- Customer funnel and activity data
+There is still room to expand the simulator. Future work can explore additional business domains, richer behavior models, and more scenarios. For now, the focus is on making the grocery dataset useful, understandable, and easy to take into a learner's own SQL or BI environment.
 
-The tables are designed to be used together, so learners can move beyond isolated exercises and investigate how products, customers, transactions, and activity relate. They provide a foundation for practicing:
-
-- SQL
-- Dashboard development
-- Exploratory data analysis
-- Customer segmentation
-- Basket analysis
-- ETL pipelines
-- Business intelligence projects
-
-All records are synthetic. The goal is to provide connected, business-shaped data for realistic practice without using personal customer records.
-
-## Still a Work in Progress
-
-This is an evolving learning resource, not a finished data product. The current grocery-store scenario is a starting point; the framework and its business rules still need further development.
-
-There are many aspects I'd like to improve, including:
-
-- More sophisticated customer behavior models
-- Better seasonality and promotional effects
-- Additional retail scenarios
-- Improved code structure and configuration
-
-Ultimately, I'd like the framework to support multiple business domains, not just grocery stores, but restaurants, e-commerce, healthcare, finance, and other industries.
-
-## Why I'm Sharing It Now
-
-I believe projects improve much faster when they're shared early.
-
-The grocery dataset is already useful for learning and portfolio projects, but I'm equally interested in feedback on the framework itself. If you've worked with synthetic datasets, teach analytics, or have ideas for making the generated data more realistic, I'd love to hear your thoughts.
-
-This is only the beginning, and I hope to continue expanding both the framework and the datasets it can generate over time.
+If you teach analytics, build data products, or use synthetic datasets in your work, I'd be glad to hear what would make this kind of resource more useful.
