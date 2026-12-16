@@ -13,7 +13,7 @@ export const siteConfig = {
   language: 'en',
   social: {
     // Dedicated site-wide editorial fallback; article cover images still take precedence.
-    defaultImage: '/images/social/ibnulab-social-default.svg',
+    defaultImage: '/images/social/ibnulab-social-default.png',
     defaultImageAlt: 'Ibnulab editorial artwork with a botanical illustration and the words Exploring ideas, making things, and figuring it out along the way.',
   },
   navigation: [
