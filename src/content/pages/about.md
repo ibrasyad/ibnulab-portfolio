@@ -18,7 +18,9 @@ Teaching has influenced how I approach my own work. If I can't explain an analys
 
 ## Things I like making
 
-I learn a lot by building small, practical projects. Some examples here include [MelonEats, a recipe finder](/writing/2025-10-06-meloneats-recipe-finder/), a [Gold Price Tracker](/writing/2025-11-20-gold-price-tracker/), and a [passenger satisfaction analysis](/writing/2025-10-06-passenger-satisfaction-analysis/). They come from different questions, but they share the same appeal for me: start with curiosity, make something useful, and learn from the process.
+I learn a lot by building practical projects around questions that interest me. **[GroceryLab](/writing/2026-07-09-building-more-realistic-synthetic-datasets-for-data-analytics-practice/)** is a browser-based simulator for generating connected synthetic retail data, with configurable scenarios and SQL-ready exports. The [Gold Price Tracker](/writing/2025-11-20-gold-price-tracker/) explores a smaller but useful automation workflow: collecting public price observations and making their history easier to explore.
+
+I've also worked on analytical case studies, including [customer profiling](/writing/2025-10-06-customer-growth-through-profiling/) and [passenger satisfaction analysis](/writing/2025-10-06-passenger-satisfaction-analysis/), as well as [MelonEats, a recipe finder](/writing/2025-10-06-meloneats-recipe-finder/). They come from different questions, but share the same appeal for me: start with curiosity, make something useful, and learn from the process.
 
 I'm also a fan of open source. Sharing work and learning from what other people build is one of the things that makes the internet such a good place to explore.
 
