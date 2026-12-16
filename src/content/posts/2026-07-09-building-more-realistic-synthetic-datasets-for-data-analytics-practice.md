@@ -2,7 +2,7 @@
 title: Building More Realistic Synthetic Datasets for Data Analytics Practice
 publishedAt: 2026-07-09
 updatedAt: 2026-07-09
-description: Framework to create a realistic synthetic dataset
+description: A configurable framework for generating realistic synthetic business datasets, starting with a simulated grocery store, so learners can practice SQL, analytics, dashboards, and business intelligence with data shaped by meaningful business rules.
 tags:
   - Project
   - Portfolio
