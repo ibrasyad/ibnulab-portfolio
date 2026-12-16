@@ -105,12 +105,21 @@ function assertExactUrlSet(name, actualUrls, expectedUrls) {
 // Keep the initial requests sequential to avoid burst-triggered edge controls.
 const home = await expectStatus('/');
 const archive = await expectStatus('/writing/');
+const about = await expectStatus('/about/');
+const contact = await expectStatus('/contact/');
+const projectCategory = await expectStatus('/writing/category/project/');
 const robots = await expectStatus('/robots.txt');
 const sitemap = await expectStatus('/sitemap.xml');
 const rss = await expectStatus('/rss.xml');
 const searchIndex = await expectStatus('/search-index.json');
 
 assert.match(home.body, /<link[^>]+rel=["']canonical["'][^>]+href=["']https:\/\/ibnulab\.com\//i);
+assert.match(about.body, /<h1[^>]*>About<\/h1>/i, 'About page should render its page heading.');
+assert.match(contact.body, /<h1[^>]*>Contact<\/h1>/i, 'Contact page should render its page heading.');
+assert.match(contact.body, /href=["']mailto:/i, 'Contact page should expose the approved email link.');
+assert.match(contact.body, /linkedin\.com\/in\/ibnu-rasyad/i, 'Contact page should expose the approved LinkedIn link.');
+assert.match(contact.body, /github\.com\/ibrasyad/i, 'Contact page should expose the approved GitHub link.');
+assert.match(projectCategory.body, /<h1[^>]*>Project<\/h1>/i, 'Project category archive should render its canonical heading.');
 assert.match(robots.body, /User-agent:\s*\*/i);
 assert.match(robots.body, /Sitemap:\s*https:\/\//i);
 assert.match(sitemap.body, /https:\/\/ibnulab\.com\//);
