@@ -34,3 +34,14 @@ test('responsive source helper rejects remote and vector images', async () => {
   const dimensions = await getPublicImageDimensions('/images/2025-10-06-passenger-satisfaction-analysis/cover passenger.jpg');
   assert.ok(dimensions.width > 0 && dimensions.height > 0);
 });
+
+
+test('responsive candidates normalize already-encoded source paths without double encoding', async () => {
+  const { getResponsiveImageSources } = await import('../src/lib/media.mjs');
+  const encoded = getResponsiveImageSources('/images/2025-10-06-meloneats-recipe-finder/cover%20meloneats.png');
+  const plain = getResponsiveImageSources('/images/2025-10-06-meloneats-recipe-finder/cover meloneats.png');
+
+  assert.equal(encoded.srcSet, plain.srcSet);
+  assert.ok(!encoded.srcSet.includes('%2520'));
+  assert.ok(encoded.srcSet.includes('cover%20meloneats.png.480.webp'));
+});
