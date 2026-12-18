@@ -5,13 +5,13 @@
 
 ## Five implementation PRs
 
-| Milestone | PR | Scope |
-|---|---:|---|
-| M20 | [#170](https://github.com/ibrasyad/ibnulab-portfolio/pull/170) | Chromium responsive, interaction, and axe acceptance |
-| M21 | [#171](https://github.com/ibrasyad/ibnulab-portfolio/pull/171) | Repeatable Lighthouse diagnostics and LCP evidence |
-| M22 | [#172](https://github.com/ibrasyad/ibnulab-portfolio/pull/172) | Public content, canonical, social, and structured-data contracts |
-| M23 | [#173](https://github.com/ibrasyad/ibnulab-portfolio/pull/173) | Release preflight, preview-first operations, and recovery runbook |
-| M24 | [#174](https://github.com/ibrasyad/ibnulab-portfolio/pull/174) | Final acceptance matrix and project closeout record |
+| Milestone | PR | Status | Scope |
+|---|---:|---|---|
+| M20 | [#170](https://github.com/ibrasyad/ibnulab-portfolio/pull/170) | Open — browser workflow rerun in progress | Chromium responsive, interaction, and axe acceptance |
+| M21 | [#171](https://github.com/ibrasyad/ibnulab-portfolio/pull/171) | Merged — CI passed | Repeatable Lighthouse diagnostics and LCP evidence |
+| M22 | [#172](https://github.com/ibrasyad/ibnulab-portfolio/pull/172) | Merged — CI passed | Public content, canonical, social, and structured-data contracts |
+| M23 | [#173](https://github.com/ibrasyad/ibnulab-portfolio/pull/173) | Merged — release preflight CI passed | Release preflight, preview-first operations, and recovery runbook |
+| M24 | [#174](https://github.com/ibrasyad/ibnulab-portfolio/pull/174) | Open — documentation closeout | Final acceptance matrix and project closeout record |
 
 ## Final acceptance matrix
 
