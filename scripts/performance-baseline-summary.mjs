@@ -8,7 +8,7 @@ const files = fs.existsSync(directory)
 
 if (files.length === 0) {
   console.log('# Ibnulab performance baseline\n\nNo Lighthouse JSON reports were produced.');
-  process.exit(0);
+  process.exit(1);
 }
 
 const metricIds = [
@@ -105,6 +105,19 @@ if (blocked.length > 0) {
   lines.push('', 'These results are not a valid site performance baseline. Resolve measurement access without weakening Cloudflare protection.');
 }
 
+lines.push('', '## LCP diagnostics', '');
+for (const group of groups.values()) {
+  const reports = group.reports;
+  const phases = reports.flatMap((report) => report.audits?.['lcp-breakdown-insight']?.details?.items ?? []).flatMap((item) => Array.isArray(item.items) ? item.items : [item]).filter((item) => typeof item.phase === 'string' && Number.isFinite(item.duration));
+  const names = [...new Set(phases.map((item) => item.phase))];
+  const phaseSummary = names.map((name) => { const values = phases.filter((item) => item.phase === name).map((item) => item.duration).sort((a,b) => a-b); const middle = Math.floor(values.length/2); const value = values.length % 2 ? values[middle] : (values[middle-1]+values[middle])/2; return name + ': ' + Math.round(value) + ' ms'; });
+  const elements = [...new Set(reports.map((report) => { const item = report.audits?.['largest-contentful-paint-element']?.details?.items?.[0]; return item?.items?.[0]?.node?.nodeLabel ?? item?.node?.nodeLabel ?? item?.node?.snippet ?? null; }).filter(Boolean))];
+  const lcp = reports.map((report) => report.audits?.['largest-contentful-paint']?.numericValue).filter(Number.isFinite);
+  lines.push('### ' + group.device + ' ' + pageLabel(group.slug));
+  lines.push('- LCP sample range: ' + (lcp.length ? Math.min(...lcp) + '–' + Math.max(...lcp) + ' ms' : '—'));
+  lines.push('- Phase medians: ' + (phaseSummary.length ? phaseSummary.join('; ') : 'not exposed by this Lighthouse report'));
+  lines.push('- Candidate element: ' + (elements.length ? elements.slice(0,3).join(' / ') : 'not exposed by this Lighthouse report'), '');
+}
 const output = lines.join('\n') + '\n';
 console.log(output);
 if (blocked.length > 0) process.exitCode = 1;
