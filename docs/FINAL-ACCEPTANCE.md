@@ -1,17 +1,17 @@
 # Final acceptance and project closure
 
 **Target:** M24 — final acceptance.  
-**Current status:** Closeout implementation is staged in five PRs (#170–#174). This record is a gate, not a claim that the site is already complete.
+**Current status:** All five closeout PRs (#170–#174) are merged. The automated Chromium acceptance workflow passed; this record remains a gate, not a claim that hands-on and production acceptance is complete.
 
 ## Five implementation PRs
 
 | Milestone | PR | Status | Scope |
 |---|---:|---|---|
-| M20 | [#170](https://github.com/ibrasyad/ibnulab-portfolio/pull/170) | Open — browser workflow rerun in progress | Chromium responsive, interaction, and axe acceptance |
+| M20 | [#170](https://github.com/ibrasyad/ibnulab-portfolio/pull/170) | Merged — Chromium workflow passed | Chromium responsive, interaction, and axe acceptance |
 | M21 | [#171](https://github.com/ibrasyad/ibnulab-portfolio/pull/171) | Merged — CI passed | Repeatable Lighthouse diagnostics and LCP evidence |
 | M22 | [#172](https://github.com/ibrasyad/ibnulab-portfolio/pull/172) | Merged — CI passed | Public content, canonical, social, and structured-data contracts |
 | M23 | [#173](https://github.com/ibrasyad/ibnulab-portfolio/pull/173) | Merged — release preflight CI passed | Release preflight, preview-first operations, and recovery runbook |
-| M24 | [#174](https://github.com/ibrasyad/ibnulab-portfolio/pull/174) | Open — documentation closeout | Final acceptance matrix and project closeout record |
+| M24 | [#174](https://github.com/ibrasyad/ibnulab-portfolio/pull/174) | Merged — final acceptance gate documented | Final acceptance matrix and project closeout record |
 
 ## Final acceptance matrix
 
