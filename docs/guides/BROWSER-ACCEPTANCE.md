@@ -17,12 +17,12 @@ Use the repository's pinned Node/npm versions:
 ```sh
 npm ci
 npm run build
-npm install --no-save --no-package-lock playwright@1.56.1 @axe-core/playwright@4.10.2
-npx playwright install chromium
+npm install --prefix .browser-test --no-save --package-lock=false playwright@1.56.1 @axe-core/playwright@4.10.2
+.browser-test/node_modules/.bin/playwright install chromium
 node scripts/browser-acceptance.mjs
 ```
 
-The browser dependencies are pinned in the workflow and installed without changing the site's package manifest or lockfile. This avoids introducing a runtime dependency into the static website.
+The browser dependencies are pinned and installed in an isolated `.browser-test` prefix, leaving the site's dependency tree, package manifest, and lockfile untouched. This avoids introducing a runtime dependency into the static website.
 
 ## Limits
 
