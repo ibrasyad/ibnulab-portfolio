@@ -2,12 +2,13 @@
 title: "Gold Price Tracker: Galeri 24 Data Scraping"
 published: 2026-01-28
 publishedAt: 2026-01-28
-updatedAt: 2026-12-13
-description: An automated data pipeline that collects selected publicly listed Galeri 24 gold prices, stores daily observations in Google Sheets, and presents price history in Looker Studio.
+updatedAt: 2026-12-16
+description: A Python scraper and scheduled data pipeline that records selected Galeri 24 gold prices in Google Sheets, with an interactive Looker Studio view of the history.
 image: screenshot-2025-11-20-145215.png
 tags:
   - Portfolio
   - Project
+  - Python
   - Data-Scraping
   - Automation
   - ETL
@@ -31,7 +32,7 @@ coverAlt: "Gold Price Tracker (Galeri 24 Data Scrapping)"
 
 # What is this?
 
-The Gold Price Tracker is a small data-scraping project that collects the listed prices of selected gold brands and weights from the [Galeri 24 website](https://galeri24.co.id/harga-emas). The data is collected on a daily schedule, transformed, and stored in Google Sheets.
+The Gold Price Tracker is a small data-scraping project that collects the listed prices of selected gold brands and weights from the [Galeri 24 website](https://galeri24.co.id/harga-emas). The Python scraper extracts the listed sell and buyback prices, adds UTC and Jakarta-local timestamps, and appends the observations to Google Sheets.
 
 The project started with a practical question: how might historical listed prices help someone understand price movements before making a purchase? I built a small pipeline to collect the observations consistently and make the resulting history easier to explore.
 
@@ -39,7 +40,9 @@ I use noon as the collection time. That's an approximation, not a claim about wh
 
 ## How the pipeline works
 
-The workflow collects selected brand and weight prices from the public Galeri 24 price page, runs on a daily schedule, and stores the transformed observations in Google Sheets. The sheet acts as a lightweight data store, while Looker Studio provides an interactive view of the history.
+The workflow requests the public price page, parses the selected brand and weight tables, converts the displayed prices into numeric values, and removes duplicate observations before appending new rows to Google Sheets. The scheduled run keeps the history accumulating without requiring manual data entry.
+
+The [Python source code is available on GitHub](https://github.com/ibrasyad/galeri24-mining). The repository includes the scraper and Google Sheets integration; credentials are supplied through an environment variable rather than committed to the code.
 
 ## Explore the data
 

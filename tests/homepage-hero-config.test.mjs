@@ -14,7 +14,7 @@ test('homepage hero copy and actions are controlled by typed site configuration'
   assert.match(config, /lead: 'Exploring ideas, making things, and '/);
   assert.match(config, /accent: 'figuring it out'/);
   assert.match(config, /script: 'along the way\.'/);
-  assert.match(config, /supportingText: 'Learning as I go\.'/);
+  assert.match(config, /supportingText: 'I’m a data analyst and tech educator building analytics workflows, automating reporting, and turning messy data into clearer decisions\. I also share what I learn through practical projects and writing\.'/);
   assert.match(config, /ctaLabel: 'Explore my writing'/);
   assert.match(config, /composition: 'split' as HeroComposition/);
   assert.match(config, /textAlignment: 'left' as HeroTextAlignment/);
