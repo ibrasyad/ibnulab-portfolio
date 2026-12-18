@@ -1,6 +1,6 @@
 # Roadmap
 
-This is the active delivery roadmap for the Ibnulab Website Portfolio. It supersedes the original M0–M6 implementation sequence in `IMPLEMENTATION-PLAN.md`. The repository's implementation has progressed through M15. **Implementation status and hands-on acceptance status are separate:** merged PRs and green CI do not prove browser, production, or owner verification.
+This is the active delivery roadmap for the Ibnulab Website Portfolio. It supersedes the original M0–M6 implementation sequence in `IMPLEMENTATION-PLAN.md`. The repository's implementation has progressed through M19. M17 is intentionally not reconstructed here without a verified milestone record. **Implementation status and hands-on acceptance status are separate:** merged PRs and green CI do not prove browser, production, or owner verification.
 
 ## Current status
 
@@ -11,12 +11,14 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M10 | Post-launch review and improvement discovery | Complete — owner accepted the consolidated visual and interaction review (2026-12-15) |
 | M11 | High-impact UX and design implementation | Complete — implementation and owner acceptance confirmed (2026-12-15) |
 | M12 | Content, case studies, and portfolio refinement | Complete — published-site acceptance and public email, LinkedIn, and GitHub links confirmed |
-| M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
+| M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; production baseline captured; measured mobile homepage render-delay follow-up remains under M18 |
 | M14 | Responsive visual refinement | Complete — owner confirmed responsive acceptance (2026-12-15) |
 | M15 | Article reading experience and content controls | Complete — production-output regression and owner article QA passed (2026-12-15) |
 | M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented; external crawler compatibility unverified |
+| M18 | Production audit and performance verification | Audit complete; baseline recorded; mobile homepage render-delay regression and Bot Fight Mode runner limitation remain documented follow-ups |
+| M19 | Portfolio quality, positioning, and production-output hardening | Implementation merged through PR #167; main-branch CI passed; manual/live verification remains distinct |
 
-**Working priority:** acceptance is complete for M9–M12 and M14–M16 based on owner confirmation on 2026-12-15. M13 performance work is the remaining substantive milestone: establish a reproducible baseline before proposing optimization. The dedicated social-preview fallback is implemented; external crawler compatibility remains unverified. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
+**Working priority:** M18 production audit and M19 portfolio-quality implementation are recorded below. The latest production Lighthouse baseline is documented under M18. Avoid speculative performance changes; the mobile homepage's render delay is the remaining measured opportunity. M19 implementation is merged, but automated CI does not replace live-site, responsive, accessibility, or owner acceptance. The dedicated social-preview fallback is implemented; external crawler compatibility remains unverified. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
 
 ## M8 — Content migration
 
@@ -64,7 +66,7 @@ Do not invent personal facts or publish unapproved contact details.
 
 **SEO/discovery implementation complete** in merged PRs #121–#122. Changes include newest-first RSS independent of archive pinning, sitemap coverage for taxonomy and paginated archive routes, corrected archive canonicals, canonical plus `noindex,follow` on 404, and article social metadata using cover images/alt text with a configurable fallback. Automated production-output checks cover these contracts.
 
-**Performance remains open:** PR #151 adds a manually dispatched Lighthouse baseline workflow for five representative routes, mobile and desktop profiles, and three runs per profile. Run it against production or a deployed workers.dev preview, inspect the raw reports, and document repeatable bottlenecks before proposing optimization. A dedicated 1200×630 editorial social-preview fallback is implemented; external crawler compatibility remains unverified.
+**Performance measurement now has a production baseline:** the M18 audit records the latest production run and its mobile homepage render-delay issue. The baseline is evidence for prioritizing future work, not justification for speculative changes. See the M18 section below. A dedicated 1200×630 editorial social-preview fallback is implemented; external crawler compatibility remains unverified.
 
 **Exit criteria:** SEO/discovery contracts are verified; performance baseline and justified changes are documented; no regressions are introduced.
 
@@ -97,6 +99,30 @@ Do not invent personal facts or publish unapproved contact details.
 **Acceptance criteria:** The owner-approved hero and wordmark remain consistent with the reference; shared palette tokens match the documented values; favicon is implemented and touch icon is explicitly deferred; social fallback is implemented and external crawler rendering is checked in preview; key content images are coherent and correctly rendered across breakpoints; no duplicate or unapproved personal imagery is introduced.
 
 **Dependencies and boundaries:** M10's accepted visual reference remains the design authority. The existing text-only wordmark and dedicated homepage hero are accepted; do not replace them with generic logo artwork or post imagery. The dedicated site-wide social preview fallback is implemented; retain per-article cover precedence and verify preview crawler rendering.
+
+## M18 — Production audit and performance verification
+
+**Status: Audit complete; follow-ups explicitly deferred.** The production Lighthouse baseline was captured in the [M18 baseline workflow](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/49736869193). Median-of-up-to-three-run scores were desktop 99–100 across the five sampled pages and mobile 87 on the homepage, 97–99 on the other four pages. The mobile homepage LCP was 2,972 ms; CLS was 0. The hero image is already high-priority/eager and approximately 81 KB. The measured deterioration was predominantly render delay rather than image transfer; Cloudflare JavaScript Detection was observed during runs and is a possible confounder, not a proven cause.
+
+No speculative hero, font, or Cloudflare-security changes were made. The preview comparison for the mobile compositing experiment was inconclusive because results regressed broadly across unrelated pages and preview font delivery differs from production; PR #162 was closed without merging.
+
+The production smoke workflow has received Cloudflare Bot Fight Mode Managed Challenges from GitHub-hosted runners. The user chose to defer solving that runner limitation. Treat blocked runner results as inconclusive; do not weaken Cloudflare protection or introduce a bypass without explicit approval.
+
+**Exit outcome:** A reproducible production baseline and known limitations are documented. Further optimization requires repeatable evidence and a scoped proposal.
+
+## M19 — Portfolio quality, positioning, and production-output hardening
+
+**Implementation merged through PRs #163–#167.** These changes sharpen the portfolio's data-analyst/technology-educator positioning, improve project evidence and links, update article structured data and taxonomy descriptions, strengthen accessibility and homepage contact conversion, and extend generated-output regression checks.
+
+- [PR #163](https://github.com/ibrasyad/ibnulab-portfolio/pull/163): clearer professional positioning and stronger case studies.
+- [PR #164](https://github.com/ibrasyad/ibnulab-portfolio/pull/164): GroceryLab v1.0.0 case study with live app/source links, Gold Tracker source link, About project examples, and font-loading regression protection.
+- [PR #165](https://github.com/ibrasyad/ibnulab-portfolio/pull/165): Article/BreadcrumbList JSON-LD graph, author identity links, dynamic category/tag descriptions, and project cross-links.
+- [PR #166](https://github.com/ibrasyad/ibnulab-portfolio/pull/166): WCAG AA sage text contrast, secondary homepage contact CTA, 44px target assertions, and mobile-navigation keyboard regressions.
+- [PR #167](https://github.com/ibrasyad/ibnulab-portfolio/pull/167): generated HTML language/main/heading/unique-ID checks, local responsive-image asset integrity checks, and a fix for already-encoded media paths.
+
+PR #167 merged to main as commit `44a06acbf1a4da6410dad3059d3db037fe6b5efb`. Post-merge CI [run #50243259723](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/50243259723) completed successfully. This establishes automated source/build/production-output checks only; it does not prove that a Cloudflare deployment occurred or replace live browser and assistive-technology review.
+
+**Remaining verification:** confirm the deployed site reflects the merged commit; perform recorded responsive/cross-browser and keyboard/screen-reader review; verify social crawler rendering; and retain the known Bot Fight Mode runner limitation. Do not deploy to production without explicit approval.
 
 ## Working rules
 
