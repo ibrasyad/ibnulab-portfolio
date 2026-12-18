@@ -1,6 +1,6 @@
 # Release readiness and deployment
 
-**Status:** M9 content verification and M10 hands-on acceptance were recorded complete by the owner on 2026-12-15. Implementation has since progressed through M19; see the [active roadmap](../ROADMAP.md) for milestone-by-milestone status. M19's latest main-branch CI passed, but CI is not a deployment and does not substitute for live browser, responsive, accessibility, or social-crawler verification. This guide is the operational reference for preview, production deployment, browser/accessibility, and recovery checks; it is not the active milestone roadmap.
+**Status:** M9 content verification and M10 hands-on acceptance were recorded complete by the owner on 2026-12-15. Implementation has since progressed through M19; closeout PRs #171–#173 are merged, while M20 browser acceptance and M24 final documentation remain in progress; see the [active roadmap](../ROADMAP.md) for milestone-by-milestone status. M19's latest main-branch CI passed, but CI is not a deployment and does not substitute for live browser, responsive, accessibility, or social-crawler verification. This guide is the operational reference for preview, production deployment, browser/accessibility, and recovery checks; it is not the active milestone roadmap.
 
 **Current production:** [ibnulab.com](https://ibnulab.com/) is served by the `ibnulab-portfolio` Worker from the `ibrasyad/ibnulab-portfolio` repository. Shirone is retired. Ibnulab Studio is optional and publishes content to Portfolio; it is not part of the website's runtime or build.
 
@@ -13,13 +13,14 @@ npm ci
 npm test
 npm run build
 npm run test:production
+npm run verify:release
 ```
 
 - `npm test` covers content utilities, schema validation, and the Studio adapter.
 - `npm run build` generates the static site in `dist/`.
 - `npm run test:production` inspects the generated files. It checks required routes and discovery files, representative post routes, canonical/social/structured metadata, and draft exclusion from search, RSS, sitemap, and generated public text.
 
-The CI workflow runs these commands in this order. The production-output test must run after the build; it is intentionally not part of the source-only `npm test` command.
+The CI workflow runs these commands in this order. The release preflight verifies Worker configuration, required public outputs, and search-index/RSS/sitemap route consistency; it does not deploy. The production-output test must run after the build; it is intentionally not part of the source-only `npm test` command.
 
 ## Cloudflare Workers deployment
 
