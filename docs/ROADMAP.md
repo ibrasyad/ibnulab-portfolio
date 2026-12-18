@@ -11,7 +11,7 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M10 | Post-launch review and improvement discovery | Complete — owner accepted the consolidated visual and interaction review (2026-12-15) |
 | M11 | High-impact UX and design implementation | Complete — implementation and owner acceptance confirmed (2026-12-15) |
 | M12 | Content, case studies, and portfolio refinement | Complete — published-site acceptance and public email, LinkedIn, and GitHub links confirmed |
-| M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; performance measurement remains |
+| M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; production baseline captured; measured mobile homepage render-delay follow-up remains under M18 |
 | M14 | Responsive visual refinement | Complete — owner confirmed responsive acceptance (2026-12-15) |
 | M15 | Article reading experience and content controls | Complete — production-output regression and owner article QA passed (2026-12-15) |
 | M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented; external crawler compatibility unverified |
