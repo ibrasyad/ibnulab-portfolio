@@ -80,3 +80,9 @@ GroceryLab reached its **v1.0.0** release in November 2026. The release includes
 There is still room to expand the simulator. Future work can explore additional business domains, richer behavior models, and more scenarios. For now, the focus is on making the grocery dataset useful, understandable, and easy to take into a learner's own SQL or BI environment.
 
 If you teach analytics, build data products, or use synthetic datasets in your work, I'd be glad to hear what would make this kind of resource more useful.
+
+## Explore more projects
+
+- [Gold Price Tracker](/writing/2025-11-20-gold-price-tracker/) — a Python data pipeline that collects and organizes historical gold prices.
+- [Customer Growth through Profiling](/writing/2025-10-06-customer-growth-through-profiling/) — customer segmentation and growth analysis using a public ecommerce dataset.
+- [Passenger Satisfaction Analysis](/writing/2025-10-06-passenger-satisfaction-analysis/) — using survey data and clustering to identify service-improvement priorities.
