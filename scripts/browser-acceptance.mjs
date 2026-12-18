@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
-import { chromium } from 'playwright';
-import AxeBuilder from '@axe-core/playwright';
+import { createRequire } from 'node:module';
+const require = createRequire(new URL('../.browser-test/package.json', import.meta.url));
+const { chromium } = require('playwright');
+const axeModule = require('@axe-core/playwright');
+const AxeBuilder = axeModule.default ?? axeModule;
 
 const origin = 'http://127.0.0.1:4321';
 const server = spawn('node_modules/.bin/astro', ['preview', '--host', '127.0.0.1'], {
