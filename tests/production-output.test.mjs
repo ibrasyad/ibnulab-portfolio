@@ -121,6 +121,9 @@ test('every published post is represented in the archive, search, RSS, sitemap, 
       articleHtml.includes(`<link rel="canonical" href="${url}"`),
       `Expected ${post.title} to declare its own canonical URL (${url})`,
     );
+    assert.ok(articleHtml.includes('"@type":"BreadcrumbList"'), `Expected ${post.title} to expose article breadcrumbs`);
+    assert.ok(articleHtml.includes('"name":"M. Ibnu Rasyad"'), `Expected ${post.title} to identify its author in structured data`);
+    assert.ok(articleHtml.includes('"sameAs":["https://www.linkedin.com/in/ibnu-rasyad/","https://github.com/ibrasyad"]'), `Expected ${post.title} to link the author's verified profiles`);
     assert.ok(archiveHtml.includes(archiveLink), `Expected a Writing archive page to link to ${post.title}`);
     assert.ok(feed.includes(url), `Expected RSS to include ${post.title}`);
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Expected sitemap to include ${post.title}`);
@@ -621,4 +624,15 @@ test('homepage hero preload uses the same responsive candidates and sizing as it
   assert.ok(preload.includes('imagesizes="100vw"'), 'Expected preload sizing to match the hero image');
   assert.ok(preload.includes('ibnulab-editorial-hero.webp.480.webp 480w'));
   assert.ok(preload.includes('ibnulab-editorial-hero.webp.960.webp 960w'));
+});
+
+test('GroceryLab case study links readers to related portfolio projects', async () => {
+  const html = await read('writing/2026-07-09-building-more-realistic-synthetic-datasets-for-data-analytics-practice/index.html');
+  for (const path of [
+    '/writing/2025-11-20-gold-price-tracker/',
+    '/writing/2025-10-06-customer-growth-through-profiling/',
+    '/writing/2025-10-06-passenger-satisfaction-analysis/',
+  ]) {
+    assert.ok(html.includes(`href="${path}"`), `Expected GroceryLab to link to ${path}`);
+  }
 });
