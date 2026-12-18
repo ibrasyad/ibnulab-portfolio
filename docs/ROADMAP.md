@@ -64,7 +64,7 @@ Do not invent personal facts or publish unapproved contact details.
 
 **SEO/discovery implementation complete** in merged PRs #121–#122. Changes include newest-first RSS independent of archive pinning, sitemap coverage for taxonomy and paginated archive routes, corrected archive canonicals, canonical plus `noindex,follow` on 404, and article social metadata using cover images/alt text with a configurable fallback. Automated production-output checks cover these contracts.
 
-**Performance remains open:** PR #151 adds a manually dispatched Lighthouse baseline workflow for five representative routes, mobile and desktop profiles, and three runs per profile. Run it against production or a deployed workers.dev preview, inspect the raw reports, and document repeatable bottlenecks before proposing optimization. A dedicated 1200×630 editorial social-preview fallback is implemented; external crawler compatibility remains unverified.
+**Performance measurement now has a production baseline:** the M18 audit records the latest production run and its mobile homepage render-delay issue. The baseline is evidence for prioritizing future work, not justification for speculative changes. See the M18 section below. A dedicated 1200×630 editorial social-preview fallback is implemented; external crawler compatibility remains unverified.
 
 **Exit criteria:** SEO/discovery contracts are verified; performance baseline and justified changes are documented; no regressions are introduced.
 
