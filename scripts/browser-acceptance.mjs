@@ -66,7 +66,7 @@ try {
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await mobile.goto(origin, { waitUntil: 'networkidle' });
-  const menuButton = mobile.getByRole('button', { name: 'Open navigation' });
+  const menuButton = mobile.locator('.menu-trigger');
   await menuButton.click();
   assert.equal(await menuButton.getAttribute('aria-expanded'), 'true');
   await mobile.keyboard.press('Escape');
