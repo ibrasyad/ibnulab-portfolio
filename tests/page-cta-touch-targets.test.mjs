@@ -8,7 +8,7 @@ const [home, contact, notFound] = await Promise.all([
   readFile(new URL('../src/pages/404.astro', import.meta.url), 'utf8'),
 ]);
 
-test('homepage hero and About calls to action have 44px minimum touch targets', () => {
+test('homepage hero offers both writing and direct contact actions', () => {\n  assert.match(home, /class=\"hero-actions\"/);\n  assert.match(home, /href=\"\\/contact\\/\">Get in touch/);\n  assert.match(home, /href=\\{hero\\.ctaHref\\}/);\n});\n\ntest('homepage hero and About calls to action have 44px minimum touch targets', () => {
   assert.match(home, /\.action\{[^}]*display:inline-flex;align-items:center;min-height:44px/);
   assert.match(home, /\.about__copy>a\{[^}]*display:inline-flex;align-items:center;min-height:44px/);
 });
