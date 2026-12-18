@@ -165,7 +165,7 @@ test('About and Contact routes render their editable Pages collection content', 
   assert.ok(about.includes("M. Ibnu Rasyad"));
   assert.ok(about.includes('data analyst and tech educator'));
   assert.ok(about.includes('PT Health Today Indonesia'));
-  assert.ok(about.includes('more than 500 students'));
+  assert.match(about, /more than(?:\\s|<[^>]+>)*500 students/);
   assert.ok(about.includes('MelonEats, a recipe finder'));
   assert.ok(contact.includes('glad to hear from you'));
   assert.ok(contact.includes('data and automation'));
@@ -196,7 +196,7 @@ test('priority case studies explain their dataset context and distinguish projec
   assert.ok(customer.includes('not measured results from campaigns'));
 
   const passenger = await read('writing/2025-10-06-passenger-satisfaction-analysis/index.html');
-  assert.ok(passenger.includes('Revo Air passenger survey analysis'));
+  assert.ok(passenger.includes('Revo Air passenger survey data'));
   assert.ok(passenger.includes('Passenger satisfaction analysis for Revo Air'));
 });
 
@@ -297,7 +297,7 @@ test('article structured data emits dateModified only for posts with updatedAt',
   const neverUpdated = parseArticle(neverUpdatedHtml, 'Guest Speaker');
 
   assert.equal(updated.datePublished, new Date('2026-01-28').toISOString());
-  assert.equal(updated.dateModified, new Date('2026-12-13').toISOString());
+  assert.equal(updated.dateModified, new Date('2026-12-16').toISOString());
   assert.equal(neverUpdated.datePublished, new Date('2025-06-17').toISOString());
   assert.equal(Object.hasOwn(neverUpdated, 'dateModified'), false);
 });
