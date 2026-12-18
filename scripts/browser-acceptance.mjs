@@ -86,7 +86,8 @@ try {
   console.log('Mobile navigation and search keyboard journeys passed');
 
   for (const route of ['/', '/writing/', '/about/', '/contact/']) {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await context.newPage();
     await page.goto(origin + route, { waitUntil: 'networkidle' });
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -102,7 +103,7 @@ try {
         })),
       });
     }
-    await page.close();
+    await context.close();
   }
   assert.deepEqual(failures, [], `Serious accessibility violations found:\n${JSON.stringify(failures, null, 2)}`);
   console.log('Automated WCAG 2.1 A/AA axe checks passed on primary routes');
