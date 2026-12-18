@@ -296,13 +296,22 @@ test('article structured data emits dateModified only for posts with updatedAt',
     assert.ok(match, `Expected structured data for ${label}`);
     return JSON.parse(match[1]);
   };
-  const updated = parseArticle(updatedHtml, 'Gold Price Tracker');
-  const neverUpdated = parseArticle(neverUpdatedHtml, 'Guest Speaker');
+  const articleEntity = (data) => data['@graph'].find((entity) => entity['@type'] === 'Article');
+  const updated = articleEntity(parseArticle(updatedHtml, 'Gold Price Tracker'));
+  const neverUpdated = articleEntity(parseArticle(neverUpdatedHtml, 'Guest Speaker'));
 
+  assert.ok(updated, 'Expected an Article entity in the structured-data graph');
+  assert.ok(neverUpdated, 'Expected an Article entity in the structured-data graph');
   assert.equal(updated.datePublished, new Date('2026-01-28').toISOString());
   assert.equal(updated.dateModified, new Date('2026-12-16').toISOString());
   assert.equal(neverUpdated.datePublished, new Date('2025-06-17').toISOString());
   assert.equal(Object.hasOwn(neverUpdated, 'dateModified'), false);
+
+  for (const html of [updatedHtml, neverUpdatedHtml]) {
+    const graph = parseArticle(html, 'article');
+    assert.ok(graph['@graph'].some((entity) => entity['@type'] === 'BreadcrumbList'), 'Expected BreadcrumbList as a separate graph entity');
+    assert.ok(!graph['@graph'].find((entity) => entity['@type'] === 'Article')?.breadcrumb, 'Article must not contain an unsupported breadcrumb property');
+  }
 });
 
 test('draft-only source text does not leak into generated public files', async () => {
