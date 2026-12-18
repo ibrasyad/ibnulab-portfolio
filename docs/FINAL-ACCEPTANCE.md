@@ -1,0 +1,46 @@
+# Final acceptance and project closure
+
+**Target:** M24 — final acceptance.  
+**Current status:** Closeout implementation is staged in five PRs (#170–#174). This record is a gate, not a claim that the site is already complete.
+
+## Five implementation PRs
+
+| Milestone | PR | Scope |
+|---|---:|---|
+| M20 | [#170](https://github.com/ibrasyad/ibnulab-portfolio/pull/170) | Chromium responsive, interaction, and axe acceptance |
+| M21 | [#171](https://github.com/ibrasyad/ibnulab-portfolio/pull/171) | Repeatable Lighthouse diagnostics and LCP evidence |
+| M22 | [#172](https://github.com/ibrasyad/ibnulab-portfolio/pull/172) | Public content, canonical, social, and structured-data contracts |
+| M23 | [#173](https://github.com/ibrasyad/ibnulab-portfolio/pull/173) | Release preflight, preview-first operations, and recovery runbook |
+| M24 | [#174](https://github.com/ibrasyad/ibnulab-portfolio/pull/174) | Final acceptance matrix and project closeout record |
+
+## Final acceptance matrix
+
+### Automated checks
+- [ ] Main CI passes: source tests, build, production-output tests, and release preflight.
+- [ ] Browser acceptance passes on Chromium for all defined routes and viewports.
+- [ ] No unresolved critical/serious axe findings remain.
+- [ ] Performance summary tests pass and empty/challenged measurement runs fail.
+- [ ] Lighthouse measurements are repeatable and based on the intended page, not an interstitial.
+- [ ] Published-content metadata and route contracts pass.
+
+### Hands-on checks
+- [ ] Firefox and Safari/WebKit responsive review recorded.
+- [ ] Keyboard-only operation, focus order, Escape, and focus return verified.
+- [ ] Screen-reader landmarks, names, forms, and search announcements reviewed.
+- [ ] Reduced-motion preference and 200% zoom reviewed.
+- [ ] Project demos, repositories, datasets, and presentations manually verified.
+- [ ] Professional claims and modeled/proposed outcomes accurately labeled.
+- [ ] Social crawler preview verified where external crawler access is available.
+
+### Production operations
+- [ ] Cloudflare preview deployment verified without touching the production domain.
+- [ ] Preview HTTP smoke test passes, or any Bot Fight Mode runner challenge is recorded as inconclusive and browser-verified separately.
+- [ ] Production Worker name/domain/active version and target commit recorded.
+- [ ] Production routes, discovery files, canonical origin, and true HTTP 404 verified after an explicitly approved deployment.
+- [ ] Last-known-good Worker version and rollback procedure recorded.
+
+## Closure rule
+
+Do not mark M20–M24 complete solely because their PRs merge or CI passes. Record each evidence item, distinguish automation from hands-on acceptance, and list accepted limitations. The project is complete when every required item is verified or explicitly accepted as a limitation.
+
+Production deployment, Cloudflare security changes, and any production-domain change remain separate explicit approvals. This closeout record does not authorize them.
