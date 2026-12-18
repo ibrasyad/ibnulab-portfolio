@@ -1,6 +1,6 @@
 # Implementation Plan
 
-**Status:** The original M0–M6 implementation plan is historical. Current delivery and acceptance evidence are tracked in the active roadmap (`docs/ROADMAP.md`), which now records work through M19. M9 and M10 owner acceptance was recorded on 2026-12-15; later implementation and remaining verification are tracked separately.
+**Status:** The original M0–M6 implementation plan is historical. Current delivery and acceptance evidence are tracked in the active roadmap (`docs/ROADMAP.md`), which now records the M20–M24 closeout sequence after M19. The final five milestones are tracked as five substantial PRs; implementation, automated validation, hands-on acceptance, and production deployment remain distinct. M9 and M10 owner acceptance was recorded on 2026-12-15; later implementation and remaining verification are tracked separately.
 **Source of truth:** This repository (`ibrasyad/ibnulab-portfolio`), with project documentation in `docs/` and the Astro implementation at the repository root.
 
 ## 1. Objective
