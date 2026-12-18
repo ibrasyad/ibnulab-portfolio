@@ -1,6 +1,6 @@
 # Release readiness and deployment
 
-**Status:** M9 content verification and M10 hands-on acceptance remain open. Implementation has progressed through M15; see the [active roadmap](../ROADMAP.md) for milestone-by-milestone status. This guide is the operational reference for preview, production deployment, browser/accessibility, and recovery checks; it is not the active milestone roadmap.
+**Status:** M9 content verification and M10 hands-on acceptance were recorded complete by the owner on 2026-12-15. Implementation has since progressed through M19; see the [active roadmap](../ROADMAP.md) for milestone-by-milestone status. M19's latest main-branch CI passed, but CI is not a deployment and does not substitute for live browser, responsive, accessibility, or social-crawler verification. This guide is the operational reference for preview, production deployment, browser/accessibility, and recovery checks; it is not the active milestone roadmap.
 
 **Current production:** [ibnulab.com](https://ibnulab.com/) is served by the `ibnulab-portfolio` Worker from the `ibrasyad/ibnulab-portfolio` repository. Shirone is retired. Ibnulab Studio is optional and publishes content to Portfolio; it is not part of the website's runtime or build.
 
@@ -54,8 +54,16 @@ The check verifies the main public routes, representative writing posts, discove
 
 After an approved production deployment—or when investigating a live discrepancy—open **Actions → Production HTTP smoke test → Run workflow** in GitHub. This workflow targets only `https://ibnulab.com` and performs read-only GET requests. It does not deploy or modify Cloudflare settings.
 
-The check compares the live search index with every Writing archive page, verifies every indexed post route, checks RSS and sitemap membership, and confirms the published MDX note is present. It also checks the production canonical origin and a genuine HTTP 404. Because the current M9 audit has already identified a missing live MDX post, this workflow is expected to flag that discrepancy until the production Worker serves the current Portfolio build. A runner/network failure is inconclusive; verify in a normal browser if Cloudflare blocks GitHub-hosted requests. It only accepts HTTPS `workers.dev` hosts to prevent accidentally targeting the production domain. If Cloudflare's bot protection blocks GitHub-hosted runners, treat that as an inconclusive automated check and complete the HTTP checks in a normal browser instead; a runner failure is not proof that the Worker is unavailable.
+The check compares the live search index with every Writing archive page, verifies every indexed post route, checks RSS and sitemap membership, and confirms the published MDX note is present. It also checks the production canonical origin and a genuine HTTP 404. A previous M9 discrepancy should not be treated as current without fresh evidence. Cloudflare Bot Fight Mode has challenged GitHub-hosted smoke-test traffic; the user elected to defer resolving this runner limitation. Treat a challenge or runner/network failure as inconclusive, not as proof that the Worker is unavailable or that public visitors are challenged. Verify in a normal browser when needed. The preview workflow only accepts HTTPS `workers.dev` hosts to prevent accidentally targeting the production domain.
 
+
+## Current audit evidence and known limitations
+
+- Main-branch CI for PR #167 passed: [workflow run #50243259723](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/50243259723). It includes build and generated-output assertions for document language, a single main landmark, headings, unique IDs, and local responsive-image asset references.
+- The M18 production Lighthouse baseline is [workflow run #49736869193](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/49736869193). Desktop scores were 99–100 across the sampled pages; mobile homepage scored 87, while the other sampled mobile pages scored 97–99. The mobile homepage render-delay regression remains a measured follow-up, not a license for speculative changes.
+- The M18 preview compositing experiment was closed without merging because its Lighthouse comparison was inconclusive.
+- GitHub Actions CI intentionally does not deploy. A successful CI run does not establish that the latest commit is serving on `ibnulab.com`.
+- Cloudflare Bot Fight Mode has challenged hosted smoke-test requests. Do not change Cloudflare security settings or add a bypass as part of routine verification.
 
 ## Browser and accessibility review
 
