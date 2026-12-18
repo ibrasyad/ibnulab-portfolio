@@ -121,6 +121,9 @@ test('every published post is represented in the archive, search, RSS, sitemap, 
       articleHtml.includes(`<link rel="canonical" href="${url}"`),
       `Expected ${post.title} to declare its own canonical URL (${url})`,
     );
+    assert.ok(articleHtml.includes('"@type":"BreadcrumbList"'), `Expected ${post.title} to expose article breadcrumbs`);
+    assert.ok(articleHtml.includes('"name":"M. Ibnu Rasyad"'), `Expected ${post.title} to identify its author in structured data`);
+    assert.ok(articleHtml.includes('"sameAs":["https://www.linkedin.com/in/ibnu-rasyad/","https://github.com/ibrasyad"]'), `Expected ${post.title} to link the author's verified profiles`);
     assert.ok(archiveHtml.includes(archiveLink), `Expected a Writing archive page to link to ${post.title}`);
     assert.ok(feed.includes(url), `Expected RSS to include ${post.title}`);
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Expected sitemap to include ${post.title}`);
@@ -293,13 +296,22 @@ test('article structured data emits dateModified only for posts with updatedAt',
     assert.ok(match, `Expected structured data for ${label}`);
     return JSON.parse(match[1]);
   };
-  const updated = parseArticle(updatedHtml, 'Gold Price Tracker');
-  const neverUpdated = parseArticle(neverUpdatedHtml, 'Guest Speaker');
+  const articleEntity = (data) => data['@graph'].find((entity) => entity['@type'] === 'Article');
+  const updated = articleEntity(parseArticle(updatedHtml, 'Gold Price Tracker'));
+  const neverUpdated = articleEntity(parseArticle(neverUpdatedHtml, 'Guest Speaker'));
 
+  assert.ok(updated, 'Expected an Article entity in the structured-data graph');
+  assert.ok(neverUpdated, 'Expected an Article entity in the structured-data graph');
   assert.equal(updated.datePublished, new Date('2026-01-28').toISOString());
   assert.equal(updated.dateModified, new Date('2026-12-16').toISOString());
   assert.equal(neverUpdated.datePublished, new Date('2025-06-17').toISOString());
   assert.equal(Object.hasOwn(neverUpdated, 'dateModified'), false);
+
+  for (const html of [updatedHtml, neverUpdatedHtml]) {
+    const graph = parseArticle(html, 'article');
+    assert.ok(graph['@graph'].some((entity) => entity['@type'] === 'BreadcrumbList'), 'Expected BreadcrumbList as a separate graph entity');
+    assert.ok(!graph['@graph'].find((entity) => entity['@type'] === 'Article')?.breadcrumb, 'Article must not contain an unsupported breadcrumb property');
+  }
 });
 
 test('draft-only source text does not leak into generated public files', async () => {
@@ -621,4 +633,15 @@ test('homepage hero preload uses the same responsive candidates and sizing as it
   assert.ok(preload.includes('imagesizes="100vw"'), 'Expected preload sizing to match the hero image');
   assert.ok(preload.includes('ibnulab-editorial-hero.webp.480.webp 480w'));
   assert.ok(preload.includes('ibnulab-editorial-hero.webp.960.webp 960w'));
+});
+
+test('GroceryLab case study links readers to related portfolio projects', async () => {
+  const html = await read('writing/2026-07-09-building-more-realistic-synthetic-datasets-for-data-analytics-practice/index.html');
+  for (const path of [
+    '/writing/2025-11-20-gold-price-tracker/',
+    '/writing/2025-10-06-customer-growth-through-profiling/',
+    '/writing/2025-10-06-passenger-satisfaction-analysis/',
+  ]) {
+    assert.ok(html.includes(`href="${path}"`), `Expected GroceryLab to link to ${path}`);
+  }
 });
