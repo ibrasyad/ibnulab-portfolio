@@ -655,12 +655,12 @@ test('every generated document preserves its primary landmark and heading struct
   for (const file of htmlFiles) {
     const relative = path.relative(dist, file);
     const html = await readFile(file, 'utf8');
-    assert.match(html, /<html\\b[^>]*\\blang=["'][^"']+["']/i, `Expected a document language in ${relative}`);
-    assert.equal((html.match(/<main\\b/gi) ?? []).length, 1, `Expected exactly one main landmark in ${relative}`);
-    assert.match(html, /<main\\b[^>]*\\bid=["']main-content["']/i, `Expected the shared main-content landmark in ${relative}`);
-    assert.ok((html.match(/<h1\\b/gi) ?? []).length >= 1, `Expected a primary page heading in ${relative}`);
+    assert.match(html, /<html\b[^>]*\blang=["'][^"']+["']/i, `Expected a document language in ${relative}`);
+    assert.equal((html.match(/<main\b/gi) ?? []).length, 1, `Expected exactly one main landmark in ${relative}`);
+    assert.match(html, /<main\b[^>]*\bid=["']main-content["']/i, `Expected the shared main-content landmark in ${relative}`);
+    assert.ok((html.match(/<h1\b/gi) ?? []).length >= 1, `Expected a primary page heading in ${relative}`);
 
-    const ids = [...html.matchAll(/\\bid=(["'])(.*?)\\1/gi)].map((match) => match[2]);
+    const ids = [...html.matchAll(/\bid=(["'])(.*?)\1/gi)].map((match) => match[2]);
     assert.equal(new Set(ids).size, ids.length, `Expected unique HTML IDs in ${relative}`);
   }
 });
@@ -672,14 +672,14 @@ test('every local responsive image candidate resolves to a production asset', as
   for (const file of htmlFiles) {
     const relative = path.relative(dist, file);
     const html = await readFile(file, 'utf8');
-    const elements = html.match(/<(?:img|source|link)\\b[^>]*>/gi) ?? [];
+    const elements = html.match(/<(?:img|source|link)\b[^>]*>/gi) ?? [];
 
     for (const element of elements) {
-      const attribute = element.match(/\\b(?:srcset|imagesrcset)=(["'])(.*?)\\1/i);
+      const attribute = element.match(/\b(?:srcset|imagesrcset)=(["'])(.*?)\1/i);
       if (!attribute) continue;
 
       for (const candidate of attribute[2].split(',')) {
-        const source = candidate.trim().split(/\\s+/)[0];
+        const source = candidate.trim().split(/\s+/)[0];
         if (!source) continue;
 
         let url;
@@ -690,8 +690,8 @@ test('every local responsive image candidate resolves to a production asset', as
         }
         if (url.origin !== 'https://ibnulab.com') continue;
         const pathname = decodeURIComponent(url.pathname);
-        if (!/^\\/(?:images|media|uploads)\\//.test(pathname)) continue;
-        candidates.push({ source, file: relative, target: pathname.replace(/^\\/+/, '') });
+        if (!/^\/(?:images|media|uploads)\//.test(pathname)) continue;
+        candidates.push({ source, file: relative, target: pathname.replace(/^\/+/, '') });
       }
     }
   }
