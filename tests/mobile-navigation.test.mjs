@@ -82,3 +82,15 @@ test('search dialog restores focus to the element that opened it', () => {
 test('global search clear control has a 44px minimum touch target', () => {
   assert.match(styles, /\.search-clear\{[^}]*min-height:44px/);
 });
+
+
+test('Escape dismisses the mobile menu and restores focus to its trigger', () => {
+  assert.match(header, /if \(event\.key === 'Escape' && menuButton\?\.getAttribute\('aria-expanded'\) === 'true'\) closeMenu\(\)/);
+  assert.match(header, /const closeMenu = \(restore = true\) => \{[\s\S]*if \(restore\) menuButton\.focus\(\)/);
+});
+
+test('mobile menu keyboard loop includes the visible search control', () => {
+  assert.match(header, /const focusable = \[menuButton, searchButton, \.\.\.mobileNav\.querySelectorAll/);
+  assert.match(header, /event\.shiftKey && document\.activeElement === first/);
+  assert.match(header, /!event\.shiftKey && document\.activeElement === last/);
+});
