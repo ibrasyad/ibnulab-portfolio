@@ -31,7 +31,13 @@ export function resolvePublicMediaPath(path, fallback = null) {
 export function getResponsiveImageSources(source) {
   const original = resolvePublicMediaPath(source);
   if (!original?.startsWith(ROOT) || !RASTER_EXTENSIONS.test(original)) return null;
-  const encoded = original.slice(ROOT.length).split('/').map(encodeURIComponent).join('/');
+  let decodedPath;
+  try {
+    decodedPath = original.slice(ROOT.length).split('/').map((segment) => decodeURIComponent(segment)).join('/');
+  } catch {
+    return null;
+  }
+  const encoded = decodedPath.split('/').map(encodeURIComponent).join('/');
   return {
     srcSet: [480, 960].map((width) => '/media/optimized/' + encoded + '.' + width + '.webp ' + width + 'w').join(', '),
   };
