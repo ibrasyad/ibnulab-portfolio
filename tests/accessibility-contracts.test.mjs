@@ -54,7 +54,7 @@ test('mobile navigation backdrop is decorative and hidden when inactive', () => 
 });
 
 test('contact links opening new tabs declare safe relationship attributes', () => {
-  const externalLinks = [...contact.matchAll(/<a\\b[^>]*target="_blank"[^>]*>/g)].map(([tag]) => tag);
+  const externalLinks = [...contact.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map(([tag]) => tag);
   assert.ok(externalLinks.length > 0, 'Expected at least one external contact link');
   for (const tag of externalLinks) {
     assert.match(tag, /rel="[^"]*noopener[^"]*"/, 'New-tab links must prevent opener access');
