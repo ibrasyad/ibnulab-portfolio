@@ -165,7 +165,7 @@ test('About and Contact routes render their editable Pages collection content', 
   assert.ok(about.includes("M. Ibnu Rasyad"));
   assert.ok(about.includes('data analyst and tech educator'));
   assert.ok(about.includes('PT Health Today Indonesia'));
-  assert.match(about, /more than(?:\\s|<[^>]+>)*500 students/);
+  assert.match(about, /more than(?:\s|<[^>]+>)*500 students/);
   assert.ok(about.includes('MelonEats, a recipe finder'));
   assert.ok(contact.includes('glad to hear from you'));
   assert.ok(contact.includes('data and automation'));
