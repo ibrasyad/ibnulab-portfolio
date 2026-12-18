@@ -17,11 +17,11 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented; external crawler compatibility unverified |
 | M18 | Production audit and performance verification | Audit complete; baseline recorded; mobile homepage render-delay regression and Bot Fight Mode runner limitation remain documented follow-ups |
 | M19 | Portfolio quality, positioning, and production-output hardening | Implementation merged through PR #167; main-branch CI passed; manual/live verification remains distinct |
-| M20 | Browser quality and release acceptance | PR #170 open; six viewport route checks pass; interaction and axe checks are being stabilized; Firefox/Safari and assistive-technology review remain outstanding |
+| M20 | Browser quality and release acceptance | Merged as `e26b44b298cf576de5f88a484c26193005c84107`; PR browser workflow #50277323743 passed (six viewports, mobile navigation/search journeys, and axe serious/critical checks); manual Firefox/Safari and assistive-technology review remain outstanding |
 | M21 | Performance and optimization | Merged as `1290f290f5aae3660de1d1407035279e5a45d28e`; CI run #50275897266 passed; LCP diagnostics added, while repeatable production diagnosis remains outstanding |
 | M22 | Content, SEO, and completeness | Merged as `99d1678ae534cea683e8c311f74e08608c2e5259`; CI run #50276807209 passed; human project-evidence review remains outstanding |
 | M23 | Production reliability and operations | Merged as `97a220371314a9a0527c2a56907dc0353cb09249`; CI run #50276990325 passed; preview/production verification remains outstanding and no deployment is authorized |
-| M24 | Final acceptance and project closure | PR #174 records the closeout gate; completion remains conditional on all automated and hands-on acceptance evidence |
+| M24 | Final acceptance and project closure | Merged as `7c1c9b8e781a1a1acb9902280ca2a5e8b07babf7`; final acceptance gate is documented, but project closure remains conditional on all hands-on and production evidence |
 
 **Working priority:** M18 production audit and M19 portfolio-quality implementation are recorded below. The latest production Lighthouse baseline is documented under M18. Avoid speculative performance changes; the mobile homepage's render delay is the remaining measured opportunity. M19 implementation is merged, but automated CI does not replace live-site, responsive, accessibility, or owner acceptance. The dedicated social-preview fallback is implemented; external crawler compatibility remains unverified. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
 
@@ -140,7 +140,7 @@ PR #167 merged to main as commit `44a06acbf1a4da6410dad3059d3db037fe6b5efb`. Pos
 
 ## M20 — Browser quality and release acceptance
 
-**Implementation PR:** [#170](https://github.com/ibrasyad/ibnulab-portfolio/pull/170). Adds a dedicated Chromium workflow for Home, Writing, About, and Contact across 320, 375, 390, 768, 1024, and 1440 CSS-pixel viewports; checks the primary landmark, H1, horizontal overflow, mobile navigation Escape/focus return, search results/focus return, and axe-core WCAG 2.1 A/AA serious/critical findings.
+**Merged implementation:** [PR #170](https://github.com/ibrasyad/ibnulab-portfolio/pull/170), commit `e26b44b298cf576de5f88a484c26193005c84107`. Its Chromium workflow for Home, Writing, About, and Contact across 320, 375, 390, 768, 1024, and 1440 CSS-pixel viewports; checks the primary landmark, H1, horizontal overflow, mobile navigation Escape/focus return, search results/focus return, and axe-core WCAG 2.1 A/AA serious/critical findings.
 
 **Acceptance still required:** Green browser workflow; fix any confirmed defects; hands-on Firefox and Safari/WebKit review; screen-reader, reduced-motion, and 200% zoom checks; visual review at the documented viewport set. Automated Chromium/axe coverage is not a WCAG conformance claim.
 
@@ -164,7 +164,7 @@ PR #167 merged to main as commit `44a06acbf1a4da6410dad3059d3db037fe6b5efb`. Pos
 
 ## M24 — Final acceptance and project closure
 
-**Implementation PR:** [#174](https://github.com/ibrasyad/ibnulab-portfolio/pull/174). Reconciles the roadmap, implementation plan, and release guide with one final acceptance matrix.
+**Merged documentation:** [PR #174](https://github.com/ibrasyad/ibnulab-portfolio/pull/174), commit `7c1c9b8e781a1a1acb9902280ca2a5e8b07babf7`. It reconciles the roadmap, implementation plan, and release guide with one final acceptance matrix.
 
 **Definition of done:** All M20–M23 automated checks pass; responsive/cross-browser and assistive-technology checks are recorded; content/evidence and SEO review pass; preview and production behavior are verified; production commit and Worker version are recorded; rollback is understood; remaining limitations are explicitly accepted. A green build or merged PR alone is not completion.
 
