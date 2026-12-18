@@ -79,7 +79,7 @@ try {
   await dialog.waitFor({ state: 'visible' });
   const searchInput = mobile.getByRole('searchbox', { name: 'Search writing' });
   await searchInput.fill('gold price tracker');
-  await mobile.getByRole('link', { name: /Gold Price Tracker/i }).waitFor();
+  await dialog.getByRole('link', { name: /Gold Price Tracker/i }).waitFor();
   await mobile.getByRole('button', { name: 'Close search' }).click();
   assert.equal(await searchButton.evaluate((element) => element === document.activeElement), true);
   await mobile.close();
