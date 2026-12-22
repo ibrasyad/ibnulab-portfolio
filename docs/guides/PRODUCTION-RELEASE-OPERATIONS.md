@@ -12,7 +12,23 @@ npm run test:production
 npm run verify:release
 ```
 
-The release preflight verifies the generated public routes and discovery files, checks every published search-index entry has a generated route represented in RSS and sitemap, confirms the custom 404 is noindex, and validates the Worker name/assets/404 configuration. It does not authenticate to Cloudflare or deploy anything.
+The release preflight verifies the generated public routes and discovery files, checks every published search-index entry has a generated route represented in RSS and sitemap, confirms the custom 404 is noindex, validates the Worker name/assets/404 configuration, and checks that the complete security-header policy is present in the built `dist/_headers` file. It does not authenticate to Cloudflare or deploy anything.
+
+## HTTP security headers
+
+The Cloudflare Workers Static Assets policy is maintained in `public/_headers` and copied into `dist/_headers` during the Astro build. The current policy applies to all static routes and sets:
+
+- `Strict-Transport-Security: max-age=31536000` (one year; no `includeSubDomains` until every subdomain has been explicitly audited).
+- `X-Content-Type-Options: nosniff`.
+- `X-Frame-Options: DENY`.
+- `Referrer-Policy: strict-origin-when-cross-origin`.
+- `Permissions-Policy` disables camera, microphone, geolocation, payment, and USB access.
+- `Cross-Origin-Opener-Policy: same-origin`.
+- `X-Permitted-Cross-Domain-Policies: none`.
+
+The policy intentionally does not yet enforce a Content Security Policy (CSP). The site uses inline scripts/styles, Google Fonts, Cloudflare-served font assets, and third-party embedded content; a safe CSP requires an explicit resource inventory and browser validation. Do not add a broad `unsafe-inline` policy or a restrictive CSP by guesswork. The absence of CSP is a documented follow-up, not a claim that the site has a complete CSP.
+
+Before production rollout, verify the actual response headers on a Cloudflare preview Worker with `curl -sSI https://PREVIEW_HOST/` and representative asset/article routes. Confirm that the expected values are returned by the deployed Worker, not merely present in the repository build output. Also verify HSTS is returned only over HTTPS. Static build checks cannot establish deployed response behavior.
 
 ## Preview-first release sequence
 
@@ -21,14 +37,15 @@ The release preflight verifies the generated public routes and discovery files, 
 3. Build and deploy a preview only. Never point the preview at the production custom domain.
 4. Run the read-only **Preview HTTP smoke test** against the preview URL.
 5. Manually inspect Home, Writing, a representative article, About, Contact, and a genuine missing URL in a normal browser.
-6. Record the preview URL, commit SHA, Worker version, test result, and any accepted limitation.
-7. Obtain explicit owner approval before running `npx wrangler deploy` against the production Worker.
+6. Inspect security headers on the preview homepage and representative routes; confirm no unexpected CSP or cross-origin breakage.
+7. Record the preview URL, commit SHA, Worker version, test result, and any accepted limitation.
+8. Obtain explicit owner approval before running `npx wrangler deploy` against the production Worker.
 
 The repository has no automatic production deployment workflow. CI and release preflight do not deploy, publish, change Cloudflare settings, or alter the production domain.
 
 ## Production verification
 
-After an approved production deployment, record the active Worker version and commit. Run the read-only **Production HTTP smoke test** and verify the public routes, 404 status, canonical origin, robots, sitemap, RSS, and search index. The hosted smoke runner has previously encountered Bot Fight Mode challenges; a challenge is inconclusive and must not be treated as proof of an outage or bypassed by weakening security.
+After an approved production deployment, record the active Worker version and commit. Run the read-only **Production HTTP smoke test** and verify the public routes, 404 status, canonical origin, robots, sitemap, RSS, and search index. Verify the security headers on the homepage, an article, and a static asset. The hosted smoke runner has previously encountered Bot Fight Mode challenges; a challenge is inconclusive and must not be treated as proof of an outage or bypassed by weakening security.
 
 ## Recovery
 
