@@ -28,7 +28,7 @@ async function expectStatus(path, expectedStatus = 200, verifyHeaders = false) {
   const result = await request(path);
   assert.equal(result.response.status, expectedStatus, `${path}: expected HTTP ${expectedStatus}, received ${result.response.status} (${result.url})`);
   if (verifyHeaders) {
-    assertSecurityHeaders(result.response.headers, { requireHsts: url.protocol === 'https:' });
+    assertSecurityHeaders(result.response.headers, { requireHsts: new URL(result.url).protocol === 'https:' });
     console.log(`PASS security headers ${path}`);
   }
   console.log(`PASS ${expectedStatus} ${path}`);
