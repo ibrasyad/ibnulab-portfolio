@@ -1,7 +1,7 @@
 # Final acceptance and project closure
 
 **Target:** M24 — final acceptance.  
-**Current status:** All five closeout PRs (#170–#174) are merged. The automated Chromium acceptance workflow passed; this record remains a gate, not a claim that hands-on and production acceptance is complete.
+**Current status:** All five closeout PRs (#170–#174) are merged. The automated Chromium acceptance workflow passed; this record remains a gate, not a claim that hands-on and production acceptance is complete. Security-header policy and build-time verification are now included in the hardening work, but actual Cloudflare preview response verification and production rollout remain outstanding.
 
 ## Five implementation PRs
 
@@ -22,6 +22,7 @@
 - [ ] Performance summary tests pass and empty/challenged measurement runs fail.
 - [ ] Lighthouse measurements are repeatable and based on the intended page, not an interstitial.
 - [ ] Published-content metadata and route contracts pass.
+- [ ] Security-header policy tests pass and the Cloudflare `_headers` file is present in the production build.
 
 ### Hands-on checks
 - [ ] Firefox and Safari/WebKit responsive review recorded.
@@ -35,6 +36,7 @@
 ### Production operations
 - [ ] Cloudflare preview deployment verified without touching the production domain.
 - [ ] Preview HTTP smoke test passes, or any Bot Fight Mode runner challenge is recorded as inconclusive and browser-verified separately.
+- [ ] Actual preview Worker security response headers are verified on HTML and static assets.
 - [ ] Production Worker name/domain/active version and target commit recorded.
 - [ ] Production routes, discovery files, canonical origin, and true HTTP 404 verified after an explicitly approved deployment.
 - [ ] Last-known-good Worker version and rollback procedure recorded.

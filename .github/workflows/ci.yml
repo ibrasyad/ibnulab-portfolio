@@ -39,6 +39,9 @@ jobs:
       - name: Check production smoke-test syntax
         run: node --check scripts/smoke-production.mjs
 
+      - name: Check security-header policy helper syntax
+        run: node --check scripts/security-headers.mjs
+
       - name: Run content utility and schema tests
         run: npm test
 
