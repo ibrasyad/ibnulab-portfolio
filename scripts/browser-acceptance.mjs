@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createRequire } from 'node:module';
+import { CONTENT_SECURITY_POLICY } from './security-headers.mjs';
 
 const require = createRequire(new URL('../.browser-test/package.json', import.meta.url));
 const { chromium, firefox, webkit } = require('playwright');
@@ -50,7 +51,21 @@ try {
     try {
       for (const viewport of viewports) {
         const page = await browser.newPage({ viewport });
+        await page.route('**/*', async (route) => {
+          const request = route.request();
+          if (request.resourceType() !== 'document' || !request.url().startsWith(origin)) return route.continue();
+          const response = await route.fetch();
+          await route.fulfill({
+            response,
+            headers: { ...response.headers(), 'content-security-policy': CONTENT_SECURITY_POLICY },
+          });
+        });
         await page.addInitScript(() => {
+          const violations = [];
+          Object.defineProperty(window, '__ibnulabCspViolations', { value: violations });
+          document.addEventListener('securitypolicyviolation', (event) => {
+            violations.push({ directive: event.violatedDirective, blockedURI: event.blockedURI, disposition: event.disposition });
+          });
           const shifts = [];
           Object.defineProperty(window, '__ibnulabLayoutShifts', { value: shifts });
           try {
@@ -78,6 +93,7 @@ try {
             await new Promise(requestAnimationFrame);
           });
           const dimensions = await page.evaluate(() => ({
+            cspViolations: window.__ibnulabCspViolations,
             layoutShift: {
               total: window.__ibnulabLayoutShifts.reduce((sum, entry) => sum + entry.value, 0),
               sources: [...new Set(window.__ibnulabLayoutShifts.flatMap((entry) => entry.sources))].slice(0, 8),
@@ -88,6 +104,7 @@ try {
             mainCount: document.querySelectorAll('main').length,
             headingCount: document.querySelectorAll('h1').length,
           }));
+          assert.deepEqual(dimensions.cspViolations, [], `${engineName}: ${route} violated the enforced CSP`);
           assert.equal(dimensions.mainCount, 1, `${engineName}: ${route} should expose exactly one main landmark`);
           assert.ok(dimensions.headingCount >= 1, `${engineName}: ${route} should expose a primary heading`);
           if (dimensions.layoutShift.total > 0.001) {
