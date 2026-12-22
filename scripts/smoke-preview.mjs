@@ -39,6 +39,7 @@ const pages = [
   '/',
   '/writing/',
   '/writing/learning-in-public/',
+  '/writing/2025-11-20-gold-price-tracker/',
   '/writing/quiet-project/',
   '/about/',
   '/contact/',
@@ -80,4 +81,4 @@ for (const [name, body] of [
 
 await expectStatus('/__ibnulab_preview_smoke_missing_route__', 404);
 
-console.log('All preview HTTP smoke checks passed, including the full security-header policy on HTML and a static asset.');
+console.log('All preview HTTP smoke checks passed, including the enforced CSP and full security-header policy on HTML and a static asset.');

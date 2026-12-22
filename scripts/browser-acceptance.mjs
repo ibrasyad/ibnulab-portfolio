@@ -23,6 +23,7 @@ const viewports = [
   { width: 1440, height: 1000 },
 ];
 const routes = ['/', '/writing/', '/about/', '/contact/'];
+const embeddedRoute = '/writing/2025-11-20-gold-price-tracker/';
 
 const server = spawn('node_modules/.bin/astro', ['preview', '--host', '127.0.0.1'], {
   stdio: ['ignore', 'pipe', 'pipe'],
@@ -65,7 +66,8 @@ try {
             observer.observe({ type: 'layout-shift', buffered: true });
           } catch {}
         });
-        for (const route of routes) {
+        const viewportRoutes = viewport.width === 1440 ? [...routes, embeddedRoute] : routes;
+        for (const route of viewportRoutes) {
           await page.evaluate(() => window.__ibnulabLayoutShifts?.splice(0)).catch(() => {});
           const response = await page.goto(origin + route, { waitUntil: 'networkidle' });
           assert.equal(response?.status(), 200, `${engineName}: ${route} should return HTTP 200 at ${viewport.width}px`);
