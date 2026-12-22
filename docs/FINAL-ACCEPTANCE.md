@@ -1,7 +1,7 @@
 # Final acceptance and project closure
 
 **Target:** M24 — final acceptance.  
-**Current status:** All five closeout PRs (#170–#174) are merged. The automated Chromium acceptance workflow passed; this record remains a gate, not a claim that hands-on and production acceptance is complete. Security-header policy and build-time verification are now included in the hardening work, but actual Cloudflare preview response verification and production rollout remain outstanding.
+**Current status:** All five closeout PRs (#170–#174) are merged. The automated Chromium, Firefox, and WebKit acceptance workflow passed on the defined route and viewport matrix; owner-confirmed keyboard-only, Escape/focus-return, 200% zoom, and reduced-motion checks are complete. This record remains a gate, not a claim that screen-reader and production acceptance is complete. Security-header policy and build-time verification are now included in the hardening work, but actual Cloudflare preview response verification and production rollout remain outstanding.
 
 ## Five implementation PRs
 
@@ -17,7 +17,7 @@
 
 ### Automated checks
 - [ ] Main CI passes: source tests, build, production-output tests, and release preflight.
-- [ ] Browser acceptance passes on Chromium for all defined routes and viewports.
+- [x] Cross-browser acceptance passes on Chromium, Firefox, and WebKit for all defined routes and viewports.
 - [ ] No unresolved critical/serious axe findings remain.
 - [ ] Performance summary tests pass and empty/challenged measurement runs fail.
 - [ ] Lighthouse measurements are repeatable and based on the intended page, not an interstitial.
@@ -26,9 +26,9 @@
 
 ### Hands-on checks
 - [ ] Firefox and Safari/WebKit responsive review recorded.
-- [ ] Keyboard-only operation, focus order, Escape, and focus return verified.
+- [x] Keyboard-only operation, focus order, Escape, and focus return verified by the owner.
 - [ ] Screen-reader landmarks, names, forms, and search announcements reviewed.
-- [ ] Reduced-motion preference and 200% zoom reviewed.
+- [x] Reduced-motion preference and 200% zoom reviewed by the owner.
 - [ ] Project demos, repositories, datasets, and presentations manually verified.
 - [ ] Professional claims and modeled/proposed outcomes accurately labeled.
 - [ ] Social crawler preview verified where external crawler access is available.
@@ -36,7 +36,7 @@
 ### Production operations
 - [ ] Cloudflare preview deployment verified without touching the production domain.
 - [ ] Preview HTTP smoke test passes, or any Bot Fight Mode runner challenge is recorded as inconclusive and browser-verified separately.
-- [ ] Actual preview Worker security response headers are verified on HTML and static assets.
+- [ ] Actual preview Worker security response headers are verified on HTML and static assets using the expanded preview smoke test.
 - [ ] Production Worker name/domain/active version and target commit recorded.
 - [ ] Production routes, discovery files, canonical origin, and true HTTP 404 verified after an explicitly approved deployment.
 - [ ] Last-known-good Worker version and rollback procedure recorded.
