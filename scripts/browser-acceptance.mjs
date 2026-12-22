@@ -49,11 +49,38 @@ try {
     try {
       for (const viewport of viewports) {
         const page = await browser.newPage({ viewport });
+        await page.addInitScript(() => {
+          const shifts = [];
+          Object.defineProperty(window, '__ibnulabLayoutShifts', { value: shifts });
+          try {
+            const observer = new PerformanceObserver((list) => {
+              for (const entry of list.getEntries()) {
+                if (entry.hadRecentInput) continue;
+                shifts.push({
+                  value: entry.value,
+                  sources: (entry.sources ?? []).map(({ node }) => node?.nodeName?.toLowerCase() ?? 'unknown'),
+                });
+              }
+            });
+            observer.observe({ type: 'layout-shift', buffered: true });
+          } catch {}
+        });
         for (const route of routes) {
+          await page.evaluate(() => window.__ibnulabLayoutShifts?.splice(0)).catch(() => {});
           const response = await page.goto(origin + route, { waitUntil: 'networkidle' });
           assert.equal(response?.status(), 200, `${engineName}: ${route} should return HTTP 200 at ${viewport.width}px`);
           await page.locator('main#main-content').waitFor();
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            await new Promise(requestAnimationFrame);
+            await new Promise(requestAnimationFrame);
+          });
           const dimensions = await page.evaluate(() => ({
+            layoutShift: {
+              total: window.__ibnulabLayoutShifts.reduce((sum, entry) => sum + entry.value, 0),
+              sources: [...new Set(window.__ibnulabLayoutShifts.flatMap((entry) => entry.sources))].slice(0, 8),
+              entries: window.__ibnulabLayoutShifts.length,
+            },
             documentWidth: document.documentElement.scrollWidth,
             viewportWidth: document.documentElement.clientWidth,
             mainCount: document.querySelectorAll('main').length,
@@ -61,6 +88,13 @@ try {
           }));
           assert.equal(dimensions.mainCount, 1, `${engineName}: ${route} should expose exactly one main landmark`);
           assert.ok(dimensions.headingCount >= 1, `${engineName}: ${route} should expose a primary heading`);
+          if (dimensions.layoutShift.total > 0.001) {
+            console.log(
+              `DIAGNOSTIC ${engineName} ${route} at ${viewport.width}px: ` +
+              `layout shift=${dimensions.layoutShift.total.toFixed(3)}, ` +
+              `entries=${dimensions.layoutShift.entries}, sources=${dimensions.layoutShift.sources.join(', ') || 'not attributed'}`,
+            );
+          }
           assert.ok(
             dimensions.documentWidth <= dimensions.viewportWidth + 1,
             `${engineName}: ${route} overflows horizontally at ${viewport.width}px: ${JSON.stringify(dimensions)}`,
