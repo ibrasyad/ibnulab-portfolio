@@ -94,6 +94,7 @@ try {
           });
           const dimensions = await page.evaluate(() => ({
             cspViolations: window.__ibnulabCspViolations,
+            inlineScripts: [...document.scripts].filter((script) => !script.src).map((script) => ({ type: script.type || 'classic', content: script.textContent.trim().slice(0, 240) })),
             layoutShift: {
               total: window.__ibnulabLayoutShifts.reduce((sum, entry) => sum + entry.value, 0),
               sources: [...new Set(window.__ibnulabLayoutShifts.flatMap((entry) => entry.sources))].slice(0, 8),
@@ -104,7 +105,7 @@ try {
             mainCount: document.querySelectorAll('main').length,
             headingCount: document.querySelectorAll('h1').length,
           }));
-          assert.deepEqual(dimensions.cspViolations, [], `${engineName}: ${route} violated the enforced CSP`);
+          assert.deepEqual(dimensions.cspViolations, [], `${engineName}: ${route} violated the enforced CSP; inline scripts: ${JSON.stringify(dimensions.inlineScripts)}`);
           assert.equal(dimensions.mainCount, 1, `${engineName}: ${route} should expose exactly one main landmark`);
           assert.ok(dimensions.headingCount >= 1, `${engineName}: ${route} should expose a primary heading`);
           if (dimensions.layoutShift.total > 0.001) {
