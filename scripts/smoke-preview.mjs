@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { assertPreviewResponseOrigin } from './preview-smoke-utils.mjs';
+import { assertSecurityHeaders } from './response-security-headers.mjs';
 
 const rawBaseUrl = process.env.PREVIEW_BASE_URL?.trim();
 assert.ok(rawBaseUrl, 'Set PREVIEW_BASE_URL to the Cloudflare preview URL.');
@@ -23,9 +24,13 @@ async function request(path) {
   return { response, body, url: response.url };
 }
 
-async function expectStatus(path, expectedStatus = 200) {
+async function expectStatus(path, expectedStatus = 200, verifyHeaders = false) {
   const result = await request(path);
   assert.equal(result.response.status, expectedStatus, `${path}: expected HTTP ${expectedStatus}, received ${result.response.status} (${result.url})`);
+  if (verifyHeaders) {
+    assertSecurityHeaders(result.response.headers, { requireHsts: url.protocol === 'https:' });
+    console.log(`PASS security headers ${path}`);
+  }
   console.log(`PASS ${expectedStatus} ${path}`);
   return result;
 }
@@ -40,7 +45,10 @@ const pages = [
 ];
 
 const pageResults = [];
-for (const path of pages) pageResults.push([path, await expectStatus(path)]);
+for (const path of pages) pageResults.push([path, await expectStatus(path, 200, true)]);
+
+const favicon = await expectStatus('/favicon.svg', 200, true);
+assert.match(favicon.response.headers.get('content-type') ?? '', /image\/svg\+xml/i, 'favicon should be served as SVG.');
 
 const robots = await expectStatus('/robots.txt');
 const sitemap = await expectStatus('/sitemap.xml');
@@ -72,4 +80,4 @@ for (const [name, body] of [
 
 await expectStatus('/__ibnulab_preview_smoke_missing_route__', 404);
 
-console.log('All preview HTTP smoke checks passed.');
+console.log('All preview HTTP smoke checks passed, including the full security-header policy on HTML and a static asset.');
