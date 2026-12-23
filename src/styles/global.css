@@ -1,8 +1,73 @@
+/* Metric-adjusted local faces keep the existing editorial typefaces from
+   reflowing the page while Google Fonts is still loading. Values are paired
+   with the named local face; do not combine different local fonts in one face. */
+@font-face {
+  font-family: "Lora Fallback Georgia";
+  src: local("Georgia"), local("Georgia Regular");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 104.98%;
+  ascent-override: 95.83%;
+  descent-override: 26.10%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lora Fallback Times";
+  src: local("Times New Roman"), local("Times New Roman Regular"), local("TimesNewRomanPSMT"), local("Liberation Serif");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 113.14%;
+  ascent-override: 88.91%;
+  descent-override: 24.22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lora Fallback Noto";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 97.44%;
+  ascent-override: 103.25%;
+  descent-override: 28.12%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Playfair Display Fallback Georgia";
+  src: local("Georgia"), local("Georgia Regular");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 101.39%;
+  ascent-override: 106.72%;
+  descent-override: 24.76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Playfair Display Fallback Times";
+  src: local("Times New Roman"), local("Times New Roman Regular"), local("TimesNewRomanPSMT"), local("Liberation Serif");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 111.26%;
+  ascent-override: 97.25%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Playfair Display Fallback Noto";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 93.65%;
+  ascent-override: 115.54%;
+  descent-override: 26.80%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
   --color-paper:#F8F5ED; --color-surface:#F5EFE6; --color-ink:#2F2F2F; --color-muted:#625D53;
   --color-sage:#526F46; --color-sage-original:#6B8F5B; --color-earth:#8B6F4E; --color-border:#D8CCBA;
-  --font-display:'Playfair Display',Georgia,serif; --font-body:'Lora',Georgia,serif;
+  --font-display:'Playfair Display','Playfair Display Fallback Georgia','Playfair Display Fallback Times','Playfair Display Fallback Noto',Georgia,serif;
+  --font-body:'Lora','Lora Fallback Georgia','Lora Fallback Times','Lora Fallback Noto',Georgia,serif;
   --font-script:'Dancing Script',cursive; --font-ui:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
   --content-width:1160px; --reading-width:720px; --gutter:32px; --space-section:76px;
   --radius-card:12px; --radius-control:9px; --focus-ring:0 0 0 3px rgb(107 143 91 / 28%);
