@@ -82,3 +82,6 @@ jobs:
 
       - name: Run cross-browser acceptance suite
         run: node scripts/browser-acceptance.mjs
+
+      - name: Verify delayed editorial font swaps
+        run: node scripts/font-fallback-acceptance.mjs
