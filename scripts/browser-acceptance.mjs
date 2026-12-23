@@ -107,17 +107,21 @@ try {
               const feature = document.querySelector('.feature');
               if (!feature) return { found: false };
               const matches = [];
-              for (const sheet of [...document.styleSheets]) {
-                let rules;
-                try { rules = [...sheet.cssRules]; } catch { continue; }
+              const selectors = [];
+              const inspectRules = (rules, href) => {
                 for (const rule of rules) {
-                  if (!rule.selectorText || !rule.selectorText.includes('feature')) continue;
-                  try {
-                    if (feature.matches(rule.selectorText)) matches.push({ selector: rule.selectorText, display: rule.style?.display ?? '', href: sheet.href ?? 'inline' });
-                  } catch {}
+                  if (rule.selectorText && rule.selectorText.includes('feature')) {
+                    const item = { selector: rule.selectorText, display: rule.style?.display ?? '', href };
+                    selectors.push(item);
+                    try { if (feature.matches(rule.selectorText)) matches.push(item); } catch {}
+                  }
+                  if (rule.cssRules) inspectRules([...rule.cssRules], href);
                 }
+              };
+              for (const sheet of [...document.styleSheets]) {
+                try { inspectRules([...sheet.cssRules], sheet.href ?? 'inline'); } catch {}
               }
-              return { found: true, attributes: [...feature.attributes].map(({name,value}) => [name,value]), stylesheets: [...document.styleSheets].map(sheet => sheet.href ?? 'inline'), matches };
+              return { found: true, attributes: [...feature.attributes].map(({name,value}) => [name,value]), stylesheets: [...document.styleSheets].map(sheet => ({href:sheet.href ?? 'inline',disabled:sheet.disabled,media:sheet.media.mediaText})), selectors, matches };
             })(),
             layoutChain: (() => {
               const target = document.querySelector('.feature');
