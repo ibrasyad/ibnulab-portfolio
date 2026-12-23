@@ -102,6 +102,29 @@ try {
             },
             documentWidth: document.documentElement.scrollWidth,
             viewportWidth: document.documentElement.clientWidth,
+            layoutChain: (() => {
+              const target = document.querySelector('.feature');
+              const chain = [];
+              for (let element = target; element && chain.length < 8; element = element.parentElement) {
+                const rect = element.getBoundingClientRect();
+                const style = getComputedStyle(element);
+                chain.push({
+                  node: element.tagName.toLowerCase(),
+                  className: typeof element.className === 'string' ? element.className.slice(0, 100) : '',
+                  width: Math.round(rect.width * 10) / 10,
+                  left: Math.round(rect.left * 10) / 10,
+                  right: Math.round(rect.right * 10) / 10,
+                  display: style.display,
+                  boxSizing: style.boxSizing,
+                  minWidth: style.minWidth,
+                  widthRule: style.width,
+                  maxWidth: style.maxWidth,
+                  gridColumns: style.gridTemplateColumns,
+                  flex: style.flex,
+                });
+              }
+              return chain;
+            })(),
             overflowElements: [...document.querySelectorAll('body *')].map((element) => {
               const rect = element.getBoundingClientRect();
               const style = getComputedStyle(element);
