@@ -22,5 +22,5 @@ test('mobile overlays contain scroll chaining', () => {
 });
 
 test('main content cannot expand the page beyond its viewport as a flex child', () => {
-  assert.match(styles, /main#main-content\{[^}]*min-width:0[^}]*width:100%/);
+  assert.match(styles, /main#main-content\\{[^}]*min-width:0[^}]*width:100%/);
 });

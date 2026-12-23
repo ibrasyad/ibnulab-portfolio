@@ -102,6 +102,7 @@ try {
             },
             documentWidth: document.documentElement.scrollWidth,
             viewportWidth: document.documentElement.clientWidth,
+            featureDisplay: getComputedStyle(document.querySelector('.feature')).display,
             layoutChain: (() => {
               const target = document.querySelector('.feature');
               const chain = [];
