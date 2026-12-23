@@ -15,20 +15,6 @@ let serverOutput = '';
 server.stdout.on('data', (chunk) => { serverOutput += chunk.toString(); });
 server.stderr.on('data', (chunk) => { serverOutput += chunk.toString(); });
 
-const measureGeometry = () => {
-  const selectors = ['.about h1', '.about header > div', '.body p', '.body h2'];
-  return Object.fromEntries(selectors.map((selector) => {
-    const elements = [...document.querySelectorAll(selector)];
-    return [selector, elements.map((element) => {
-      const rect = element.getBoundingClientRect();
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      const lineTops = [...new Set([...range.getClientRects()].map((item) => Math.round(item.top * 10) / 10))];
-      return { top: Math.round(rect.top * 10) / 10, height: Math.round(rect.height * 10) / 10, lineCount: lineTops.length };
-    })];
-  }));
-};
-
 try {
   let ready = false;
   for (let attempt = 0; attempt < 60; attempt += 1) {
@@ -49,6 +35,25 @@ try {
       await page.addInitScript(() => {
         const shifts = [];
         Object.defineProperty(window, '__ibnulabFontShifts', { value: shifts });
+        Object.defineProperty(window, '__ibnulabMeasureFontGeometry', {
+          value: () => {
+            const selectors = ['.about h1', '.about header > div', '.body p', '.body h2'];
+            return Object.fromEntries(selectors.map((selector) => {
+              const elements = [...document.querySelectorAll(selector)];
+              return [selector, elements.map((element) => {
+                const rect = element.getBoundingClientRect();
+                const range = document.createRange();
+                range.selectNodeContents(element);
+                const lineTops = [...new Set([...range.getClientRects()].map((item) => Math.round(item.top * 10) / 10))];
+                return {
+                  top: Math.round(rect.top * 10) / 10,
+                  height: Math.round(rect.height * 10) / 10,
+                  lineCount: lineTops.length,
+                };
+              })];
+            }));
+          },
+        });
         try {
           new PerformanceObserver((list) => {
             for (const entry of list.getEntries()) {
@@ -75,9 +80,10 @@ try {
       await page.goto(origin + '/about/', { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(
         () => [...document.styleSheets].some((sheet) => sheet.href?.includes('fonts.googleapis.com')),
+        null,
         { timeout: 10_000 },
       );
-      await page.waitForFunction(() => document.fonts.status === 'loading', { timeout: 10_000 });
+      await page.waitForFunction(() => document.fonts.status === 'loading', null, { timeout: 10_000 });
       await page.evaluate(async () => {
         await new Promise(requestAnimationFrame);
         await new Promise(requestAnimationFrame);
@@ -101,19 +107,7 @@ try {
       const before = await page.evaluate(() => ({
         loraLoaded: document.fonts.check('400 17px "Lora"'),
         playfairLoaded: document.fonts.check('500 48px "Playfair Display"'),
-        geometry: (() => {
-  const selectors = ['.about h1', '.about header > div', '.body p', '.body h2'];
-  return Object.fromEntries(selectors.map((selector) => {
-    const elements = [...document.querySelectorAll(selector)];
-    return [selector, elements.map((element) => {
-      const rect = element.getBoundingClientRect();
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      const lineTops = [...new Set([...range.getClientRects()].map((item) => Math.round(item.top * 10) / 10))];
-      return { top: Math.round(rect.top * 10) / 10, height: Math.round(rect.height * 10) / 10, lineCount: lineTops.length };
-    })];
-  }));
-})(),
+        geometry: window.__ibnulabMeasureFontGeometry(),
       }));
       assert.equal(before.loraLoaded, false, 'Lora must still be pending when fallback geometry is captured');
       assert.equal(before.playfairLoaded, false, 'Playfair Display must still be pending when fallback geometry is captured');
@@ -128,19 +122,7 @@ try {
       const after = await page.evaluate(() => ({
         loraLoaded: document.fonts.check('400 17px "Lora"'),
         playfairLoaded: document.fonts.check('500 48px "Playfair Display"'),
-        geometry: (() => {
-  const selectors = ['.about h1', '.about header > div', '.body p', '.body h2'];
-  return Object.fromEntries(selectors.map((selector) => {
-    const elements = [...document.querySelectorAll(selector)];
-    return [selector, elements.map((element) => {
-      const rect = element.getBoundingClientRect();
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      const lineTops = [...new Set([...range.getClientRects()].map((item) => Math.round(item.top * 10) / 10))];
-      return { top: Math.round(rect.top * 10) / 10, height: Math.round(rect.height * 10) / 10, lineCount: lineTops.length };
-    })];
-  }));
-})(),
+        geometry: window.__ibnulabMeasureFontGeometry(),
         shifts: window.__ibnulabFontShifts,
       }));
       assert.equal(after.loraLoaded, true, 'Lora should finish loading in the test');
