@@ -190,6 +190,39 @@ try {
         console.log(`${engineName}: responsive routes passed at ${viewport.width}×${viewport.height}`);
       }
 
+      if (engineName === 'Chromium') {
+        const fontPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+        await fontPage.goto(origin + '/about/', { waitUntil: 'networkidle' });
+        await fontPage.evaluate(() => document.fonts.ready);
+        const protocol = await browser.newCDPSession(fontPage);
+        await protocol.send('DOM.enable');
+        await protocol.send('CSS.enable');
+        const { root } = await protocol.send('DOM.getDocument');
+        const { nodeId: bodyNodeId } = await protocol.send('DOM.querySelector', {
+          nodeId: root.nodeId,
+          selector: '.about .body p',
+        });
+        const { nodeId: headingNodeId } = await protocol.send('DOM.querySelector', {
+          nodeId: root.nodeId,
+          selector: '.about h1',
+        });
+        assert.notEqual(bodyNodeId, 0, 'Chromium: About body paragraph should exist for rendered-font inspection');
+        assert.notEqual(headingNodeId, 0, 'Chromium: About heading should exist for rendered-font inspection');
+        const { fonts: bodyFonts } = await protocol.send('CSS.getPlatformFontsForNode', { nodeId: bodyNodeId });
+        const { fonts: headingFonts } = await protocol.send('CSS.getPlatformFontsForNode', { nodeId: headingNodeId });
+        assert.ok(
+          bodyFonts.some((font) => font.familyName.toLowerCase().includes('lora') && font.isCustomFont && font.glyphCount > 0),
+          `Chromium: About body must actually render with the Lora web font after a cold navigation; rendered fonts: ${JSON.stringify(bodyFonts)}`,
+        );
+        assert.ok(
+          headingFonts.some((font) => font.familyName.toLowerCase().includes('playfair display') && font.isCustomFont && font.glyphCount > 0),
+          `Chromium: About heading must actually render with the Playfair Display web font after a cold navigation; rendered fonts: ${JSON.stringify(headingFonts)}`,
+        );
+        await protocol.detach();
+        await fontPage.close();
+        console.log('Chromium: cold-navigation Lora and Playfair Display rendering passed');
+      }
+
       const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
       await mobile.goto(origin, { waitUntil: 'networkidle' });
       const menuButton = mobile.locator('.menu-trigger');
