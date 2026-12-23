@@ -21,7 +21,7 @@ The commit-matched Cloudflare Workers preview did not expose those production ed
 
 The 30-run preview Lighthouse batch completed successfully (workflow run [51272729669](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/51272729669)). Its median mobile CLS was 0.217 on the homepage and 0.226 on About: effectively unchanged from the production baseline. The preview measurements therefore do not demonstrate a benefit from the preload experiment. Preview LCP was variable and is not treated as a comparable production regression.
 
-**Decision:** remove the ineffective Cloudflare-path font preloads. Keep the existing approved typefaces, weights, Google Fonts stylesheet, `display=swap` behavior, and font preconnects unchanged. Do not merge a speculative preload or typography change without evidence that the browser reuses the exact resource and that CLS improves.
+**Decision:** remove the ineffective Cloudflare-path font preloads. This follow-up branch tests `display=optional` as a controlled alternative to `display=swap`, because the earlier zero-CLS baseline predates the switch to `swap`. It preserves the same font families, weights, and preconnects. The experiment must be evaluated for both layout stability and whether the intended web fonts actually render on a cold visit; a lower CLS score alone is not sufficient if it leaves the page in fallback typography.
 
 ## Repeatable preview measurement
 
