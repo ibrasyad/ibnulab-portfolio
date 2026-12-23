@@ -1,6 +1,6 @@
 # Ibnulab Website Portfolio
 
-**Status:** M8 content migration complete; M9/M10 verification and acceptance remain open; implementation work has progressed through M15; M16 visual identity and media is planned. See the [active roadmap](docs/ROADMAP.md) for the distinction between shipped implementation and outstanding hands-on checks.
+**Status:** Core portfolio implementation and M20–M24 closeout work are merged. The latest main branch also includes metric-adjusted editorial font fallbacks, with repeatable preview evidence showing materially lower mobile layout shift while preserving the approved font families. Production deployment and final hands-on acceptance remain separate gates; see the [active roadmap](docs/ROADMAP.md) and [final acceptance matrix](docs/FINAL-ACCEPTANCE.md).
 
 **Framework:** Astro 7 + TypeScript  
 **Repository:** This repository contains both the project documentation and website implementation.
