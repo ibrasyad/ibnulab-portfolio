@@ -94,10 +94,14 @@ try {
           'Lora Fallback Georgia', 'Lora Fallback Times', 'Lora Fallback Noto',
           'Playfair Display Fallback Georgia', 'Playfair Display Fallback Times', 'Playfair Display Fallback Noto',
         ];
-        return Promise.all(names.map(async (family) => ({
-          family,
-          available: (await document.fonts.load(`400 16px "${family}"`)).length > 0,
-        })));
+        return Promise.all(names.map(async (family) => {
+          try {
+            const loaded = await document.fonts.load(`400 16px "${family}"`);
+            return { family, available: loaded.length > 0 };
+          } catch (error) {
+            return { family, available: false, error: error.message };
+          }
+        }));
       });
       const loraFallbacks = fallbackAvailability.filter((item) => item.family.startsWith('Lora') && item.available);
       const playfairFallbacks = fallbackAvailability.filter((item) => item.family.startsWith('Playfair') && item.available);
