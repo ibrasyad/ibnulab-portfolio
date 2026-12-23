@@ -194,7 +194,7 @@ try {
         const fontPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
         await fontPage.goto(origin + '/about/', { waitUntil: 'networkidle' });
         await fontPage.evaluate(() => document.fonts.ready);
-        const protocol = await browser.newCDPSession(fontPage);
+        const protocol = await fontPage.context().newCDPSession(fontPage);
         await protocol.send('DOM.enable');
         await protocol.send('CSS.enable');
         const { root } = await protocol.send('DOM.getDocument');
