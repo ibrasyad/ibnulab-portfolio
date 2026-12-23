@@ -33,6 +33,7 @@ test('Lora and Playfair Display use platform-specific metric-adjusted local fall
   assert.match(css, /local\("Georgia"\)/);
   assert.match(css, /local\("Times New Roman"\)/);
   assert.match(css, /local\("Noto Serif"\)/);
+  assert.match(css, /size-adjust: 113\.14%;\s+ascent-override: 88\.91%;\s+descent-override: 24\.22%;/);
 });
 
 test('metric-adjusted fallbacks retain the existing font families and do not preload edge-only URLs', async () => {
