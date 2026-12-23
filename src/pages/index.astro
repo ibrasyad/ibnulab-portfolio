@@ -30,6 +30,21 @@ const heroResponsive=heroImage?getResponsiveImageSources(heroImage.src):null;
 <section class="about" aria-labelledby="about-preview-title"><div class="about__copy"><p class="eyebrow">A little introduction</p><h2 id="about-preview-title">A little more about me.</h2><p>I’m a data analyst and tech educator. I work across analytics, automation, and learning—making data easier to use and complex ideas easier to understand. This is where I share selected projects, experiments, and lessons from that work.</p><a href="/about/">Learn more about me →</a></div></section>
 </div>
 </BaseLayout>
+
+<style is:global>
+/* Keep the featured article layout reliable in WebKit's narrow viewport engine. */
+.home a.feature{display:grid;box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center;gap:42px;padding:28px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface);color:inherit;text-decoration:none}
+.home a.feature.feature--without-image{grid-template-columns:minmax(0,1fr)}
+.home a.feature .feature-meta{color:var(--color-sage);font:600 11px var(--font-ui);text-transform:uppercase}
+.home a.feature h3{margin:0;font:500 clamp(25px,3vw,36px)/1.2 var(--font-display)}
+.home a.feature p:not(.feature-meta){color:var(--color-muted);font-size:14px;line-height:1.8}
+.home a.feature>img{display:block;box-sizing:border-box;min-width:0;max-width:100%;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
+.home a.feature:hover h3{color:var(--color-sage)}
+.home a.feature span{font:600 13px var(--font-ui)}
+@media(max-width:800px){.home a.feature{gap:24px}}
+@media(max-width:560px){.home a.feature{grid-template-columns:minmax(0,1fr);padding:18px}.home a.feature>img{grid-row:1}}
+</style>
+
 <style>
 .home{width:min(calc(100% - 64px),var(--content-width));margin:auto}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(36px,6vw,76px);padding:48px 0 62px}
@@ -66,14 +81,6 @@ const heroResponsive=heroImage?getResponsiveImageSources(heroImage.src):null;
 .section h2,.about h2{margin:0;font:500 clamp(27px,3vw,36px)/1.2 var(--font-display)}
 .section-head>a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-muted);font:12px var(--font-ui);text-decoration:none}
 .section-head>a:hover{color:var(--color-sage)}
-.feature{display:grid;box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center;gap:42px;padding:28px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface);color:inherit;text-decoration:none}
-.feature--without-image{grid-template-columns:1fr}
-.feature-meta{color:var(--color-sage);font:600 11px var(--font-ui);text-transform:uppercase}
-.feature h3{margin:0;font:500 clamp(25px,3vw,36px)/1.2 var(--font-display)}
-.feature p:not(.feature-meta){color:var(--color-muted);font-size:14px;line-height:1.8}
-.feature img{display:block;min-width:0;max-width:100%;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
-.feature:hover h3{color:var(--color-sage)}
-.feature span{font:600 13px var(--font-ui)}
 .recent{padding-top:64px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}@media(max-width:1023px){.grid{grid-template-columns:1fr}}
 .about{display:flex;align-items:center;justify-content:space-between;min-height:132px;margin-top:76px;padding:24px 30px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface)}
@@ -92,7 +99,6 @@ const heroResponsive=heroImage?getResponsiveImageSources(heroImage.src):null;
   .hero--full-visual .hero-image{grid-row:auto}
   .hero--full-visual .hero__copy{grid-row:auto}
   .hero--hide-image-mobile .hero-image{display:none}
-  .feature{gap:24px}
   .grid{grid-template-columns:1fr;gap:28px}
 }
 @media(max-width:560px){
@@ -100,8 +106,6 @@ const heroResponsive=heroImage?getResponsiveImageSources(heroImage.src):null;
   .hero h1{font-size:clamp(37px,10vw,48px)}
   .section-head{align-items:flex-start}
   .section-head>a{margin-top:18px}
-  .feature{grid-template-columns:minmax(0,1fr);padding:18px}
-  .feature img{grid-row:1}
   .grid{grid-template-columns:1fr;gap:30px}
   .recent{padding-top:48px}
   .about{min-height:0;margin-top:56px;padding:20px}
