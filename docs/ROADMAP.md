@@ -11,19 +11,19 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M10 | Post-launch review and improvement discovery | Complete — owner accepted the consolidated visual and interaction review (2026-12-15) |
 | M11 | High-impact UX and design implementation | Complete — implementation and owner acceptance confirmed (2026-12-15) |
 | M12 | Content, case studies, and portfolio refinement | Complete — published-site acceptance and public email, LinkedIn, and GitHub links confirmed |
-| M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; production baseline captured; measured mobile homepage render-delay follow-up remains under M18 |
+| M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; production baseline captured; font-related CLS regression mitigated by PR #181 in preview; production field verification remains outstanding |
 | M14 | Responsive visual refinement | Complete — owner confirmed responsive acceptance (2026-12-15) |
 | M15 | Article reading experience and content controls | Complete — production-output regression and owner article QA passed (2026-12-15) |
 | M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented; external crawler compatibility unverified |
-| M18 | Production audit and performance verification | Audit complete; baseline recorded; mobile homepage render-delay regression and Bot Fight Mode runner limitation remain documented follow-ups |
+| M18 | Production audit and performance verification | Audit complete; baseline recorded; font-related CLS mitigation merged in PR #181 with repeatable preview evidence; production field verification and Bot Fight Mode runner limitation remain documented |
 | M19 | Portfolio quality, positioning, and production-output hardening | Implementation merged through PR #167; main-branch CI passed; manual/live verification remains distinct |
 | M20 | Browser quality and release acceptance | Merged as `e26b44b298cf576de5f88a484c26193005c84107`; PR browser workflow #50277323743 passed (six viewports, mobile navigation/search journeys, and axe serious/critical checks); manual Firefox/Safari and assistive-technology review remain outstanding |
-| M21 | Performance and optimization | Merged as `1290f290f5aae3660de1d1407035279e5a45d28e`; CI run #50275897266 passed; LCP diagnostics added, while repeatable production diagnosis remains outstanding |
+| M21 | Performance and optimization | Merged as `1290f290f5aae3660de1d1407035279e5a45d28e`; CI run #50275897266 passed; LCP diagnostics added; PR #181 subsequently reduced preview mobile CLS while preserving approved typefaces |
 | M22 | Content, SEO, and completeness | Merged as `99d1678ae534cea683e8c311f74e08608c2e5259`; CI run #50276807209 passed; human project-evidence review remains outstanding |
 | M23 | Production reliability and operations | Merged as `97a220371314a9a0527c2a56907dc0353cb09249`; CI run #50276990325 passed; preview/production verification remains outstanding and no deployment is authorized |
 | M24 | Final acceptance and project closure | Merged as `7c1c9b8e781a1a1acb9902280ca2a5e8b07babf7`; final acceptance gate is documented, but project closure remains conditional on all hands-on and production evidence |
 
-**Working priority:** M18 production audit and M19 portfolio-quality implementation are recorded below. The latest production Lighthouse baseline is documented under M18. Avoid speculative performance changes; the mobile homepage's render delay is the remaining measured opportunity. M19 implementation is merged, but automated CI does not replace live-site, responsive, accessibility, or owner acceptance. The dedicated social-preview fallback is implemented; external crawler compatibility remains unverified. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
+**Working priority:** M20–M24 implementation is merged, and PR #181 adds evidence-backed font fallback stabilization. Focus next on the remaining release acceptance gaps: screen-reader review, manual Safari/Firefox visual review, project-evidence verification, social crawler compatibility, and explicitly approved production rollout/verification. Do not treat preview results as production field data. The dedicated social-preview fallback is implemented; external crawler compatibility remains unverified. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
 
 ## M8 — Content migration
 
@@ -109,7 +109,7 @@ Do not invent personal facts or publish unapproved contact details.
 
 **Status: Audit complete; follow-ups explicitly deferred.** The production Lighthouse baseline was captured in the [M18 baseline workflow](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/49736869193). Median-of-up-to-three-run scores were desktop 99–100 across the five sampled pages and mobile 87 on the homepage, 97–99 on the other four pages. The mobile homepage LCP was 2,972 ms; CLS was 0. The hero image is already high-priority/eager and approximately 81 KB. The measured deterioration was predominantly render delay rather than image transfer; Cloudflare JavaScript Detection was observed during runs and is a possible confounder, not a proven cause.
 
-No speculative hero, font, or Cloudflare-security changes were made. The preview comparison for the mobile compositing experiment was inconclusive because results regressed broadly across unrelated pages and preview font delivery differs from production; PR #162 was closed without merging.
+No speculative hero or Cloudflare-security changes were made in the original M18 audit. The preview comparison for the mobile compositing experiment was inconclusive because results regressed broadly across unrelated pages and preview font delivery differs from production; PR #162 was closed without merging. A later, separately measured font fallback fix was merged in PR #181; it retains the existing web-font families and `display=swap` behavior. Its 30-audit preview batch reduced mobile homepage CLS from 0.218 to 0.010 and About CLS from 0.254 to 0.001. These are lab results, not post-deployment field measurements.
 
 The production smoke workflow has received Cloudflare Bot Fight Mode Managed Challenges from GitHub-hosted runners. The user chose to defer solving that runner limitation. Treat blocked runner results as inconclusive; do not weaken Cloudflare protection or introduce a bypass without explicit approval.
 
@@ -160,11 +160,11 @@ PR #167 merged to main as commit `44a06acbf1a4da6410dad3059d3db037fe6b5efb`. Pos
 
 **Implementation PR:** [#173](https://github.com/ibrasyad/ibnulab-portfolio/pull/173). Adds a release-candidate preflight for Worker configuration and generated public outputs, runs it in CI, and documents preview-first deployment and rollback.
 
-**Acceptance still required:** Green CI; verify a Cloudflare preview deployment and read-only preview smoke test; record the currently active production Worker version and recovery target; verify the production target and domain in Cloudflare. Production deployment remains a separate explicit approval and is not part of this PR.
+**Acceptance still required:** Preview deployment and actual preview HTTP/security smoke have been verified by commit-matched browser acceptance. Record the currently active production Worker version and recovery target, verify the production target and domain in Cloudflare, and obtain explicit approval before any production deployment. Production deployment remains a separate explicit approval.
 
 ## M24 — Final acceptance and project closure
 
 **Merged documentation:** [PR #174](https://github.com/ibrasyad/ibnulab-portfolio/pull/174), commit `7c1c9b8e781a1a1acb9902280ca2a5e8b07babf7`. It reconciles the roadmap, implementation plan, and release guide with one final acceptance matrix.
 
-**Definition of done:** All M20–M23 automated checks pass; responsive/cross-browser and assistive-technology checks are recorded; content/evidence and SEO review pass; preview and production behavior are verified; production commit and Worker version are recorded; rollback is understood; remaining limitations are explicitly accepted. A green build or merged PR alone is not completion.
+**Definition of done:** All M20–M23 automated checks pass; responsive/cross-browser automation and owner-confirmed keyboard/reduced-motion/zoom checks are recorded; screen-reader review and remaining manual/content checks are recorded; preview behavior and security headers are verified; production deployment is explicitly approved and verified; production commit and Worker version are recorded; rollback is understood; remaining limitations are explicitly accepted. A green build or merged PR alone is not completion.
 
