@@ -20,3 +20,7 @@ test('mobile overlays contain scroll chaining', () => {
   assert.match(styles, /\.mobile-nav\{[^}]*overscroll-behavior:contain/);
   assert.match(styles, /\.search-dialog\{[^}]*overscroll-behavior:contain/);
 });
+
+test('main content cannot expand the page beyond its viewport as a flex child', () => {
+  assert.match(styles, /main#main-content\\{[^}]*min-width:0[^}]*width:100%/);
+});
