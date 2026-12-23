@@ -1,6 +1,14 @@
 name: Performance baseline
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/layouts/BaseLayout.astro'
+      - 'src/styles/global.css'
+      - 'tests/font-loading.test.mjs'
+      - 'scripts/performance-baseline-summary.mjs'
+      - '.github/workflows/performance-baseline.yml'
   workflow_dispatch:
     inputs:
       base_url:
@@ -11,6 +19,8 @@ on:
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: performance-baseline
@@ -20,7 +30,7 @@ jobs:
   lighthouse:
     name: Lighthouse mobile and desktop baseline
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,9 +40,40 @@ jobs:
         with:
           node-version: 22
 
+      - name: Wait for matching Cloudflare preview
+        if: github.event_name == 'pull_request'
+        id: preview
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const expectedSha = context.payload.pull_request.head.sha;
+            for (let attempt = 0; attempt < 36; attempt += 1) {
+              const { data: comments } = await github.rest.issues.listComments({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                per_page: 100,
+              });
+              const deployment = comments.find(({ body }) =>
+                body?.includes('Cloudflare builds and deploys previews') &&
+                body.includes(expectedSha.slice(0, 7))
+              );
+              const previewUrl = deployment?.body?.match(
+                /https:\/\/[a-z0-9-]+-ibnulab-portfolio\.ibnulab\.workers\.dev/
+              )?.[0];
+              if (previewUrl) {
+                core.setOutput('url', previewUrl);
+                core.info(`Found preview for ${expectedSha}: ${previewUrl}`);
+                return;
+              }
+              core.info(`Waiting for Cloudflare preview for ${expectedSha} (attempt ${attempt + 1}/36)`);
+              await new Promise((resolve) => setTimeout(resolve, 10_000));
+            }
+            core.setFailed(`No Cloudflare preview deployment comment matched commit ${expectedSha} after six minutes.`);
+
       - name: Validate target origin
         env:
-          BASE_URL: ${{ inputs.base_url }}
+          BASE_URL: ${{ github.event_name == 'pull_request' && steps.preview.outputs.url || inputs.base_url }}
         run: |
           node --input-type=module -e '
             const url = new URL(process.env.BASE_URL);
@@ -50,7 +91,7 @@ jobs:
 
       - name: Run Lighthouse audits
         env:
-          BASE_URL: ${{ inputs.base_url }}
+          BASE_URL: ${{ github.event_name == 'pull_request' && steps.preview.outputs.url || inputs.base_url }}
         run: |
           set -euo pipefail
           mkdir -p artifacts

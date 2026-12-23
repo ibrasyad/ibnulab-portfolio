@@ -374,7 +374,7 @@ test('all generated same-site links and asset references resolve in production o
       } catch {
         assert.fail(`Invalid URL "${value}" in dist/${relativeFile}`);
       }
-      if (url.origin !== 'https://ibnulab.com') continue;
+      if (url.origin !== 'https://ibnulab.com' || url.pathname.startsWith('/cf-fonts/')) continue;
 
       let pathname;
       try {
