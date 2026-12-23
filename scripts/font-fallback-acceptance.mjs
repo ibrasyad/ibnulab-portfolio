@@ -206,7 +206,7 @@ try {
               (sum, item) => sum + Math.abs(item.lineCount) * 100 + Math.abs(item.height) + Math.abs(item.top) * 0.25,
               0,
             );
-            if (score < best.score) best = { sizeAdjust: value, score, differences };
+            if (score < best.score) best = { currentSizeAdjust, sizeAdjust: value, score, differences };
           }
         } finally {
           paragraphs.forEach((paragraph, index) => { paragraph.style.fontFamily = originalFamilies[index]; });
