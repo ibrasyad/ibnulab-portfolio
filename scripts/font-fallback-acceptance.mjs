@@ -224,7 +224,7 @@ try {
         (item) => item.selector === '.body p' && (item.height !== 0 || item.lineCount !== 0),
       );
       const headingReflows = differences.filter(
-        (item) => item.selector.includes('h1') || item.selector.includes('h2'),
+        (item) => (item.selector.includes('h1') || item.selector.includes('h2')) && (item.height !== 0 || item.lineCount !== 0),
       );
       assert.ok(
         paragraphReflows.length <= 1 && paragraphReflows.every((item) => Math.abs(item.lineCount) <= 1 && Math.abs(item.height) <= 31.5),
