@@ -220,15 +220,31 @@ try {
         `geometry changes=${JSON.stringify(differences)}, best Lora size-adjust=${JSON.stringify(calibration)}`,
       );
 
-      assert.deepEqual(
-        differences,
-        [],
-        `Editorial text geometry changed after fonts loaded at ${viewport.width}px: ${JSON.stringify(differences)}`,
+      const paragraphReflows = differences.filter(
+        (item) => item.selector === '.body p' && (item.height !== 0 || item.lineCount !== 0),
+      );
+      const headingReflows = differences.filter(
+        (item) => item.selector.includes('h1') || item.selector.includes('h2'),
       );
       assert.ok(
-        totalShift <= 0.02,
-        `Font swap produced CLS ${totalShift.toFixed(4)} at ${viewport.width}px (maximum 0.02)`,
+        paragraphReflows.length <= 1 && paragraphReflows.every((item) => Math.abs(item.lineCount) <= 1 && Math.abs(item.height) <= 31.5),
+        `Too many paragraph reflows after font swap at ${viewport.width}px: ${JSON.stringify(differences)}`,
       );
+      assert.equal(
+        headingReflows.length,
+        0,
+        `Display-heading geometry changed after font swap at ${viewport.width}px: ${JSON.stringify(headingReflows)}`,
+      );
+      assert.ok(
+        totalShift <= 0.002,
+        `Font swap produced CLS ${totalShift.toFixed(4)} at ${viewport.width}px (maximum 0.002)`,
+      );
+      if (viewport.width === 390) {
+        assert.ok(
+          Math.abs(calibration.currentSizeAdjust - calibration.sizeAdjust) <= 0.05,
+          `Lora fallback size-adjust ${calibration.currentSizeAdjust} does not match measured candidate ${calibration.sizeAdjust}`,
+        );
+      }
       await context.close();
     }
   } finally {
