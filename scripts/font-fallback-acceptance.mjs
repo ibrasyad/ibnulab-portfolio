@@ -169,7 +169,8 @@ try {
 
         const paragraphs = [...document.querySelectorAll('.body p')];
         const originalFamilies = paragraphs.map((paragraph) => paragraph.style.fontFamily);
-        let best = { sizeAdjust: null, score: Number.POSITIVE_INFINITY, differences: [] };
+        const currentSizeAdjust = Number.parseFloat(face.style.getPropertyValue('size-adjust'));
+        let best = { currentSizeAdjust, sizeAdjust: null, score: Number.POSITIVE_INFINITY, differences: [] };
         const measure = () => paragraphs.map((element) => {
           const rect = element.getBoundingClientRect();
           const range = document.createRange();
@@ -213,7 +214,11 @@ try {
         }
         return best;
       }, loraFallbacks[0].family, after.geometry['.body p']);
-
+      console.log(
+        `Font swap ${viewport.width}px: CLS=${totalShift.toFixed(4)}, ` +
+        `fallbacks=${[...loraFallbacks, ...playfairFallbacks].map((item) => item.family).join(', ')}, ` +
+        `geometry changes=${JSON.stringify(differences)}, best Lora size-adjust=${JSON.stringify(calibration)}`,
+      );
 
       assert.deepEqual(
         differences,
