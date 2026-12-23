@@ -103,6 +103,22 @@ try {
             documentWidth: document.documentElement.scrollWidth,
             viewportWidth: document.documentElement.clientWidth,
             featureDisplay: (() => { const feature = document.querySelector('.feature'); return feature ? getComputedStyle(feature).display : null; })(),
+            featureDiagnostics: (() => {
+              const feature = document.querySelector('.feature');
+              if (!feature) return { found: false };
+              const matches = [];
+              for (const sheet of [...document.styleSheets]) {
+                let rules;
+                try { rules = [...sheet.cssRules]; } catch { continue; }
+                for (const rule of rules) {
+                  if (!rule.selectorText || !rule.selectorText.includes('feature')) continue;
+                  try {
+                    if (feature.matches(rule.selectorText)) matches.push({ selector: rule.selectorText, display: rule.style?.display ?? '', href: sheet.href ?? 'inline' });
+                  } catch {}
+                }
+              }
+              return { found: true, attributes: [...feature.attributes].map(({name,value}) => [name,value]), stylesheets: [...document.styleSheets].map(sheet => sheet.href ?? 'inline'), matches };
+            })(),
             layoutChain: (() => {
               const target = document.querySelector('.feature');
               const chain = [];
