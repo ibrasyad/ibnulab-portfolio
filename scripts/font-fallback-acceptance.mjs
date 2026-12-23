@@ -148,10 +148,54 @@ try {
         }
       }
       const totalShift = after.shifts.reduce((sum, entry) => sum + entry.value, 0);
+      const calibration = await page.evaluate((fallbackFamily) => {
+        const paragraphs = [...document.querySelectorAll('.body p')].map((element) => element.textContent.trim()).filter(Boolean);
+        const sample = paragraphs.join(' ');
+        const probe = document.createElement('span');
+        probe.textContent = sample;
+        Object.assign(probe.style, {
+          position: 'fixed',
+          left: '-10000px',
+          top: '0',
+          display: 'inline-block',
+          visibility: 'hidden',
+          whiteSpace: 'pre',
+          fontSize: '17px',
+          fontWeight: '400',
+          fontStyle: 'normal',
+          letterSpacing: 'normal',
+          lineHeight: 'normal',
+        });
+        document.body.append(probe);
+        probe.style.fontFamily = '"Lora"';
+        const webWidth = probe.getBoundingClientRect().width;
+        probe.style.fontFamily = '"' + fallbackFamily + '"';
+        const fallbackWidth = probe.getBoundingClientRect().width;
+        probe.remove();
+
+        const rules = [];
+        for (const sheet of [...document.styleSheets]) {
+          try { rules.push(...sheet.cssRules); } catch {}
+        }
+        const face = rules.find((rule) => rule.style?.fontFamily?.includes(fallbackFamily));
+        const currentSizeAdjust = Number.parseFloat(face?.style?.getPropertyValue('size-adjust') ?? '');
+        const recommendedSizeAdjust = currentSizeAdjust * webWidth / fallbackWidth;
+        return {
+          fallbackFamily,
+          currentSizeAdjust,
+          webWidth: Math.round(webWidth * 100) / 100,
+          fallbackWidth: Math.round(fallbackWidth * 100) / 100,
+          recommendedSizeAdjust: Math.round(recommendedSizeAdjust * 100) / 100,
+          ascentOverride: Math.round((10060 / recommendedSizeAdjust) * 100) / 100,
+          descentOverride: Math.round((2740 / recommendedSizeAdjust) * 100) / 100,
+        };
+      }, loraFallbacks[0].family);
       console.log(
         `Font swap ${viewport.width}px: CLS=${totalShift.toFixed(4)}, ` +
         `fallbacks=${[...loraFallbacks, ...playfairFallbacks].map((item) => item.family).join(', ')}, ` +
-        `geometry changes=${JSON.stringify(differences)}, sources=${[...new Set(after.shifts.flatMap((entry) => entry.sources))].join(', ') || 'none'}`,
+        `geometry changes=${JSON.stringify(differences)}, ` +
+        `Lora calibration=${JSON.stringify(calibration)}, ` +
+        `sources=${[...new Set(after.shifts.flatMap((entry) => entry.sources))].join(', ') || 'none'}`,
       );
 
       assert.deepEqual(
