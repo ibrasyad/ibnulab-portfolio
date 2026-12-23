@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: browser-acceptance-${{ github.workflow }}-${{ github.ref }}
@@ -34,6 +36,43 @@ jobs:
 
       - name: Build production site
         run: npm run build
+
+      - name: Wait for matching Cloudflare preview
+        if: github.event_name == 'pull_request'
+        id: preview
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const expectedSha = context.payload.pull_request.head.sha;
+            for (let attempt = 0; attempt < 36; attempt += 1) {
+              const { data: comments } = await github.rest.issues.listComments({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                per_page: 100,
+              });
+              const deployment = comments.find(({ body }) =>
+                body?.includes('Cloudflare builds and deploys previews') &&
+                body.includes(expectedSha.slice(0, 7))
+              );
+              const previewUrl = deployment?.body?.match(
+                /https:\/\/[a-z0-9-]+-ibnulab-portfolio\.ibnulab\.workers\.dev/
+              )?.[0];
+              if (previewUrl) {
+                core.setOutput('url', previewUrl);
+                core.info(`Found preview for ${expectedSha}: ${previewUrl}`);
+                return;
+              }
+              core.info(`Waiting for Cloudflare preview for ${expectedSha} (attempt ${attempt + 1}/36)`);
+              await new Promise((resolve) => setTimeout(resolve, 10_000));
+            }
+            core.setFailed(`No Cloudflare preview deployment comment matched commit ${expectedSha} after six minutes.`);
+
+      - name: Verify actual Cloudflare preview HTTP headers and routes
+        if: github.event_name == 'pull_request'
+        env:
+          PREVIEW_BASE_URL: ${{ steps.preview.outputs.url }}
+        run: node scripts/smoke-preview.mjs
 
       - name: Install pinned browser-test dependencies
         run: npm install --prefix .browser-test --no-save --package-lock=false playwright@1.56.1 @axe-core/playwright@4.10.2

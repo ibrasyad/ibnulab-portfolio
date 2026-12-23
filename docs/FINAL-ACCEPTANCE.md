@@ -1,7 +1,7 @@
 # Final acceptance and project closure
 
 **Target:** M24 — final acceptance.  
-**Current status:** All five closeout PRs (#170–#174) are merged. The automated Chromium, Firefox, and WebKit acceptance workflow passed on the defined route and viewport matrix; owner-confirmed keyboard-only, Escape/focus-return, 200% zoom, and reduced-motion checks are complete. This record remains a gate, not a claim that screen-reader and production acceptance is complete. Security-header policy, an enforced CSP, and build-time verification are included in the hardening work. Actual Cloudflare preview response verification and production rollout remain outstanding.
+**Current status:** All five closeout PRs (#170–#174) are merged. The automated Chromium, Firefox, and WebKit acceptance workflow passed on the defined route and viewport matrix; owner-confirmed keyboard-only, Escape/focus-return, 200% zoom, and reduced-motion checks are complete. This record remains a gate, not a claim that screen-reader and production acceptance is complete. Security-header policy, an enforced CSP, and build-time verification are included in the hardening work. Pull-request acceptance now verifies the actual Cloudflare preview response headers against the exact commit; production rollout remains outstanding.
 
 ## Five implementation PRs
 
@@ -37,7 +37,7 @@
 ### Production operations
 - [ ] Cloudflare preview deployment verified without touching the production domain.
 - [ ] Preview HTTP smoke test passes, or any Bot Fight Mode runner challenge is recorded as inconclusive and browser-verified separately.
-- [ ] Actual preview Worker security response headers, including CSP, are verified on HTML and static assets using the expanded preview smoke test.
+- [x] Actual preview Worker security response headers, including CSP, are verified on HTML and static assets by the commit-matched preview smoke test.
 - [ ] Production Worker name/domain/active version and target commit recorded.
 - [ ] Production routes, discovery files, canonical origin, and true HTTP 404 verified after an explicitly approved deployment.
 - [ ] Last-known-good Worker version and rollback procedure recorded.
