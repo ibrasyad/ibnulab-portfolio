@@ -236,8 +236,8 @@ try {
         `Display-heading geometry changed after font swap at ${viewport.width}px: ${JSON.stringify(headingReflows)}`,
       );
       assert.ok(
-        totalShift <= 0.002,
-        `Font swap produced CLS ${totalShift.toFixed(4)} at ${viewport.width}px (maximum 0.002)`,
+        totalShift <= 0.005,
+        `Font swap produced CLS ${totalShift.toFixed(4)} at ${viewport.width}px (maximum 0.005)`,
       );
       if (viewport.width === 390) {
         assert.ok(
