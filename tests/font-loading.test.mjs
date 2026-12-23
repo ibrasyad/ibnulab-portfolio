@@ -15,8 +15,11 @@ test('editorial font loading keeps the approved Google Fonts families and option
   assert.match(layout, /rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin/);
 });
 
-test('editorial fonts are not preloaded from Cloudflare-only edge paths', async () => {
+test('critical font preloads reuse the exact Google Fonts resources and CORS mode', async () => {
   const layout = await readFile(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
 
-  assert.doesNotMatch(layout, /rel="preload"[^>]+\/cf-fonts\//);
+  assert.match(layout, /rel="preload" as="font" type="font\/woff2" href="https:\/\/fonts\.gstatic\.com\/s\/lora\/v37\/0QIvMX1D_JOuMwr7I_FMl_E\.woff2" crossorigin/);
+  assert.match(layout, /rel="preload" as="font" type="font\/woff2" href="https:\/\/fonts\.gstatic\.com\/s\/playfairdisplay\/v40\/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ\.woff2" crossorigin/);
+  assert.match(layout, /currentPath === '\/' && <link rel="preload" as="font"[^>]+dancingscript\/v29\/If2RXTr6YS-zF4S-kcSWSVi_szLgiuEHiC4W\.woff2" crossorigin/);
+  assert.doesNotMatch(layout, /\/cf-fonts\//);
 });
