@@ -38,9 +38,9 @@ async function expectStatus(path, expectedStatus = 200, verifyHeaders = false) {
 const pages = [
   '/',
   '/writing/',
-  '/writing/learning-in-public/',
+  '/writing/2025-10-06-welcome-to-my-world/',
   '/writing/2025-11-20-gold-price-tracker/',
-  '/writing/quiet-project/',
+  '/writing/2025-10-06-comment-system-in-static-website-like-hugo/',
   '/about/',
   '/contact/',
 ];
