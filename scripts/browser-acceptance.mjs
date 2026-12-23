@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createRequire } from 'node:module';
+import { CONTENT_SECURITY_POLICY } from './security-headers.mjs';
 
 const require = createRequire(new URL('../.browser-test/package.json', import.meta.url));
 const { chromium, firefox, webkit } = require('playwright');
@@ -9,6 +10,13 @@ const axeModule = require('@axe-core/playwright');
 const AxeBuilder = axeModule.default ?? axeModule;
 
 const origin = 'http://127.0.0.1:4321';
+// The local preview is HTTP. Exclude upgrade-insecure-requests here so WebKit
+// does not rewrite same-origin CSS and scripts to an unavailable HTTPS endpoint.
+// The HTTPS preview smoke test still verifies the complete production policy.
+const browserContentSecurityPolicy = CONTENT_SECURITY_POLICY
+  .split(';')
+  .filter((directive) => directive.trim() !== 'upgrade-insecure-requests')
+  .join(';');
 const engines = [
   ['Chromium', chromium],
   ['Firefox', firefox],
@@ -23,6 +31,7 @@ const viewports = [
   { width: 1440, height: 1000 },
 ];
 const routes = ['/', '/writing/', '/about/', '/contact/'];
+const embeddedRoute = '/writing/2025-11-20-gold-price-tracker/';
 
 const server = spawn('node_modules/.bin/astro', ['preview', '--host', '127.0.0.1'], {
   stdio: ['ignore', 'pipe', 'pipe'],
@@ -49,7 +58,21 @@ try {
     try {
       for (const viewport of viewports) {
         const page = await browser.newPage({ viewport });
+        await page.route('**/*', async (route) => {
+          const request = route.request();
+          if (request.resourceType() !== 'document' || !request.url().startsWith(origin)) return route.continue();
+          const response = await route.fetch();
+          await route.fulfill({
+            response,
+            headers: { ...response.headers(), 'content-security-policy': browserContentSecurityPolicy },
+          });
+        });
         await page.addInitScript(() => {
+          const violations = [];
+          Object.defineProperty(window, '__ibnulabCspViolations', { value: violations });
+          document.addEventListener('securitypolicyviolation', (event) => {
+            violations.push({ directive: event.violatedDirective, blockedURI: event.blockedURI, disposition: event.disposition });
+          });
           const shifts = [];
           Object.defineProperty(window, '__ibnulabLayoutShifts', { value: shifts });
           try {
@@ -65,7 +88,8 @@ try {
             observer.observe({ type: 'layout-shift', buffered: true });
           } catch {}
         });
-        for (const route of routes) {
+        const viewportRoutes = viewport.width === 1440 ? [...routes, embeddedRoute] : routes;
+        for (const route of viewportRoutes) {
           await page.evaluate(() => window.__ibnulabLayoutShifts?.splice(0)).catch(() => {});
           const response = await page.goto(origin + route, { waitUntil: 'networkidle' });
           assert.equal(response?.status(), 200, `${engineName}: ${route} should return HTTP 200 at ${viewport.width}px`);
@@ -76,6 +100,8 @@ try {
             await new Promise(requestAnimationFrame);
           });
           const dimensions = await page.evaluate(() => ({
+            cspViolations: window.__ibnulabCspViolations,
+            inlineScripts: [...document.scripts].filter((script) => !script.src).map((script) => ({ type: script.type || 'classic', content: script.textContent.trim().slice(0, 240) })),
             layoutShift: {
               total: window.__ibnulabLayoutShifts.reduce((sum, entry) => sum + entry.value, 0),
               sources: [...new Set(window.__ibnulabLayoutShifts.flatMap((entry) => entry.sources))].slice(0, 8),
@@ -83,9 +109,69 @@ try {
             },
             documentWidth: document.documentElement.scrollWidth,
             viewportWidth: document.documentElement.clientWidth,
+            featureDisplay: (() => { const feature = document.querySelector('.feature'); return feature ? getComputedStyle(feature).display : null; })(),
+            featureDiagnostics: (() => {
+              const feature = document.querySelector('.feature');
+              if (!feature) return { found: false };
+              const matches = [];
+              const selectors = [];
+              const inspectRules = (rules, href) => {
+                for (const rule of rules) {
+                  if (rule.selectorText && rule.selectorText.includes('feature')) {
+                    const item = { selector: rule.selectorText, display: rule.style?.display ?? '', href };
+                    selectors.push(item);
+                    try { if (feature.matches(rule.selectorText)) matches.push(item); } catch {}
+                  }
+                  if (rule.cssRules) inspectRules([...rule.cssRules], href);
+                }
+              };
+              for (const sheet of [...document.styleSheets]) {
+                try { inspectRules([...sheet.cssRules], sheet.href ?? 'inline'); } catch {}
+              }
+              return { found: true, attributes: [...feature.attributes].map(({name,value}) => [name,value]), stylesheets: [...document.styleSheets].map(sheet => ({href:sheet.href ?? 'inline',disabled:sheet.disabled,media:sheet.media.mediaText})), selectors, matches };
+            })(),
+            layoutChain: (() => {
+              const target = document.querySelector('.feature');
+              const chain = [];
+              for (let element = target; element && chain.length < 8; element = element.parentElement) {
+                const rect = element.getBoundingClientRect();
+                const style = getComputedStyle(element);
+                chain.push({
+                  node: element.tagName.toLowerCase(),
+                  className: typeof element.className === 'string' ? element.className.slice(0, 100) : '',
+                  width: Math.round(rect.width * 10) / 10,
+                  left: Math.round(rect.left * 10) / 10,
+                  right: Math.round(rect.right * 10) / 10,
+                  display: style.display,
+                  boxSizing: style.boxSizing,
+                  minWidth: style.minWidth,
+                  widthRule: style.width,
+                  maxWidth: style.maxWidth,
+                  gridColumns: style.gridTemplateColumns,
+                  flex: style.flex,
+                });
+              }
+              return chain;
+            })(),
+            overflowElements: [...document.querySelectorAll('body *')].map((element) => {
+              const rect = element.getBoundingClientRect();
+              const style = getComputedStyle(element);
+              return {
+                tag: element.tagName.toLowerCase(),
+                className: typeof element.className === 'string' ? element.className.slice(0, 100) : '',
+                id: element.id,
+                left: Math.round(rect.left * 10) / 10,
+                right: Math.round(rect.right * 10) / 10,
+                width: Math.round(rect.width * 10) / 10,
+                position: style.position,
+                overflowX: style.overflowX,
+              };
+            }).filter((element) => element.right > document.documentElement.clientWidth + 1 || element.left < -1)
+              .sort((a, b) => b.right - a.right).slice(0, 12),
             mainCount: document.querySelectorAll('main').length,
             headingCount: document.querySelectorAll('h1').length,
           }));
+          assert.deepEqual(dimensions.cspViolations, [], `${engineName}: ${route} violated the enforced CSP; inline scripts: ${JSON.stringify(dimensions.inlineScripts)}`);
           assert.equal(dimensions.mainCount, 1, `${engineName}: ${route} should expose exactly one main landmark`);
           assert.ok(dimensions.headingCount >= 1, `${engineName}: ${route} should expose a primary heading`);
           if (dimensions.layoutShift.total > 0.001) {

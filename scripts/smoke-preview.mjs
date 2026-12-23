@@ -38,8 +38,9 @@ async function expectStatus(path, expectedStatus = 200, verifyHeaders = false) {
 const pages = [
   '/',
   '/writing/',
-  '/writing/learning-in-public/',
-  '/writing/quiet-project/',
+  '/writing/2025-10-06-welcome-to-my-world/',
+  '/writing/2025-11-20-gold-price-tracker/',
+  '/writing/2025-10-06-comment-system-in-static-website-like-hugo/',
   '/about/',
   '/contact/',
 ];
@@ -80,4 +81,4 @@ for (const [name, body] of [
 
 await expectStatus('/__ibnulab_preview_smoke_missing_route__', 404);
 
-console.log('All preview HTTP smoke checks passed, including the full security-header policy on HTML and a static asset.');
+console.log('All preview HTTP smoke checks passed, including the enforced CSP and full security-header policy on HTML and a static asset.');
