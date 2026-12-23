@@ -16,14 +16,14 @@
 ## Final acceptance matrix
 
 ### Automated checks
-- [ ] Main CI passes: source tests, build, production-output tests, and release preflight.
+- [x] Main CI passes: source tests, build, production-output tests, and release preflight.
 - [x] Cross-browser acceptance passes on Chromium, Firefox, and WebKit for all defined routes and viewports.
-- [ ] No unresolved critical/serious axe findings remain.
-- [ ] Performance summary tests pass and empty/challenged measurement runs fail.
-- [ ] Lighthouse measurements are repeatable and based on the intended page, not an interstitial.
-- [ ] Published-content metadata and route contracts pass.
-- [ ] Security-header and CSP policy tests pass; the Cloudflare `_headers` file is present in the production build.
-- [ ] Enforced CSP passes Chromium, Firefox, and WebKit route checks, including the embedded Looker Studio dashboard.
+- [x] No unresolved critical/serious axe findings remain in the defined automated route/viewport matrix.
+- [x] Performance summary tests pass and empty/challenged measurement runs fail.
+- [x] Lighthouse preview measurements are repeatable and based on the intended pages; the 30-audit font-fallback batch passed.
+- [x] Published-content metadata and route contracts pass automated production-output checks.
+- [x] Security-header and enforced CSP policy tests pass; the Cloudflare `_headers` file is present in the production build.
+- [x] Enforced CSP passes Chromium, Firefox, and WebKit preview route checks, including the embedded Looker Studio dashboard.
 
 ### Hands-on checks
 - [ ] Firefox and Safari/WebKit responsive review recorded.
@@ -35,8 +35,8 @@
 - [ ] Social crawler preview verified where external crawler access is available.
 
 ### Production operations
-- [ ] Cloudflare preview deployment verified without touching the production domain.
-- [ ] Preview HTTP smoke test passes, or any Bot Fight Mode runner challenge is recorded as inconclusive and browser-verified separately.
+- [x] Cloudflare preview deployment verified without touching the production domain.
+- [x] Commit-matched preview HTTP smoke test passes; Bot Fight Mode limitations remain separately documented.
 - [x] Actual preview Worker security response headers, including CSP, are verified on HTML and static assets by the commit-matched preview smoke test.
 - [ ] Production Worker name/domain/active version and target commit recorded.
 - [ ] Production routes, discovery files, canonical origin, and true HTTP 404 verified after an explicitly approved deployment.
