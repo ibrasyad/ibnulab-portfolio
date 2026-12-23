@@ -12,7 +12,7 @@ The stylesheet now defines separate local fallback faces for Georgia, Times New 
 
 The font stacks try the adjusted local faces before the existing Georgia and generic serif fallbacks. If a named local font is not installed, the browser skips that local source and proceeds to the next candidate. The primary Google Fonts stylesheet, families, weights, preconnects, and `display=swap` behavior are unchanged.
 
-The metric values are initial measured pairings from the Lora and Playfair Display fallback references linked below. They are candidates, not a guarantee of zero shift on every platform. The delayed-font browser acceptance test and the commit-matched Lighthouse workflow are the release evidence.
+The Georgia and Noto Serif values are measured fallback pairings from the references linked below. The CI runner resolves the Times New Roman local alias to its installed Times-compatible face; its Lora metrics were calibrated against the rendered About-page paragraphs in Chromium. That calibration changed the Times fallback from 115.20% to 110.59% size-adjust, with ascent/descent overrides recomputed from the Lora font metrics. These values remain platform- and content-sensitive candidates, not a guarantee of zero shift everywhere. The delayed-font browser acceptance test and commit-matched Lighthouse workflow are the release evidence.
 
 ## Measurement and acceptance
 
