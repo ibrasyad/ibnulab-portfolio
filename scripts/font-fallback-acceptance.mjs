@@ -148,7 +148,7 @@ try {
         }
       }
       const totalShift = after.shifts.reduce((sum, entry) => sum + entry.value, 0);
-      const calibration = await page.evaluate(async (fallbackFamily, targetParagraphs) => {
+      const calibration = await page.evaluate(async ({ fallbackFamily, targetParagraphs }) => {
         const rules = [];
         for (const sheet of [...document.styleSheets]) {
           try { rules.push(...sheet.cssRules); } catch {}
@@ -213,7 +213,7 @@ try {
           style.remove();
         }
         return best;
-      }, loraFallbacks[0].family, after.geometry['.body p']);
+      }, { fallbackFamily: loraFallbacks[0].family, targetParagraphs: after.geometry['.body p'] });
       console.log(
         `Font swap ${viewport.width}px: CLS=${totalShift.toFixed(4)}, ` +
         `fallbacks=${[...loraFallbacks, ...playfairFallbacks].map((item) => item.family).join(', ')}, ` +
