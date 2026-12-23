@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-test('editorial font loading keeps the approved Google Fonts families and display behavior', async () => {
+test('editorial font loading keeps the approved Google Fonts families and optional display experiment', async () => {
   const layout = await readFile(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
   const fontStylesheet = layout.match(/href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)"/)?.[1];
 
@@ -10,7 +10,7 @@ test('editorial font loading keeps the approved Google Fonts families and displa
   assert.match(fontStylesheet, /family=Dancing\+Script/);
   assert.match(fontStylesheet, /family=Lora/);
   assert.match(fontStylesheet, /family=Playfair\+Display/);
-  assert.match(fontStylesheet, /[&]display=swap(?:&|$)/);
+  assert.match(fontStylesheet, /[&]display=optional(?:&|$)/);
   assert.match(layout, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/);
   assert.match(layout, /rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin/);
 });
