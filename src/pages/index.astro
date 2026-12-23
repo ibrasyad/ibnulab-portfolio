@@ -66,7 +66,7 @@ const heroResponsive=heroImage?getResponsiveImageSources(heroImage.src):null;
 .section h2,.about h2{margin:0;font:500 clamp(27px,3vw,36px)/1.2 var(--font-display)}
 .section-head>a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-muted);font:12px var(--font-ui);text-decoration:none}
 .section-head>a:hover{color:var(--color-sage)}
-.feature{display:grid;min-width:0;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center;gap:42px;padding:28px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface);color:inherit;text-decoration:none}
+.feature{display:grid;box-sizing:border-box;width:100%;min-width:0;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center;gap:42px;padding:28px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface);color:inherit;text-decoration:none}
 .feature--without-image{grid-template-columns:1fr}
 .feature-meta{color:var(--color-sage);font:600 11px var(--font-ui);text-transform:uppercase}
 .feature h3{margin:0;font:500 clamp(25px,3vw,36px)/1.2 var(--font-display)}
