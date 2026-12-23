@@ -10,6 +10,13 @@ const axeModule = require('@axe-core/playwright');
 const AxeBuilder = axeModule.default ?? axeModule;
 
 const origin = 'http://127.0.0.1:4321';
+// The local preview is HTTP. Exclude upgrade-insecure-requests here so WebKit
+// does not rewrite same-origin CSS and scripts to an unavailable HTTPS endpoint.
+// The HTTPS preview smoke test still verifies the complete production policy.
+const browserContentSecurityPolicy = CONTENT_SECURITY_POLICY
+  .split(';')
+  .filter((directive) => directive.trim() !== 'upgrade-insecure-requests')
+  .join(';');
 const engines = [
   ['Chromium', chromium],
   ['Firefox', firefox],
@@ -57,7 +64,7 @@ try {
           const response = await route.fetch();
           await route.fulfill({
             response,
-            headers: { ...response.headers(), 'content-security-policy': CONTENT_SECURITY_POLICY },
+            headers: { ...response.headers(), 'content-security-policy': browserContentSecurityPolicy },
           });
         });
         await page.addInitScript(() => {
