@@ -148,55 +148,72 @@ try {
         }
       }
       const totalShift = after.shifts.reduce((sum, entry) => sum + entry.value, 0);
-      const calibration = await page.evaluate((fallbackFamily) => {
-        const paragraphs = [...document.querySelectorAll('.body p')].map((element) => element.textContent.trim()).filter(Boolean);
-        const sample = paragraphs.join(' ');
-        const probe = document.createElement('span');
-        probe.textContent = sample;
-        Object.assign(probe.style, {
-          position: 'fixed',
-          left: '-10000px',
-          top: '0',
-          display: 'inline-block',
-          visibility: 'hidden',
-          whiteSpace: 'pre',
-          fontSize: '17px',
-          fontWeight: '400',
-          fontStyle: 'normal',
-          letterSpacing: 'normal',
-          lineHeight: 'normal',
-        });
-        document.body.append(probe);
-        probe.style.fontFamily = '"Lora"';
-        const webWidth = probe.getBoundingClientRect().width;
-        probe.style.fontFamily = '"' + fallbackFamily + '"';
-        const fallbackWidth = probe.getBoundingClientRect().width;
-        probe.remove();
-
+      const calibration = await page.evaluate(async (fallbackFamily, targetParagraphs) => {
         const rules = [];
         for (const sheet of [...document.styleSheets]) {
           try { rules.push(...sheet.cssRules); } catch {}
         }
         const face = rules.find((rule) => rule.style?.fontFamily?.includes(fallbackFamily));
-        const currentSizeAdjust = Number.parseFloat(face?.style?.getPropertyValue('size-adjust') ?? '');
-        const recommendedSizeAdjust = currentSizeAdjust * webWidth / fallbackWidth;
-        return {
-          fallbackFamily,
-          currentSizeAdjust,
-          webWidth: Math.round(webWidth * 100) / 100,
-          fallbackWidth: Math.round(fallbackWidth * 100) / 100,
-          recommendedSizeAdjust: Math.round(recommendedSizeAdjust * 100) / 100,
-          ascentOverride: Math.round((10060 / recommendedSizeAdjust) * 100) / 100,
-          descentOverride: Math.round((2740 / recommendedSizeAdjust) * 100) / 100,
-        };
-      }, loraFallbacks[0].family);
-      console.log(
-        `Font swap ${viewport.width}px: CLS=${totalShift.toFixed(4)}, ` +
-        `fallbacks=${[...loraFallbacks, ...playfairFallbacks].map((item) => item.family).join(', ')}, ` +
-        `geometry changes=${JSON.stringify(differences)}, ` +
-        `Lora calibration=${JSON.stringify(calibration)}, ` +
-        `sources=${[...new Set(after.shifts.flatMap((entry) => entry.sources))].join(', ') || 'none'}`,
-      );
+        const source = face?.style?.getPropertyValue('src');
+        if (!source) return { error: 'Could not read the local fallback source' };
+
+        const candidates = Array.from({ length: 51 }, (_, index) => 113 + index * 0.05);
+        const style = document.createElement('style');
+        style.textContent = candidates.map((value) => {
+          const name = `Lora Candidate ${value.toFixed(2)}`;
+          const ascent = (10060 / value).toFixed(4);
+          const descent = (2740 / value).toFixed(4);
+          return `@font-face { font-family: "${name}"; src: ${source}; font-style: normal; font-weight: 400; size-adjust: ${value.toFixed(2)}%; ascent-override: ${ascent}%; descent-override: ${descent}%; line-gap-override: 0%; }`;
+        }).join('\n');
+        document.head.append(style);
+
+        const paragraphs = [...document.querySelectorAll('.body p')];
+        const originalFamilies = paragraphs.map((paragraph) => paragraph.style.fontFamily);
+        let best = { sizeAdjust: null, score: Number.POSITIVE_INFINITY, differences: [] };
+        const measure = () => paragraphs.map((element) => {
+          const rect = element.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const lineTops = [...new Set([...range.getClientRects()].map((item) => Math.round(item.top * 10) / 10))];
+          return {
+            top: Math.round(rect.top * 10) / 10,
+            height: Math.round(rect.height * 10) / 10,
+            lineCount: lineTops.length,
+          };
+        });
+
+        try {
+          for (const value of candidates) {
+            const name = `Lora Candidate ${value.toFixed(2)}`;
+            await document.fonts.load(`400 16px "${name}"`);
+            paragraphs.forEach((paragraph) => { paragraph.style.fontFamily = `"${name}"`; });
+            await new Promise(requestAnimationFrame);
+            await new Promise(requestAnimationFrame);
+            const measured = measure();
+            const differences = measured.flatMap((item, index) => {
+              const target = targetParagraphs[index];
+              if (!target) return [];
+              const delta = {
+                index,
+                top: Math.round((item.top - target.top) * 10) / 10,
+                height: Math.round((item.height - target.height) * 10) / 10,
+                lineCount: item.lineCount - target.lineCount,
+              };
+              return Math.abs(delta.top) > 1 || Math.abs(delta.height) > 1 || delta.lineCount !== 0 ? [delta] : [];
+            });
+            const score = differences.reduce(
+              (sum, item) => sum + Math.abs(item.lineCount) * 100 + Math.abs(item.height) + Math.abs(item.top) * 0.25,
+              0,
+            );
+            if (score < best.score) best = { sizeAdjust: value, score, differences };
+          }
+        } finally {
+          paragraphs.forEach((paragraph, index) => { paragraph.style.fontFamily = originalFamilies[index]; });
+          style.remove();
+        }
+        return best;
+      }, loraFallbacks[0].family, after.geometry['.body p']);
+
 
       assert.deepEqual(
         differences,
