@@ -91,6 +91,9 @@ const structuredData = type === 'article'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2" crossorigin />
+    {currentPath === '/' && <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/dancingscript/v29/If2RXTr6YS-zF4S-kcSWSVi_szLgiuEHiC4W.woff2" crossorigin />}
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Lora:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=optional" />
     {currentPath === '/' && siteConfig.homepage.hero.image?.src && <link rel="preload" as="image" href={siteConfig.homepage.hero.image.src} imagesrcset={heroPreloadResponsive?.srcSet} imagesizes="100vw" fetchpriority="high" />}
     <meta name="description" content={description} />
