@@ -22,6 +22,26 @@ The Lighthouse workflow independently measures five representative routes, mobil
 
 These are Lighthouse lab measurements, not CrUX field data. TBT is not INP.
 
+## Final preview evidence
+
+The final commit-matched preview run [51289994619](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/51289994619) completed all 30 Lighthouse audits (five routes, mobile and desktop, three samples each). Its median CLS results were:
+
+| Route | Desktop CLS | Mobile CLS |
+|---|---:|---:|
+| Homepage | 0.000 | 0.010 |
+| About | 0.011 | 0.001 |
+| Writing | 0.000 | 0.000 |
+| Passenger analysis | 0.000 | 0.000 |
+| Gold Tracker | 0.011 | 0.001 |
+
+Compared with the no-fallback preview baseline [51276621925](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/51276621925), mobile homepage CLS moved from 0.218 to 0.010 and About from 0.254 to 0.001. The smaller shifts on the writing and article routes also fell to zero or 0.001 at the report's three-decimal precision.
+
+The same preview batch recorded mobile LCP medians of 3,253 ms on the homepage and 2,650 ms on About, compared with 3,069 ms and 2,583 ms in the prior preview batch. The other three mobile routes were effectively unchanged or faster. Desktop LCP improved on all five routes. The prior mobile sample ranges were broad (1,752–3,194 ms on home and 1,660–2,730 ms on About), so the 67–184 ms median differences are not treated as conclusive regressions. The homepage LCP candidate remained the hero image; the About candidate remained body text.
+
+The separate delayed-font acceptance run [51289994738](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/51289994738) passed at 390px (CLS 0.0015) and 1440px (CLS 0.0159). Chromium, Firefox, WebKit, and the actual Cloudflare preview HTTP/security smoke checks passed in that workflow.
+
+These are lab measurements from Cloudflare preview deployments, not CrUX field data. The raw Lighthouse JSON and summary are retained in the [30-day workflow artifact](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/51289994619).
+
 ## References
 
 - [Chrome for Developers: Improved font fallbacks](https://developer.chrome.com/blog/font-fallbacks) explains `size-adjust` and the font metric override descriptors.
