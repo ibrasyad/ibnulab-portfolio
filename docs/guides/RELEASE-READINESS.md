@@ -56,7 +56,7 @@ The GitHub CI workflow intentionally does not deploy. Deployment remains an expl
 
 After the preview Worker is deployed, open **Actions → Preview HTTP smoke test → Run workflow** in GitHub. Keep the default `workers.dev` preview URL (or enter another Cloudflare preview URL) and start the workflow. It performs read-only GET requests; it does not deploy, publish, or change Worker settings.
 
-The check verifies the main public routes, representative writing posts, discovery endpoints, production canonical origin, draft exclusion from discovery output, and the HTTP 404 response for a missing route. The production-output CI suite additionally verifies every published post appears in the generated archive pages, search index, RSS, and sitemap.
+The check verifies the main public routes, representative writing posts, discovery endpoints, production canonical origin, draft exclusion from discovery output, and the HTTP 404 response for a missing route. The browser-acceptance workflow also requests representative pages and their social images using Facebook, X, LinkedIn, and Slack crawler user agents; it verifies Open Graph/Twitter metadata, canonical production URLs, image response status, and image content type. This is an HTTP compatibility smoke test, not proof that a third-party sharing debugger or live platform preview renders the card correctly. The production-output CI suite additionally verifies every published post appears in the generated archive pages, search index, RSS, and sitemap.
 
 ### Run the production smoke test
 
