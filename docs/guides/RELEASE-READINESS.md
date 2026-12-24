@@ -1,6 +1,6 @@
 # Release readiness and deployment
 
-**Status:** M9 content verification and M10 hands-on acceptance were recorded complete by the owner on 2026-12-15. Implementation has since progressed through M24. PRs #170–#174 are merged; the automated Chromium acceptance workflow passed, while hands-on cross-browser, assistive-technology, preview, and production checks remain outstanding; see the [active roadmap](../ROADMAP.md) for milestone-by-milestone status. M19's latest main-branch CI passed, but CI is not a deployment and does not substitute for live browser, responsive, accessibility, or social-crawler verification. This guide is the operational reference for preview, production deployment, browser/accessibility, and recovery checks; it is not the active milestone roadmap.
+**Status:** M9–M16 owner-accepted implementation and M20–M24 closeout implementation are recorded in the [active roadmap](../ROADMAP.md). PR #181 adds metric-adjusted local fallbacks while retaining the approved Lora, Playfair Display, Dancing Script, and `display=swap` behavior. Its commit-matched preview passed CI, delayed-font browser acceptance, Chromium/Firefox/WebKit checks, actual preview HTTP/security smoke, and 30 Lighthouse audits. The production Worker has not been deployed as part of this work. Remaining release gates include screen-reader review, manual Safari/Firefox visual review, project-evidence review, social crawler verification, production deployment approval, and production verification. This guide is the operational reference for preview, production deployment, browser/accessibility, and recovery checks; it is not the active milestone roadmap.
 
 **Current production:** [ibnulab.com](https://ibnulab.com/) is served by the `ibnulab-portfolio` Worker from the `ibrasyad/ibnulab-portfolio` repository. Shirone is retired. Ibnulab Studio is optional and publishes content to Portfolio; it is not part of the website's runtime or build.
 
@@ -26,7 +26,7 @@ The CI workflow runs these commands in this order. The release preflight verifie
 
 Cloudflare Workers Static Assets reads the `public/_headers` file from the generated asset directory. The current policy applies to all static routes and includes HSTS (one year, without `includeSubDomains`), MIME-sniffing protection, clickjacking protection, a restrictive Permissions-Policy, Referrer-Policy, Cross-Origin-Opener-Policy, and legacy cross-domain policy denial.
 
-CSP is deliberately not enforced yet: the site has inline scripts/styles, Google Fonts, Cloudflare font delivery, and third-party embeds. A CSP must be designed from an explicit resource inventory and tested in a preview before enforcement. Build tests prove the policy is packaged, not that Cloudflare is serving it; inspect actual preview response headers before production rollout.
+The Content-Security-Policy is enforced through `public/_headers`. It restricts scripts to same-origin (`script-src 'self'`, with inline script attributes denied), allows the required Google Fonts stylesheet/font origins, permits the documented Looker Studio frame origins, and blocks plugins/objects. `style-src 'unsafe-inline'` remains because the current Astro output uses inline styles; this is not an inline-script exception. `upgrade-insecure-requests` is enabled. The policy is covered by source/build tests and actual commit-matched Cloudflare preview response checks. Do not broaden directives without a demonstrated resource requirement. Production response headers have not yet been independently verified after an approved production rollout.
 
 ## Cloudflare Workers deployment
 
@@ -48,7 +48,7 @@ A preview deployment should be verified first. The deployment check should cover
 - `/robots.txt`, `/sitemap.xml`, `/rss.xml`, and `/search-index.json` return successful responses with appropriate content.
 - Canonical URLs point to the intended production origin, not a preview hostname.
 - Draft and future-dated posts are absent from all public discovery outputs.
-- Security headers are present on the homepage, representative HTML routes, and static assets with the intended values; no unvalidated CSP is enforced.
+- Security headers, including the enforced CSP, are present on the homepage, representative HTML routes, and static assets with the intended values in commit-matched preview verification.
 
 The GitHub CI workflow intentionally does not deploy. Deployment remains an explicit operation so a branch build cannot unexpectedly replace a live Worker or custom domain.
 
@@ -67,8 +67,8 @@ The check compares the live search index with every Writing archive page, verifi
 ## Current audit evidence and known limitations
 
 - Main-branch CI for PR #167 passed: [workflow run #50243259723](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/50243259723). It includes build and generated-output assertions for document language, a single main landmark, headings, unique IDs, and local responsive-image asset references.
-- The M18 production Lighthouse baseline is [workflow run #49736869193](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/49736869193). Desktop scores were 99–100 across the sampled pages; mobile homepage scored 87, while the other sampled mobile pages scored 97–99. The mobile homepage render-delay regression remains a measured follow-up, not a license for speculative changes.
-- The M18 preview compositing experiment was closed without merging because its Lighthouse comparison was inconclusive.
+- The M18 production Lighthouse baseline is [workflow run #49736869193](https://github.com/ibrasyad/ibnulab-portfolio/actions/runs/49736869193). Its font-related CLS regression was subsequently addressed in PR #181 with metric-adjusted local fallbacks. The 30-audit preview batch recorded mobile CLS medians of 0.010 on the homepage and 0.001 on About, down from 0.218 and 0.254. These are preview Lighthouse lab results, not CrUX field data; production field performance has not yet been measured after rollout.
+- The M18 preview compositing experiment was closed without merging because its Lighthouse comparison was inconclusive. The later, separate font-fallback change in PR #181 passed repeatable preview and delayed-font acceptance and is now merged.
 - GitHub Actions CI intentionally does not deploy. A successful CI run does not establish that the latest commit is serving on `ibnulab.com`.
 - Cloudflare Bot Fight Mode has challenged hosted smoke-test requests. Do not change Cloudflare security settings or add a bypass as part of routine verification.
 
