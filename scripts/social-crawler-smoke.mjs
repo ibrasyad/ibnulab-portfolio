@@ -22,13 +22,14 @@ const crawlers = [
   ['Slack', 'Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)'],
 ];
 
+function readAttribute(tag, name) {
+  return tag.match(new RegExp(String.raw\`\b\${name}=(?:"([^"]*)"|'([^']*)')\`, 'i'))?.slice(1).find(Boolean) ?? null;
+}
+
 function meta(html, key, attribute = 'property') {
   const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => tag);
-  const tag = tags.find((value) => {
-    const name = value.match(new RegExp('\\b' + attribute + '=["\\']([^"\\']+)["\\']', 'i'))?.[1];
-    return name === key;
-  });
-  return tag?.match(/\bcontent=["\\']([^"\\']+)["\\']/i)?.[1] ?? null;
+  const tag = tags.find((value) => readAttribute(value, attribute) === key);
+  return tag ? readAttribute(tag, 'content') : null;
 }
 
 async function get(url, userAgent) {
