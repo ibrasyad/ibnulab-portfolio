@@ -19,11 +19,11 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M19 | Portfolio quality, positioning, and production-output hardening | Implementation merged through PR #167; main-branch CI passed; manual/live verification remains distinct |
 | M20 | Browser quality and release acceptance | Merged as `e26b44b298cf576de5f88a484c26193005c84107`; PR browser workflow #50277323743 passed (six viewports, mobile navigation/search journeys, and axe serious/critical checks); manual Firefox/Safari and assistive-technology review remain outstanding |
 | M21 | Performance and optimization | Merged as `1290f290f5aae3660de1d1407035279e5a45d28e`; CI run #50275897266 passed; LCP diagnostics added; PR #181 subsequently reduced preview mobile CLS while preserving approved typefaces |
-| M22 | Content, SEO, and completeness | Merged as `99d1678ae534cea683e8c311f74e08608c2e5259`; CI run #50276807209 passed; human project-evidence review remains outstanding |
+| M22 | Content, SEO, and completeness | Implementation merged; all five live project destinations owner-confirmed working on 2026-12-24; claim accuracy and external evidence boundaries remain separately tracked |
 | M23 | Production reliability and operations | Merged as `97a220371314a9a0527c2a56907dc0353cb09249`; CI run #50276990325 passed; preview/production verification remains outstanding and no deployment is authorized |
 | M24 | Final acceptance and project closure | Merged as `7c1c9b8e781a1a1acb9902280ca2a5e8b07babf7`; final acceptance gate is documented, but project closure remains conditional on all hands-on and production evidence |
 
-**Working priority:** M20–M24 implementation is merged, and PR #181 adds evidence-backed font fallback stabilization. Focus next on the remaining release acceptance gaps: screen-reader review, manual Safari/Firefox visual review, project-evidence verification, screen-reader and manual Safari/Firefox review, owner-side project destination/claim verification, third-party social debugger rendering, and explicitly approved production rollout/verification. Do not treat preview results as production field data. The dedicated social-preview fallback is implemented; Facebook/X/LinkedIn/Slack crawler HTTP checks pass in PR #184; third-party debugger/client rendering remains unverified. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
+**Working priority:** M20–M24 implementation is merged, and PR #181 adds evidence-backed font fallback stabilization. The owner confirmed all five live project destinations work on 2026-12-24; see the project evidence register. Remaining acceptance gaps are screen-reader review, manual Safari/Firefox visual review, professional-claim accuracy review, third-party social debugger rendering, and independent production route/security-header verification. The owner confirmed production serves `ea940ec4ce578492188d18157c2255957f359cc9`. The GitHub-hosted production smoke request is blocked by Cloudflare Managed Challenge and remains inconclusive; do not weaken Cloudflare protections or add a bypass. Do not treat preview results as production field data. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
 
 ## M8 — Content migration
 
@@ -154,7 +154,7 @@ PR #167 merged to main as commit `44a06acbf1a4da6410dad3059d3db037fe6b5efb`. Pos
 
 **Implementation PR:** [#172](https://github.com/ibrasyad/ibnulab-portfolio/pull/172). Adds generated-output contracts for canonical/social metadata and each published search-index/article record, plus a human project-evidence checklist. Follow-up [PR #186](https://github.com/ibrasyad/ibnulab-portfolio/pull/186) adds static project resource and claim-boundary tests plus a maintained evidence register; external resource access and owner claim review remain manual.
 
-**Acceptance still required:** Green production-output checks; manually verify public demos, repositories, datasets, presentation links, project claim boundaries, screenshots, and contact destinations. Automated metadata validity does not establish external link availability or claim accuracy.
+**Acceptance update (2026-12-24):** The owner confirmed all five live project destinations work; see the project evidence register. Professional claim accuracy and modeled/proposed outcome wording remain a separate content review. Automated metadata validity does not establish claim accuracy.
 
 ## M23 — Production reliability and operations
 
