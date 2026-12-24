@@ -22,6 +22,7 @@
 - [x] Performance summary tests pass and empty/challenged measurement runs fail.
 - [x] Lighthouse preview measurements are repeatable and based on the intended pages; the 30-audit font-fallback batch passed.
 - [x] Published-content metadata and route contracts pass automated production-output checks.
+- [x] Project resource destinations and modeled/synthetic claim boundaries are protected by static content-contract tests; remote availability remains a hands-on check.
 - [x] Security-header and enforced CSP policy tests pass; the Cloudflare `_headers` file is present in the production build.
 - [x] Enforced CSP passes Chromium, Firefox, and WebKit preview route checks, including the embedded Looker Studio dashboard.
 
@@ -30,7 +31,7 @@
 - [x] Keyboard-only operation, focus order, Escape, and focus return verified by the owner.
 - [ ] Screen-reader landmarks, names, forms, and search announcements reviewed.
 - [x] Reduced-motion preference and 200% zoom reviewed by the owner.
-- [ ] Project demos, repositories, datasets, and presentations manually verified.
+- [ ] Project demos, repositories, datasets, and presentations manually verified; see [Project evidence register](guides/PROJECT-EVIDENCE-REGISTER.md).
 - [ ] Professional claims and modeled/proposed outcomes accurately labeled.
 - [ ] Third-party social sharing debugger/rendering verified where external crawler access is available; the automated Facebook, X, LinkedIn, and Slack user-agent HTTP smoke is tracked separately.
 
