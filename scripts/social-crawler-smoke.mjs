@@ -23,7 +23,11 @@ const crawlers = [
 ];
 
 function readAttribute(tag, name) {
-  return tag.match(new RegExp(String.raw\`\b\${name}=(?:"([^"]*)"|'([^']*)')\`, 'i'))?.slice(1).find(Boolean) ?? null;
+  const attributes = tag.matchAll(/([^\\s=]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)')/g);
+  for (const match of attributes) {
+    if (match[1].toLowerCase() === name.toLowerCase()) return match[2] ?? match[3] ?? null;
+  }
+  return null;
 }
 
 function meta(html, key, attribute = 'property') {
