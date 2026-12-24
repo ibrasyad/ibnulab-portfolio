@@ -1,7 +1,16 @@
 # Final acceptance and project closure
 
 **Target:** M24 — final acceptance.  
-**Current status:** All five closeout PRs (#170–#174) are merged. The automated Chromium, Firefox, and WebKit acceptance workflow passed on the defined route and viewport matrix; owner-confirmed keyboard-only, Escape/focus-return, 200% zoom, and reduced-motion checks are complete. This record remains a gate, not a claim that screen-reader and production acceptance is complete. Security-header policy, an enforced CSP, and build-time verification are included in the hardening work. Pull-request acceptance now verifies the actual Cloudflare preview response headers against the exact commit; production rollout remains outstanding.
+**Current status:** The M20–M24 closeout implementation and follow-up quality work are merged: #170–#174, #181, #183, #184, and #186. The automated Chromium, Firefox, and WebKit acceptance workflow passed on the defined route and viewport matrix; owner-confirmed keyboard-only, Escape/focus-return, 200% zoom, and reduced-motion checks are complete. This record remains a gate, not a claim that screen-reader and production acceptance is complete. Security-header policy, an enforced CSP, and build-time verification are included in the hardening work. Pull-request acceptance now verifies the actual Cloudflare preview response headers against the exact commit; production rollout remains outstanding.
+
+## Follow-up quality PRs
+
+| PR | Status | Scope |
+|---|---|---|
+| [#181](https://github.com/ibrasyad/ibnulab-portfolio/pull/181) | Merged | Metric-matched local font fallbacks; original typefaces retained |
+| [#183](https://github.com/ibrasyad/ibnulab-portfolio/pull/183) | Merged | Reconciled readiness and acceptance documentation |
+| [#184](https://github.com/ibrasyad/ibnulab-portfolio/pull/184) | Merged — main CI and browser acceptance passed | HTTP social-crawler compatibility for Facebook, X, LinkedIn, and Slack |
+| [#186](https://github.com/ibrasyad/ibnulab-portfolio/pull/186) | Merged — main CI and browser acceptance passed | Project evidence register, static link contracts, and modeled/synthetic claim boundaries |
 
 ## Five implementation PRs
 
@@ -22,7 +31,8 @@
 - [x] Performance summary tests pass and empty/challenged measurement runs fail.
 - [x] Lighthouse preview measurements are repeatable and based on the intended pages; the 30-audit font-fallback batch passed.
 - [x] Published-content metadata and route contracts pass automated production-output checks.
-- [x] Project resource destinations and modeled/synthetic claim boundaries are protected by static content-contract tests; remote availability remains a hands-on check.
+- [x] Project resource destinations and modeled/synthetic claim boundaries are protected by the project-evidence contracts in PR #186; remote availability and permissions remain hands-on checks.
+- [x] Social-card HTTP compatibility passed for Facebook, X, LinkedIn, and Slack crawler user agents in PR #184; third-party debugger/client rendering remains unverified.
 - [x] Security-header and enforced CSP policy tests pass; the Cloudflare `_headers` file is present in the production build.
 - [x] Enforced CSP passes Chromium, Firefox, and WebKit preview route checks, including the embedded Looker Studio dashboard.
 
@@ -33,7 +43,7 @@
 - [x] Reduced-motion preference and 200% zoom reviewed by the owner.
 - [ ] Project demos, repositories, datasets, and presentations manually verified; see [Project evidence register](guides/PROJECT-EVIDENCE-REGISTER.md).
 - [ ] Professional claims and modeled/proposed outcomes accurately labeled.
-- [ ] Third-party social sharing debugger/rendering verified where external crawler access is available; the automated Facebook, X, LinkedIn, and Slack user-agent HTTP smoke is tracked separately.
+- [ ] Third-party social sharing debugger/client rendering verified where external access is available; automated crawler-user-agent HTTP smoke is complete.
 
 ### Production operations
 - [x] Cloudflare preview deployment verified without touching the production domain.

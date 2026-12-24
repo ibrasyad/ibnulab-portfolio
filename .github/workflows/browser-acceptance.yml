@@ -37,8 +37,31 @@ jobs:
       - name: Build production site
         run: npm run build
 
-      - name: Wait for matching Cloudflare preview
+      - name: Determine whether a Cloudflare preview is required
         if: github.event_name == 'pull_request'
+        id: preview-scope
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+              per_page: 100,
+            });
+            const previewRequired = files.some(({ filename }) =>
+              !filename.startsWith('docs/') &&
+              !filename.startsWith('.github/workflows/')
+            );
+            core.setOutput('required', String(previewRequired));
+            core.info(
+              previewRequired
+                ? 'Site-affecting changes require a commit-matched Cloudflare preview.'
+                : 'Documentation/workflow-only changes do not require a Worker preview; local build and browser checks still run.'
+            );
+
+      - name: Wait for matching Cloudflare preview
+        if: github.event_name == 'pull_request' && steps.preview-scope.outputs.required == 'true'
         id: preview
         uses: actions/github-script@v7
         with:
@@ -69,7 +92,7 @@ jobs:
             core.setFailed(`No Cloudflare preview deployment comment matched commit ${expectedSha} after six minutes.`);
 
       - name: Verify actual Cloudflare preview HTTP headers and routes
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.preview-scope.outputs.required == 'true'
         env:
           PREVIEW_BASE_URL: ${{ steps.preview.outputs.url }}
         run: node scripts/smoke-preview.mjs
@@ -78,7 +101,7 @@ jobs:
         run: node --check scripts/social-crawler-smoke.mjs
 
       - name: Verify social metadata and images for crawler user agents
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.preview-scope.outputs.required == 'true'
         env:
           PREVIEW_BASE_URL: ${{ steps.preview.outputs.url }}
         run: node scripts/social-crawler-smoke.mjs

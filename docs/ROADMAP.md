@@ -14,7 +14,7 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M13 | Performance, SEO, and discoverability | SEO/discovery implementation complete; production baseline captured; font-related CLS regression mitigated by PR #181 in preview; production field verification remains outstanding |
 | M14 | Responsive visual refinement | Complete — owner confirmed responsive acceptance (2026-12-15) |
 | M15 | Article reading experience and content controls | Complete — production-output regression and owner article QA passed (2026-12-15) |
-| M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented; external crawler compatibility unverified |
+| M16 | Visual identity and media | Core visual identity and media acceptance complete (2026-12-15); dedicated social-preview fallback artwork implemented; HTTP crawler compatibility verified in PR #184; third-party debugger/client rendering remains unverified |
 | M18 | Production audit and performance verification | Audit complete; baseline recorded; font-related CLS mitigation merged in PR #181 with repeatable preview evidence; production field verification and Bot Fight Mode runner limitation remain documented |
 | M19 | Portfolio quality, positioning, and production-output hardening | Implementation merged through PR #167; main-branch CI passed; manual/live verification remains distinct |
 | M20 | Browser quality and release acceptance | Merged as `e26b44b298cf576de5f88a484c26193005c84107`; PR browser workflow #50277323743 passed (six viewports, mobile navigation/search journeys, and axe serious/critical checks); manual Firefox/Safari and assistive-technology review remain outstanding |
@@ -23,7 +23,7 @@ This is the active delivery roadmap for the Ibnulab Website Portfolio. It supers
 | M23 | Production reliability and operations | Merged as `97a220371314a9a0527c2a56907dc0353cb09249`; CI run #50276990325 passed; preview/production verification remains outstanding and no deployment is authorized |
 | M24 | Final acceptance and project closure | Merged as `7c1c9b8e781a1a1acb9902280ca2a5e8b07babf7`; final acceptance gate is documented, but project closure remains conditional on all hands-on and production evidence |
 
-**Working priority:** M20–M24 implementation is merged, and PR #181 adds evidence-backed font fallback stabilization. Focus next on the remaining release acceptance gaps: screen-reader review, manual Safari/Firefox visual review, project-evidence verification, social crawler compatibility, and explicitly approved production rollout/verification. Do not treat preview results as production field data. The dedicated social-preview fallback is implemented; external crawler compatibility remains unverified. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
+**Working priority:** M20–M24 implementation is merged, and PR #181 adds evidence-backed font fallback stabilization. Focus next on the remaining release acceptance gaps: screen-reader review, manual Safari/Firefox visual review, project-evidence verification, screen-reader and manual Safari/Firefox review, owner-side project destination/claim verification, third-party social debugger rendering, and explicitly approved production rollout/verification. Do not treat preview results as production field data. The dedicated social-preview fallback is implemented; Facebook/X/LinkedIn/Slack crawler HTTP checks pass in PR #184; third-party debugger/client rendering remains unverified. Public email, LinkedIn, and GitHub destinations were approved and merged in PR #150.
 
 ## M8 — Content migration
 
@@ -89,7 +89,7 @@ Do not invent personal facts or publish unapproved contact details.
 
 ## M16 — Visual identity and media
 
-**Core implementation and owner acceptance complete (2026-12-15).** The dedicated homepage hero artwork is merged, deployed, and visually accepted by the owner. Its full-width background treatment fades naturally into the paper-toned hero area. The text-only lowercase `ibnulab.` wordmark and typographic `i` favicon are implemented. The five shared palette tokens now match the accepted reference (PR #143), and the repository asset inventory is reconciled. Responsive/media acceptance is confirmed by the owner. A dedicated site-wide social-preview fallback artwork is implemented and deployed; external crawler compatibility has not yet been independently verified. The touch icon is deferred; the current favicon is intentionally a lightweight SVG browser icon.
+**Core implementation and owner acceptance complete (2026-12-15).** The dedicated homepage hero artwork is merged, deployed, and visually accepted by the owner. Its full-width background treatment fades naturally into the paper-toned hero area. The text-only lowercase `ibnulab.` wordmark and typographic `i` favicon are implemented. The five shared palette tokens now match the accepted reference (PR #143), and the repository asset inventory is reconciled. Responsive/media acceptance is confirmed by the owner. A dedicated site-wide social-preview fallback artwork is implemented and deployed. PR #184's automated Facebook, X, LinkedIn, and Slack crawler-user-agent HTTP smoke passes; actual third-party debugger/client rendering remains unverified. The touch icon is deferred; the current favicon is intentionally a lightweight SVG browser icon.
 
 **Scope and deliverables:**
 - Audit existing post covers, project screenshots, illustrations, and reusable media; record gaps, quality, usage, and ownership/approval needs.
@@ -152,7 +152,7 @@ PR #167 merged to main as commit `44a06acbf1a4da6410dad3059d3db037fe6b5efb`. Pos
 
 ## M22 — Content, SEO, and completeness
 
-**Implementation PR:** [#172](https://github.com/ibrasyad/ibnulab-portfolio/pull/172). Adds generated-output contracts for canonical/social metadata and each published search-index/article record, plus a human project-evidence checklist.
+**Implementation PR:** [#172](https://github.com/ibrasyad/ibnulab-portfolio/pull/172). Adds generated-output contracts for canonical/social metadata and each published search-index/article record, plus a human project-evidence checklist. Follow-up [PR #186](https://github.com/ibrasyad/ibnulab-portfolio/pull/186) adds static project resource and claim-boundary tests plus a maintained evidence register; external resource access and owner claim review remain manual.
 
 **Acceptance still required:** Green production-output checks; manually verify public demos, repositories, datasets, presentation links, project claim boundaries, screenshots, and contact destinations. Automated metadata validity does not establish external link availability or claim accuracy.
 
