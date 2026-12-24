@@ -23,7 +23,7 @@ const crawlers = [
 ];
 
 function readAttribute(tag, name) {
-  const attributes = tag.matchAll(/([^\\s=]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)')/g);
+  const attributes = tag.matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g);
   for (const match of attributes) {
     if (match[1].toLowerCase() === name.toLowerCase()) return match[2] ?? match[3] ?? null;
   }
