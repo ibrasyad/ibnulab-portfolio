@@ -7,7 +7,7 @@ The `Browser acceptance` GitHub Actions workflow builds the generated site and r
 - Primary routes: Home, Writing, About, and Contact.
 - Viewports: 320, 375, 390, 768, 1024, and 1440 CSS pixels.
 - Runtime assertions: HTTP success, one main landmark, at least one H1, and no horizontal document overflow.
-- Mobile journeys: open/dismiss navigation with Escape and verify focus restoration; open search, retrieve a known project result, close the dialog, and verify focus restoration.
+- Mobile journeys: verify the skip link target and main landmark; open/dismiss the labelled mobile navigation with Escape and verify focus restoration; open the named search dialog, verify its polite live region announces an empty state and a known matching result, close the dialog, and verify focus restoration.
 - Automated accessibility: axe-core WCAG 2.1 A/AA checks on the four primary routes. Critical and serious violations fail the workflow; moderate/minor findings remain visible for triage rather than creating noisy release blockers.
 
 ## Reproduction

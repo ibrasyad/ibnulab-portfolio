@@ -192,9 +192,13 @@ try {
 
       const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
       await mobile.goto(origin, { waitUntil: 'networkidle' });
+      const skipLink = mobile.getByRole('link', { name: 'Skip to content' });
+      assert.equal(await skipLink.getAttribute('href'), '#main-content', `${engineName}: skip link should target the main landmark`);
+      assert.equal(await mobile.getByRole('main').count(), 1, `${engineName}: page should expose one main landmark`);
       const menuButton = mobile.locator('.menu-trigger');
       await menuButton.click();
       assert.equal(await menuButton.getAttribute('aria-expanded'), 'true', `${engineName}: mobile menu should open`);
+      await mobile.getByRole('navigation', { name: 'Mobile navigation' }).waitFor({ state: 'visible' });
       await mobile.keyboard.press('Escape');
       assert.equal(await menuButton.getAttribute('aria-expanded'), 'false', `${engineName}: Escape should close mobile menu`);
       assert.equal(
@@ -208,8 +212,13 @@ try {
       const dialog = mobile.getByRole('dialog', { name: 'Search Ibnulab' });
       await dialog.waitFor({ state: 'visible' });
       const searchInput = mobile.getByRole('searchbox', { name: 'Search writing' });
+      const searchResults = mobile.getByRole('region', { name: 'Search results' });
+      assert.equal(await searchResults.getAttribute('aria-live'), 'polite', `${engineName}: search results should be announced politely`);
+      await searchInput.fill('no-such-portfolio-entry-92841');
+      await mobile.getByText('No matches yet. Try another word or phrase.').waitFor();
       await searchInput.fill('gold price tracker');
       await dialog.getByRole('link', { name: /Gold Price Tracker/i }).waitFor();
+      assert.ok((await searchResults.innerText()).includes('Gold Price Tracker'), `${engineName}: live search region should contain the matching result`);
       await mobile.getByRole('button', { name: 'Close search' }).click();
       assert.equal(
         await searchButton.evaluate((element) => element === document.activeElement),
