@@ -7,6 +7,7 @@ const base = new URL(rawBaseUrl);
 assert.equal(base.protocol, 'https:', 'Preview URL must use HTTPS.');
 assert.ok(base.hostname.endsWith('.workers.dev'), 'Social crawler smoke only accepts Cloudflare workers.dev previews.');
 
+const productionOrigin = 'https://ibnulab.com';
 const targets = [
   '/',
   '/about/',
@@ -67,17 +68,26 @@ for (const [crawler, userAgent] of crawlers) {
       assert.ok(meta(html, key, attribute), crawler + ': ' + path + ' is missing ' + key + '.');
     }
 
-    assert.equal(meta(html, 'og:url'), 'https://ibnulab.com' + path, crawler + ': canonical Open Graph URL must use the production origin.');
+    assert.equal(meta(html, 'og:url'), productionOrigin + path, crawler + ': canonical Open Graph URL must use the production origin.');
     assert.equal(meta(html, 'twitter:card', 'name'), 'summary_large_image', crawler + ': expected a large image Twitter card.');
 
-    const imageUrl = new URL(meta(html, 'og:image'), base.origin);
-    assert.equal(imageUrl.origin, base.origin, crawler + ': social image must resolve through this preview.');
-    const imageResponse = await get(imageUrl, userAgent);
-    assert.equal(imageResponse.status, 200, crawler + ': social image for ' + path + ' should return HTTP 200.');
+    const publishedImageUrl = new URL(meta(html, 'og:image'), productionOrigin);
+    assert.equal(publishedImageUrl.origin, productionOrigin, crawler + ': social image metadata must use the production origin.');
+    assert.equal(
+      meta(html, 'twitter:image', 'name'),
+      publishedImageUrl.href,
+      crawler + ': Twitter and Open Graph images must match.',
+    );
+
+    // Public metadata intentionally advertises production URLs. Probe the
+    // identical path on this commit-matched preview, never the production host.
+    const previewImageUrl = new URL(publishedImageUrl.pathname + publishedImageUrl.search, base.origin);
+    const imageResponse = await get(previewImageUrl, userAgent);
+    assert.equal(imageResponse.status, 200, crawler + ': social image for ' + path + ' should return HTTP 200 on the preview.');
     assert.match(imageResponse.headers.get('content-type') ?? '', /^image\//i, crawler + ': social image must have an image content type.');
     await imageResponse.body?.cancel();
 
-    console.log('PASS ' + crawler + ' ' + path + ' — metadata and image are crawler-accessible');
+    console.log('PASS ' + crawler + ' ' + path + ' — production metadata and preview image are crawler-accessible');
   }
 }
 
