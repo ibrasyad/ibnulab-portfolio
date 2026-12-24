@@ -1,7 +1,7 @@
 # Final acceptance and project closure
 
 **Target:** M24 — final acceptance.  
-**Current status:** The M20–M24 closeout implementation and follow-up quality work are merged: #170–#174, #181, #183, #184, and #186. The automated Chromium, Firefox, and WebKit acceptance workflow passed on the defined route and viewport matrix; owner-confirmed keyboard-only, Escape/focus-return, 200% zoom, and reduced-motion checks are complete. This record remains a gate, not a claim that screen-reader and production acceptance is complete. Security-header policy, an enforced CSP, and build-time verification are included in the hardening work. Pull-request acceptance now verifies the actual Cloudflare preview response headers against the exact commit; production rollout remains outstanding.
+**Current status:** M20–M24 and follow-up quality work are merged: #170–#174, #181, #183, #184, #186, and #187. Automated Chromium, Firefox, and WebKit acceptance passed on the defined route and viewport matrix; owner-confirmed keyboard-only, Escape/focus-return, 200% zoom, and reduced-motion checks are complete. On 2026-12-24, the owner confirmed all five live project destinations (GroceryLab, Gold Tracker Sheets/dashboard, Customer Growth presentation, Passenger Satisfaction presentation, and MelonEats) are working. This remains distinct from independent uptime/permission checks and does not complete screen-reader or manual cross-browser visual review. The owner confirmed Cloudflare production serves commit `ea940ec4ce578492188d18157c2255957f359cc9`. The GitHub-hosted production smoke request received a Cloudflare Managed Challenge (`403`, `cf-mitigated=challenge`); treat it as inconclusive, not as proof of site failure. Preview security headers are verified; production response headers have not yet been independently verified.
 
 ## Follow-up quality PRs
 
@@ -41,7 +41,7 @@
 - [x] Keyboard-only operation, focus order, Escape, and focus return verified by the owner.
 - [ ] Screen-reader landmarks, names, forms, and search announcements reviewed.
 - [x] Reduced-motion preference and 200% zoom reviewed by the owner.
-- [ ] Project demos, repositories, datasets, and presentations manually verified; see [Project evidence register](guides/PROJECT-EVIDENCE-REGISTER.md).
+- [x] Owner confirmed all five live project destinations work on 2026-12-24; see [Project evidence register](guides/PROJECT-EVIDENCE-REGISTER.md). This is owner-reported acceptance, not an independent uptime or permissions audit.
 - [ ] Professional claims and modeled/proposed outcomes accurately labeled.
 - [ ] Third-party social sharing debugger/client rendering verified where external access is available; automated crawler-user-agent HTTP smoke is complete.
 
@@ -49,9 +49,9 @@
 - [x] Cloudflare preview deployment verified without touching the production domain.
 - [x] Commit-matched preview HTTP smoke test passes; Bot Fight Mode limitations remain separately documented.
 - [x] Actual preview Worker security response headers, including CSP, are verified on HTML and static assets by the commit-matched preview smoke test.
-- [ ] Production Worker name/domain/active version and target commit recorded.
-- [ ] Production routes, discovery files, canonical origin, and true HTTP 404 verified after an explicitly approved deployment.
-- [ ] Last-known-good Worker version and rollback procedure recorded.
+- [x] Owner confirmed the production deployment serves commit `ea940ec4ce578492188d18157c2255957f359cc9` on 2026-12-24.
+- [ ] Production routes, discovery files, canonical origin, true HTTP 404, and production security headers independently verified. The GitHub-hosted smoke test was challenged by Cloudflare (`403`, `cf-mitigated=challenge`) and is inconclusive; do not weaken protections to make the runner pass.
+- [ ] Production Worker version identifier and last-known-good rollback target recorded.
 
 ## Closure rule
 
