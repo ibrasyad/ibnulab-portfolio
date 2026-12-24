@@ -70,11 +70,18 @@ for (const [crawler, userAgent] of crawlers) {
     assert.equal(meta(html, 'og:url'), 'https://ibnulab.com' + path, crawler + ': canonical Open Graph URL must use the production origin.');
     assert.equal(meta(html, 'twitter:card', 'name'), 'summary_large_image', crawler + ': expected a large image Twitter card.');
 
-    const imageUrl = new URL(meta(html, 'og:image'), base.origin);
-    assert.equal(imageUrl.origin, base.origin, crawler + ': social image must resolve through this preview.');
-    const imageResponse = await get(imageUrl, userAgent);
-    assert.equal(imageResponse.status, 200, crawler + ': social image for ' + path + ' should return HTTP 200.');
-    assert.match(imageResponse.headers.get('content-type') ?? '', /^image\//i, crawler + ': social image must have an image content type.');
+    const imageUrl = new URL(meta(html, 'og:image'), 'https://ibnulab.com');
+    const twitterImageUrl = new URL(meta(html, 'twitter:image', 'name'), 'https://ibnulab.com');
+    assert.equal(imageUrl.origin, 'https://ibnulab.com', crawler + ': Open Graph image must use the production canonical origin.');
+    assert.equal(twitterImageUrl.href, imageUrl.href, crawler + ': Twitter and Open Graph images must match.');
+
+    // Metadata intentionally publishes production URLs. Fetch the same asset path
+    // through the commit-matched preview origin to validate preview delivery without
+    // rewriting canonical metadata for social platforms.
+    const previewImageUrl = new URL(imageUrl.pathname + imageUrl.search, base.origin);
+    const imageResponse = await get(previewImageUrl, userAgent);
+    assert.equal(imageResponse.status, 200, crawler + ': social image for ' + path + ' should return HTTP 200 from the preview.');
+    assert.match(imageResponse.headers.get('content-type') ?? '', /^image\\//i, crawler + ': social image must have an image content type.');
     await imageResponse.body?.cancel();
 
     console.log('PASS ' + crawler + ' ' + path + ' — metadata and image are crawler-accessible');
