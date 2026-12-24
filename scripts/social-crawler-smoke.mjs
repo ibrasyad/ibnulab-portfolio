@@ -23,12 +23,12 @@ const crawlers = [
 ];
 
 function meta(html, key, attribute = 'property') {
-  const tags = [...html.matchAll(/<meta\\b[^>]*>/gi)].map(([tag]) => tag);
+  const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => tag);
   const tag = tags.find((value) => {
-    const name = value.match(new RegExp('\\\\b' + attribute + '=["\\']([^"\\']+)["\\']', 'i'))?.[1];
+    const name = value.match(new RegExp('\\b' + attribute + '=["\\']([^"\\']+)["\\']', 'i'))?.[1];
     return name === key;
   });
-  return tag?.match(/\\bcontent=["\\']([^"\\']+)["\\']/i)?.[1] ?? null;
+  return tag?.match(/\bcontent=["\\']([^"\\']+)["\\']/i)?.[1] ?? null;
 }
 
 async function get(url, userAgent) {
@@ -46,7 +46,7 @@ for (const [crawler, userAgent] of crawlers) {
     const pageUrl = new URL(path, base.origin);
     const response = await get(pageUrl, userAgent);
     assert.equal(response.status, 200, crawler + ': ' + path + ' should return HTTP 200.');
-    assert.match(response.headers.get('content-type') ?? '', /text\\/html/i, crawler + ': ' + path + ' should return HTML.');
+    assert.match(response.headers.get('content-type') ?? '', /text\/html/i, crawler + ': ' + path + ' should return HTML.');
     const html = await response.text();
 
     for (const [key, attribute] of [
@@ -69,7 +69,7 @@ for (const [crawler, userAgent] of crawlers) {
     assert.equal(imageUrl.origin, base.origin, crawler + ': social image must resolve through this preview.');
     const imageResponse = await get(imageUrl, userAgent);
     assert.equal(imageResponse.status, 200, crawler + ': social image for ' + path + ' should return HTTP 200.');
-    assert.match(imageResponse.headers.get('content-type') ?? '', /^image\\//i, crawler + ': social image must have an image content type.');
+    assert.match(imageResponse.headers.get('content-type') ?? '', /^image\//i, crawler + ': social image must have an image content type.');
     await imageResponse.body?.cancel();
 
     console.log('PASS ' + crawler + ' ' + path + ' — metadata and image are crawler-accessible');
