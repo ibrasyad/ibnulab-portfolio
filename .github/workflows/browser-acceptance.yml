@@ -74,6 +74,9 @@ jobs:
           PREVIEW_BASE_URL: ${{ steps.preview.outputs.url }}
         run: node scripts/smoke-preview.mjs
 
+      - name: Check social crawler smoke-test syntax
+        run: node --check scripts/social-crawler-smoke.mjs
+
       - name: Verify social metadata and images for crawler user agents
         if: github.event_name == 'pull_request'
         env:
