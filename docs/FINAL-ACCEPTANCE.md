@@ -32,7 +32,7 @@
 - [x] Reduced-motion preference and 200% zoom reviewed by the owner.
 - [ ] Project demos, repositories, datasets, and presentations manually verified.
 - [ ] Professional claims and modeled/proposed outcomes accurately labeled.
-- [ ] Social crawler preview verified where external crawler access is available.
+- [ ] Third-party social sharing debugger/rendering verified where external crawler access is available; the automated Facebook, X, LinkedIn, and Slack user-agent HTTP smoke is tracked separately.
 
 ### Production operations
 - [x] Cloudflare preview deployment verified without touching the production domain.
