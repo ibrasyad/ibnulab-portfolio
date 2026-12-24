@@ -81,7 +81,7 @@ for (const [crawler, userAgent] of crawlers) {
     const previewImageUrl = new URL(imageUrl.pathname + imageUrl.search, base.origin);
     const imageResponse = await get(previewImageUrl, userAgent);
     assert.equal(imageResponse.status, 200, crawler + ': social image for ' + path + ' should return HTTP 200 from the preview.');
-    assert.match(imageResponse.headers.get('content-type') ?? '', /^image\\//i, crawler + ': social image must have an image content type.');
+        assert.ok((imageResponse.headers.get('content-type') ?? '').toLowerCase().startsWith('image/'), crawler + ': social image must have an image content type.');
     await imageResponse.body?.cancel();
 
     console.log('PASS ' + crawler + ' ' + path + ' — metadata and image are crawler-accessible');
